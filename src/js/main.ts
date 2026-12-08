@@ -73,10 +73,10 @@ const init = async () => {
     const backHome = t('disabledTool.backHome') || trText('Back to Home');
     main.innerHTML = `
       <div class="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
-        <i class="ph ph-prohibit text-6xl text-gray-300 mb-4" aria-hidden="true"></i>
-        <h1 class="text-2xl font-bold text-white mb-2">${sanitizeTranslationHtml(heading)}</h1>
-        <p class="text-gray-300 mb-6">${sanitizeTranslationHtml(message)}</p>
-        <a href="${import.meta.env.BASE_URL}" class="inline-flex items-center min-h-[44px] px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition">${sanitizeTranslationHtml(backHome)}</a>
+        <i class="ph ph-prohibit text-6xl text-[var(--ds-color-secondary)] mb-4" aria-hidden="true"></i>
+        <h1 class="font-serif text-2xl font-semibold text-[var(--ds-color-heading)] mb-2">${sanitizeTranslationHtml(heading)}</h1>
+        <p class="text-[var(--ds-color-on-surface)] mb-6">${sanitizeTranslationHtml(message)}</p>
+        <a href="${import.meta.env.BASE_URL}" class="inline-flex items-center min-h-[44px] px-6 py-2 bg-[var(--ds-color-primary)] hover:bg-[var(--ds-color-primary-hover)] text-[var(--ds-color-on-primary)] font-semibold rounded-[var(--ds-rounded-sm)] transition">${sanitizeTranslationHtml(backHome)}</a>
       </div>
     `;
     return;
@@ -136,14 +136,14 @@ const init = async () => {
       const toolsHeader = document.getElementById('tools-header');
       if (toolsHeader) {
         const title = toolsHeader.querySelector('h2');
-        const subtitle = toolsHeader.querySelector('p');
+        const subtitle = toolsHeader.querySelector('p[data-i18n="simpleMode.subtitle"]');
         if (title) {
           title.textContent = t('simpleMode.title');
-          title.className = 'text-4xl md:text-5xl font-bold text-white mb-3';
+          title.className = 'font-serif text-3xl sm:text-4xl font-semibold text-[var(--ds-color-heading)] mb-3';
         }
         if (subtitle) {
           subtitle.textContent = t('simpleMode.subtitle');
-          subtitle.className = 'text-lg text-gray-300';
+          subtitle.className = 'text-[var(--ds-color-on-surface)] text-sm sm:text-base max-w-xl mx-auto leading-relaxed';
         }
       }
 
@@ -566,25 +566,25 @@ const init = async () => {
         toolCard = document.createElement('a');
         toolCard.href = tool.href;
         toolCard.className =
-          'tool-card block bg-gray-800 rounded-xl p-4 cursor-pointer flex flex-col items-center justify-center text-center no-underline hover:shadow-lg transition duration-200';
+          'tool-card block bg-[var(--ds-color-surface)] rounded-[var(--ds-rounded-md)] p-5 cursor-pointer flex flex-col items-start justify-start text-left no-underline transition duration-200';
       } else {
         toolCard = document.createElement('div');
         toolCard.className =
-          'tool-card bg-gray-800 rounded-xl p-4 cursor-pointer flex flex-col items-center justify-center text-center hover:shadow-lg transition duration-200';
+          'tool-card bg-[var(--ds-color-surface)] rounded-[var(--ds-rounded-md)] p-5 cursor-pointer flex flex-col items-start justify-start text-left transition duration-200';
         toolCard.dataset.toolId = getToolId(tool);
       }
 
       const icon = document.createElement('i');
-      icon.className = 'w-10 h-10 mb-3 text-indigo-400';
+      icon.className = 'w-10 h-10 mb-3 text-[var(--ds-color-primary)]';
 
       if (tool.icon.startsWith('ph-')) {
-        icon.className = `ph ${tool.icon} text-4xl mb-3 text-indigo-400`;
+        icon.className = `ph ${tool.icon} text-2xl mb-3 text-[var(--ds-color-primary)]`;
       } else {
         icon.setAttribute('data-lucide', tool.icon);
       }
 
       const toolName = document.createElement('h3');
-      toolName.className = 'font-semibold text-white';
+      toolName.className = 'font-serif font-semibold text-[var(--ds-color-heading)]';
       const toolKey = toolTranslationKeys[tool.name];
       toolName.textContent = toolKey ? t(`${toolKey}.name`) : tool.name;
 
@@ -592,7 +592,7 @@ const init = async () => {
 
       if (tool.subtitle) {
         const toolSubtitle = document.createElement('p');
-        toolSubtitle.className = 'text-xs text-gray-300 mt-1 px-2';
+        toolSubtitle.className = 'text-xs text-[var(--ds-color-secondary)] mt-1.5 leading-relaxed';
         toolSubtitle.textContent = toolKey
           ? t(`${toolKey}.subtitle`)
           : tool.subtitle;
@@ -625,7 +625,7 @@ const init = async () => {
       const chevron = document.createElement('i');
       chevron.setAttribute('data-lucide', 'chevron-down');
       chevron.className =
-        'category-chevron w-5 h-5 text-gray-400 transition-transform duration-300';
+        'category-chevron w-5 h-5 text-[var(--ds-color-secondary)] transition-transform duration-300';
 
       header.append(title, chevron);
       heading.appendChild(header);

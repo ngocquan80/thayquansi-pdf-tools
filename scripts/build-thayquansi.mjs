@@ -285,8 +285,8 @@ fs.writeFileSync(
       lang: 'vi',
       start_url: '/',
       display: 'standalone',
-      background_color: '#222222',
-      theme_color: '#4f46e5',
+      background_color: '#FAF8F4',
+      theme_color: '#124E96',
       orientation: 'portrait-primary',
       icons: [
         {
@@ -499,10 +499,10 @@ function buildPrerenderedToolGridHtml() {
     .map(
       (tool) => `
           <div class="tool-tile">
-            <a href="/${tool.slug}" class="tool-card block bg-gray-800 rounded-xl p-4 cursor-pointer flex flex-col items-center justify-center text-center no-underline hover:shadow-lg transition duration-200">
-              <i class="ph ${tool.icon} text-4xl mb-3 text-indigo-400" aria-hidden="true"></i>
-              <h3 class="font-semibold text-white">${escapeHtmlText(tool.cardName)}</h3>
-              <p class="text-xs text-gray-300 mt-1 px-2">${escapeHtmlText(tool.cardSubtitle)}</p>
+            <a href="/${tool.slug}" class="tool-card block bg-[var(--ds-color-surface)] rounded-[var(--ds-rounded-md)] p-5 cursor-pointer flex flex-col items-start justify-start text-left no-underline transition duration-200">
+              <i class="ph ${tool.icon} text-2xl mb-3 text-[var(--ds-color-primary)]" aria-hidden="true"></i>
+              <h3 class="font-serif font-semibold text-[var(--ds-color-heading)]">${escapeHtmlText(tool.cardName)}</h3>
+              <p class="text-xs text-[var(--ds-color-secondary)] mt-1.5 leading-relaxed">${escapeHtmlText(tool.cardSubtitle)}</p>
             </a>
           </div>`
     )
@@ -513,7 +513,7 @@ function buildPrerenderedToolGridHtml() {
         <h2 class="category-heading m-0">
           <button class="category-header" type="button">
             <span>${escapeHtmlText(guidesData.home.categoryHeading)}</span>
-            <i data-lucide="chevron-down" class="category-chevron w-5 h-5 text-gray-400 transition-transform duration-300" aria-hidden="true"></i>
+            <i data-lucide="chevron-down" class="category-chevron w-5 h-5 text-[var(--ds-color-secondary)] transition-transform duration-300" aria-hidden="true"></i>
           </button>
         </h2>
         <div class="category-tools grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
@@ -532,11 +532,11 @@ function buildTeacherGuideSectionHtml(tool) {
   const faqsHtml = tool.faqs
     .map(
       (faq) => `
-        <details class="rounded-lg border border-gray-700 bg-gray-900/70 p-4">
-          <summary class="cursor-pointer font-semibold text-white text-sm leading-relaxed">
+        <details class="rounded-[var(--ds-rounded-sm)] border border-[var(--ds-color-border)] bg-[var(--ds-color-ground)] p-4">
+          <summary class="cursor-pointer font-semibold text-[var(--ds-color-heading)] text-sm leading-relaxed">
             ${escapeHtmlText(faq.q)}
           </summary>
-          <p class="mt-2.5 text-sm text-gray-300 leading-relaxed">
+          <p class="mt-2.5 text-sm text-[var(--ds-color-on-surface)] leading-relaxed">
             ${escapeHtmlText(faq.a)}
           </p>
         </details>`
@@ -549,10 +549,10 @@ function buildTeacherGuideSectionHtml(tool) {
       (rel) => `
         <a
           href="/${rel.slug}"
-          class="block rounded-xl border border-gray-700 bg-gray-900/80 p-4 hover:border-indigo-400 hover:bg-gray-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+          class="block rounded-[var(--ds-rounded-md)] border border-[var(--ds-color-border)] bg-[var(--ds-color-ground)] p-4 hover:border-[var(--ds-color-primary)] hover:bg-[var(--ds-color-surface-tint)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)]"
         >
-          <span class="block font-semibold text-white text-sm mb-1">${escapeHtmlText(rel.cardName)}</span>
-          <span class="block text-xs text-gray-300 leading-relaxed">${escapeHtmlText(rel.cardSubtitle)}</span>
+          <span class="block font-serif font-semibold text-[var(--ds-color-heading)] text-sm mb-1">${escapeHtmlText(rel.cardName)}</span>
+          <span class="block text-xs text-[var(--ds-color-secondary)] leading-relaxed">${escapeHtmlText(rel.cardSubtitle)}</span>
         </a>`
     )
     .join('');
@@ -562,31 +562,34 @@ function buildTeacherGuideSectionHtml(tool) {
         id="huong-dan-cong-cu"
         data-teacher-guide="true"
         aria-labelledby="tool-guide-heading"
-        class="mt-10 max-w-2xl w-full bg-gray-800/90 border border-gray-700 rounded-xl p-6 md:p-8 text-gray-200 space-y-6"
+        class="dp-guide-card mx-auto mt-8 p-6 md:p-8 space-y-6"
       >
-        <div>
-          <h2 id="tool-guide-heading" class="text-lg font-bold text-white mb-3">
+        <div class="max-w-[68ch]">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[var(--ds-color-craft)] mb-1">
+            Hướng dẫn giáo viên
+          </p>
+          <h2 id="tool-guide-heading" class="font-serif text-lg sm:text-xl font-semibold text-[var(--ds-color-heading)] mb-3">
             Khi nào thầy/cô hay dùng ${escapeHtmlText(tool.cardName)}?
           </h2>
-          <ul class="list-disc pl-5 space-y-1.5 text-sm text-gray-300 leading-relaxed">
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-[var(--ds-color-on-surface)] leading-relaxed">
             ${scenariosHtml}
           </ul>
         </div>
 
-        <div>
-          <h2 class="text-lg font-bold text-white mb-3">
+        <div class="max-w-[68ch]">
+          <h2 class="font-serif text-lg sm:text-xl font-semibold text-[var(--ds-color-heading)] mb-3">
             3 bước thực hiện &amp; lưu ý kỹ thuật
           </h2>
-          <ol class="list-decimal pl-5 space-y-1.5 text-sm text-gray-300 leading-relaxed">
+          <ol class="list-decimal pl-5 space-y-1.5 text-sm text-[var(--ds-color-on-surface)] leading-relaxed">
             ${stepsHtml}
           </ol>
-          <p class="mt-3 rounded-lg border border-emerald-800/80 bg-emerald-950/60 px-4 py-3 text-xs sm:text-sm text-emerald-100 leading-relaxed">
-            <strong>Kỹ thuật cục bộ:</strong> ${escapeHtmlText(tool.techNote)}
+          <p class="mt-4 rounded-[var(--ds-rounded-sm)] border border-[var(--ds-color-border)] border-l-4 border-l-[var(--ds-color-primary)] bg-[var(--ds-color-surface-tint)] px-4 py-3 text-xs sm:text-sm text-[var(--ds-color-primary-hover)] leading-relaxed">
+            <strong class="font-semibold">Kỹ thuật cục bộ:</strong> ${escapeHtmlText(tool.techNote)}
           </p>
         </div>
 
-        <div>
-          <h2 class="text-lg font-bold text-white mb-3">
+        <div class="max-w-[68ch]">
+          <h2 class="font-serif text-lg sm:text-xl font-semibold text-[var(--ds-color-heading)] mb-3">
             Câu hỏi thường gặp
           </h2>
           <div class="space-y-2.5">
@@ -594,11 +597,11 @@ function buildTeacherGuideSectionHtml(tool) {
           </div>
         </div>
 
-        <nav aria-label="Công cụ PDF liên quan" class="pt-4 border-t border-gray-700">
-          <h2 class="text-base font-bold text-white mb-3">
+        <nav aria-label="Công cụ PDF liên quan" class="pt-5 border-t border-[var(--ds-color-border)]">
+          <h2 class="font-serif text-base sm:text-lg font-semibold text-[var(--ds-color-heading)] mb-3">
             Công cụ PDF liên quan
           </h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             ${relatedHtml}
           </div>
         </nav>
@@ -947,6 +950,30 @@ if (ALLOW_INDEXING) {
   if (!/X-Robots-Tag:\s*noindex,\s*nofollow/i.test(rootHeaderBlock)) {
     seoViolations.push('ALLOW_INDEXING=false: root /* missing X-Robots-Tag noindex, nofollow');
   }
+}
+
+// Verify Drafting Paper theme manifest & font subset hygiene
+try {
+  const builtManifest = JSON.parse(
+    fs.readFileSync(path.join(distDir, 'site.webmanifest'), 'utf8')
+  );
+  if (
+    builtManifest.theme_color !== '#124E96' ||
+    builtManifest.background_color !== '#FAF8F4'
+  ) {
+    seoViolations.push(
+      `site.webmanifest theme mismatch: theme_color=${builtManifest.theme_color}, background_color=${builtManifest.background_color}`
+    );
+  }
+} catch (err) {
+  seoViolations.push(`site.webmanifest invalid JSON: ${err.message}`);
+}
+
+const unexpectedFonts = finalFiles
+  .map((f) => path.relative(distDir, f).replace(/\\/g, '/'))
+  .filter((rel) => /^assets\/.*\.woff2?$/i.test(rel) && /cyrillic|greek|hebrew|math|symbols/i.test(rel));
+if (unexpectedFonts.length > 0) {
+  seoViolations.push(`Unexpected non-Vietnamese/Latin font subsets in dist/: ${unexpectedFonts.join(', ')}`);
 }
 
 largest.sort((a, b) => b.bytes - a.bytes);

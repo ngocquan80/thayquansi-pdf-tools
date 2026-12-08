@@ -21,7 +21,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta
       name="apple-mobile-web-app-status-bar-style"
-      content="black-translucent"
+      content="default"
     />
     <meta name="apple-mobile-web-app-title" content="Tiện ích PDF 0đ" />
 
@@ -50,104 +50,120 @@
     <link href="src/css/landing.css" rel="stylesheet" />
   </head>
 
-  <body class="lp antialiased bg-gray-900 text-gray-100">
+  <body class="lp antialiased bg-[var(--ds-color-ground)] text-[var(--ds-color-on-surface)]">
     {{> navbar-simple }}
 
-    <main id="app" class="min-h-screen container mx-auto px-4 py-6 md:p-8">
-      <!-- Teacher-friendly Header -->
-      <div id="tools-header" class="text-center mb-8 pt-4">
-        <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3">
-          <span data-i18n="simpleMode.title">Bộ Tiện Ích PDF 0đ cho Giáo viên</span>
-        </h1>
-        <p class="text-gray-300 text-base max-w-2xl mx-auto leading-relaxed" data-i18n="simpleMode.subtitle">
-          Bấm chọn công cụ bên dưới để ghép, tách, xoay, nén hoặc chuyển đổi PDF ngay trên máy tính và điện thoại.
-        </p>
-      </div>
-
-      <div id="grid-view">
-        <div class="mb-8 max-w-lg mx-auto">
-          <label for="search-bar" class="sr-only">Tìm nhanh công cụ PDF</label>
-          <div class="relative">
-            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
-              <i data-lucide="search" class="w-5 h-5 text-gray-300" aria-hidden="true"></i>
-            </span>
-            <input
-              type="text"
-              id="search-bar"
-              class="w-full pl-11 pr-4 py-3 min-h-[48px] bg-gray-800 text-white placeholder-gray-300 border border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400"
-              placeholder="Tìm nhanh công cụ (ví dụ: ghép, tách, xoay, nén...)"
-              data-i18n-placeholder="tools.searchPlaceholder"
-            />
-          </div>
-        </div>
-
-        <div
-          id="tool-grid"
-          class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-5"
-        ></div>
-      </div>
-
-      <!-- Quick 3-step guide for teachers -->
-      <section
-        id="huong-dan-3-buoc"
-        aria-labelledby="guide-heading"
-        class="mt-14 max-w-4xl mx-auto bg-gray-800/90 border border-gray-700 rounded-2xl p-6 md:p-8"
-      >
-        <h2 id="guide-heading" class="text-xl font-bold text-white mb-5">
-          Hướng dẫn nhanh 3 bước cho thầy/cô
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="bg-gray-900/70 border border-gray-700 rounded-xl p-4">
-            <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-indigo-700 text-white font-bold text-sm mb-3">
-              1
-            </div>
-            <h3 class="font-semibold text-white text-base mb-1.5">
-              Chọn công cụ cần dùng
-            </h3>
-            <p class="text-gray-300 text-sm leading-relaxed">
-              Ví dụ bấm vào <strong>Ghép PDF</strong> để nối nhiều đề, hoặc <strong>Ảnh sang PDF</strong> để gom ảnh chụp bài.
+    <main id="app" class="min-h-dvh">
+      <!-- Drafting Paper Hero Band (subtle blueprint grid only here) -->
+      <section class="dp-hero-grid pt-5 pb-5 sm:pt-6 sm:pb-6 px-4 sm:px-6">
+        <div class="relative z-10 max-w-[1160px] mx-auto">
+          <div id="tools-header" class="text-center max-w-2xl mx-auto">
+            <p class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--ds-color-surface-tint)] border border-[var(--ds-color-border)] text-[var(--ds-color-primary)] text-xs font-semibold tracking-wider uppercase mb-2">
+              pdf.thayquansi.id.vn · 10 công cụ · 0đ
+            </p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-[var(--ds-color-heading)] leading-tight mb-2">
+              <span data-i18n="simpleMode.title">Bộ Tiện Ích PDF 0đ cho Giáo viên</span>
+            </h1>
+            <div class="dp-rule-accent mb-3" aria-hidden="true"></div>
+            <p class="text-[var(--ds-color-on-surface)] text-sm sm:text-base max-w-xl mx-auto leading-relaxed" data-i18n="simpleMode.subtitle">
+              Bấm chọn công cụ bên dưới để ghép, tách, xoay, nén hoặc chuyển đổi PDF ngay trên máy tính và điện thoại.
             </p>
           </div>
-          <div class="bg-gray-900/70 border border-gray-700 rounded-xl p-4">
-            <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-indigo-700 text-white font-bold text-sm mb-3">
-              2
+
+          <div class="mt-4 max-w-lg mx-auto">
+            <label for="search-bar" class="sr-only">Tìm nhanh công cụ PDF</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
+                <i data-lucide="search" class="w-5 h-5 text-[var(--ds-color-secondary)]" aria-hidden="true"></i>
+              </span>
+              <input
+                type="text"
+                id="search-bar"
+                class="dp-input w-full pl-11 pr-4 py-2.5 min-h-[46px] rounded-[var(--ds-rounded-md)] text-sm sm:text-base shadow-xs"
+                placeholder="Tìm công cụ (ghép, tách, xoay, nén...)"
+                data-i18n-placeholder="tools.searchPlaceholder"
+              />
             </div>
-            <h3 class="font-semibold text-white text-base mb-1.5">
-              Chọn tệp từ máy
-            </h3>
-            <p class="text-gray-300 text-sm leading-relaxed">
-              Bấm khung chọn tệp hoặc kéo thả PDF/ảnh vào. Toàn bộ tệp chỉ xử lý trong trình duyệt, không rời khỏi máy.
-            </p>
-          </div>
-          <div class="bg-gray-900/70 border border-gray-700 rounded-xl p-4">
-            <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-indigo-700 text-white font-bold text-sm mb-3">
-              3
-            </div>
-            <h3 class="font-semibold text-white text-base mb-1.5">
-              Bấm xử lý &amp; lưu về máy
-            </h3>
-            <p class="text-gray-300 text-sm leading-relaxed">
-              Bấm nút thực hiện, đợi vài giây rồi lưu tệp kết quả về thư mục tải xuống trên máy tính hoặc điện thoại.
-            </p>
           </div>
         </div>
       </section>
 
-      <div
-        id="tool-interface"
-        class="hidden w-full max-w-4xl mx-auto bg-gray-800 rounded-xl shadow-2xl p-6 md:p-8 border border-gray-700"
-      >
-        <button
-          id="back-to-grid"
-          type="button"
-          class="flex items-center gap-2 text-indigo-300 hover:text-indigo-200 mb-6 font-semibold min-h-[44px]"
+      <!-- Curated 10-Tool Grid -->
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6 pt-5 pb-4">
+        <div id="grid-view">
+          <div
+            id="tool-grid"
+            class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-5"
+          ></div>
+        </div>
+
+        <!-- Quick 3-step guide for teachers (Warm Muted Drafting Band) -->
+        <section
+          id="huong-dan-3-buoc"
+          aria-labelledby="guide-heading"
+          class="dp-muted-band mt-12 p-6 md:p-8"
         >
-          <i data-lucide="arrow-left" class="cursor-pointer" aria-hidden="true"></i>
-          <span class="cursor-pointer" data-i18n="tools.backToTools">
-            Quay lại danh sách công cụ
-          </span>
-        </button>
-        <div id="tool-content"></div>
+          <div class="mb-6">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[var(--ds-color-craft)] mb-1">
+              Thao tác nhanh
+            </p>
+            <h2 id="guide-heading" class="font-serif text-xl sm:text-2xl font-semibold text-[var(--ds-color-heading)]">
+              Hướng dẫn nhanh 3 bước cho thầy/cô
+            </h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+            <div class="bg-[var(--ds-color-surface)] border border-[var(--ds-color-border)] rounded-[var(--ds-rounded-md)] p-5">
+              <div class="inline-flex items-center justify-center px-2.5 h-7 rounded-full bg-[var(--ds-color-craft)] text-[var(--ds-color-on-craft)] font-semibold text-xs tabular-nums mb-3">
+                01
+              </div>
+              <h3 class="font-serif font-semibold text-[var(--ds-color-heading)] text-base mb-1.5">
+                Chọn công cụ cần dùng
+              </h3>
+              <p class="text-[var(--ds-color-on-surface)] text-sm leading-relaxed">
+                Ví dụ bấm vào <strong class="text-[var(--ds-color-heading)]">Ghép PDF</strong> để nối nhiều đề, hoặc <strong class="text-[var(--ds-color-heading)]">Ảnh sang PDF</strong> để gom ảnh chụp bài.
+              </p>
+            </div>
+            <div class="bg-[var(--ds-color-surface)] border border-[var(--ds-color-border)] rounded-[var(--ds-rounded-md)] p-5">
+              <div class="inline-flex items-center justify-center px-2.5 h-7 rounded-full bg-[var(--ds-color-craft)] text-[var(--ds-color-on-craft)] font-semibold text-xs tabular-nums mb-3">
+                02
+              </div>
+              <h3 class="font-serif font-semibold text-[var(--ds-color-heading)] text-base mb-1.5">
+                Chọn tệp từ máy
+              </h3>
+              <p class="text-[var(--ds-color-on-surface)] text-sm leading-relaxed">
+                Bấm khung chọn tệp hoặc kéo thả PDF/ảnh vào. Toàn bộ tệp chỉ xử lý trong trình duyệt, không rời khỏi máy.
+              </p>
+            </div>
+            <div class="bg-[var(--ds-color-surface)] border border-[var(--ds-color-border)] rounded-[var(--ds-rounded-md)] p-5">
+              <div class="inline-flex items-center justify-center px-2.5 h-7 rounded-full bg-[var(--ds-color-craft)] text-[var(--ds-color-on-craft)] font-semibold text-xs tabular-nums mb-3">
+                03
+              </div>
+              <h3 class="font-serif font-semibold text-[var(--ds-color-heading)] text-base mb-1.5">
+                Bấm xử lý &amp; lưu về máy
+              </h3>
+              <p class="text-[var(--ds-color-on-surface)] text-sm leading-relaxed">
+                Bấm nút thực hiện, đợi vài giây rồi lưu tệp kết quả về thư mục tải xuống trên máy tính hoặc điện thoại.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <div
+          id="tool-interface"
+          class="hidden dp-tool-card mx-auto p-6 md:p-8 mt-6"
+        >
+          <button
+            id="back-to-grid"
+            type="button"
+            class="flex items-center gap-2 text-[var(--ds-color-primary)] hover:text-[var(--ds-color-primary-hover)] mb-6 font-semibold min-h-[44px]"
+          >
+            <i data-lucide="arrow-left" class="cursor-pointer" aria-hidden="true"></i>
+            <span class="cursor-pointer" data-i18n="tools.backToTools">
+              Quay lại danh sách công cụ
+            </span>
+          </button>
+          <div id="tool-content"></div>
+        </div>
       </div>
 
       <div
@@ -155,15 +171,16 @@
         role="dialog"
         aria-modal="true"
         aria-labelledby="loader-text"
-        class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50"
+        class="hidden fixed inset-0 bg-[#162238]/60 flex items-center justify-center z-50 p-4"
       >
         <div
-          class="bg-gray-800 p-8 rounded-lg flex flex-col items-center gap-4 border border-gray-700 shadow-xl"
+          data-loader-card="true"
+          class="bg-[var(--ds-color-surface)] p-8 rounded-[var(--ds-rounded-lg)] flex flex-col items-center gap-4 border border-[var(--ds-color-border)] shadow-xl"
         >
           <div class="solid-spinner"></div>
           <p
             id="loader-text"
-            class="text-white text-lg font-medium"
+            class="text-[var(--ds-color-heading)] text-base font-semibold"
             data-i18n="loader.processing"
           >
             Đang xử lý...
@@ -176,26 +193,26 @@
         role="dialog"
         aria-modal="true"
         aria-labelledby="alert-title"
-        class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4"
+        class="hidden fixed inset-0 bg-[#162238]/60 flex items-center justify-center z-50 p-4"
       >
         <div
-          class="bg-gray-800 max-w-sm w-full p-6 rounded-lg border border-gray-700 shadow-xl text-center"
+          class="bg-[var(--ds-color-surface)] max-w-sm w-full p-6 rounded-[var(--ds-rounded-lg)] border border-[var(--ds-color-border)] shadow-xl text-center"
         >
           <h2
             id="alert-title"
-            class="text-xl font-bold text-white mb-2"
+            class="font-serif text-xl font-semibold text-[var(--ds-color-heading)] mb-2"
             data-i18n="alert.title"
           >
             Thông báo
           </h2>
-          <p id="alert-message" class="text-gray-200 mb-6 whitespace-pre-line">
+          <p id="alert-message" class="text-[var(--ds-color-on-surface)] text-sm mb-6 whitespace-pre-line leading-relaxed">
             Nội dung thông báo.
           </p>
           <button
             id="alert-ok"
             type="button"
             data-i18n="alert.ok"
-            class="btn bg-indigo-600 text-white font-semibold py-2.5 px-6 min-h-[44px] rounded-lg hover:bg-indigo-700"
+            class="btn w-full bg-[var(--ds-color-primary)] hover:bg-[var(--ds-color-primary-hover)] text-[var(--ds-color-on-primary)] font-semibold py-2.5 px-6 min-h-[44px] rounded-[var(--ds-rounded-sm)]"
           >
             Đồng ý
           </button>
@@ -207,33 +224,33 @@
         role="dialog"
         aria-modal="true"
         aria-labelledby="preview-modal-title"
-        class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-40 p-4"
+        class="hidden fixed inset-0 bg-[#162238]/65 flex items-center justify-center z-40 p-4"
       >
         <div
-          class="bg-white text-black rounded-lg shadow-xl w-full max-w-4xl h-[90vh] flex flex-col"
+          class="bg-[var(--ds-color-surface)] text-[var(--ds-color-heading)] rounded-[var(--ds-rounded-lg)] border border-[var(--ds-color-border)] shadow-xl w-full max-w-4xl h-[90vh] flex flex-col overflow-hidden"
         >
-          <div class="p-4 border-b flex justify-between items-center">
-            <h2 id="preview-modal-title" class="text-xl font-bold">
+          <div class="p-4 bg-[var(--ds-color-ground)] border-b border-[var(--ds-color-border)] flex justify-between items-center gap-3">
+            <h2 id="preview-modal-title" class="font-serif text-xl font-semibold text-[var(--ds-color-heading)]">
               Xem trước tài liệu
             </h2>
-            <div class="flex gap-4">
+            <div class="flex gap-3">
               <button
                 id="preview-download-btn"
                 type="button"
-                class="btn bg-indigo-600 text-white font-semibold py-2 px-6 min-h-[44px] rounded-lg hover:bg-indigo-700"
+                class="btn bg-[var(--ds-color-primary)] hover:bg-[var(--ds-color-primary-hover)] text-[var(--ds-color-on-primary)] font-semibold py-2 px-5 min-h-[44px] rounded-[var(--ds-rounded-sm)]"
               >
                 Tải xuống PDF
               </button>
               <button
                 id="preview-close-btn"
                 type="button"
-                class="btn bg-gray-700 text-white font-semibold py-2 px-6 min-h-[44px] rounded-lg hover:bg-gray-800"
+                class="btn bg-[var(--ds-color-surface)] hover:bg-[var(--ds-color-surface-muted)] text-[var(--ds-color-heading)] border border-[var(--ds-color-border-strong)] font-semibold py-2 px-5 min-h-[44px] rounded-[var(--ds-rounded-sm)]"
               >
                 Đóng
               </button>
             </div>
           </div>
-          <div id="preview-content" class="p-8 overflow-y-auto flex-grow"></div>
+          <div id="preview-content" class="p-6 md:p-8 overflow-y-auto flex-grow bg-[var(--ds-color-surface-muted)]"></div>
         </div>
       </div>
 
@@ -246,10 +263,10 @@
       <button
         id="scroll-to-top-btn"
         type="button"
-        class="fixed bottom-12 right-8 bg-indigo-600 hover:bg-indigo-500 text-white p-3 min-w-[44px] min-h-[44px] rounded-full shadow-lg transition-all duration-300 opacity-0 translate-y-10 invisible z-40"
+        class="fixed bottom-12 right-6 sm:right-8 bg-[var(--ds-color-primary)] hover:bg-[var(--ds-color-primary-hover)] text-[var(--ds-color-on-primary)] p-3 min-w-[44px] min-h-[44px] rounded-full shadow-lg transition-[opacity,transform] duration-300 opacity-0 translate-y-10 invisible z-40"
         aria-label="Lên đầu trang"
       >
-        <i data-lucide="arrow-up" class="w-6 h-6" aria-hidden="true"></i>
+        <i data-lucide="arrow-up" class="w-5 h-5" aria-hidden="true"></i>
       </button>
     </main>
 

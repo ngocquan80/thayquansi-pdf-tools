@@ -39,23 +39,23 @@ const getLockMessages = () =>
   ({
     locked: {
       text: trText('Password protected'),
-      color: 'text-gray-400',
-      field: 'border-gray-600 focus:ring-indigo-500',
+      color: 'text-[var(--ds-color-secondary)]',
+      field: 'border-[var(--ds-color-border-strong)] focus:ring-[var(--ds-color-focus-ring)]',
     },
     wrong: {
       text: trText('Wrong password'),
-      color: 'text-red-400',
-      field: 'border-red-500 focus:ring-red-500',
+      color: 'text-[var(--ds-color-danger)]',
+      field: 'border-[var(--ds-color-danger)] focus:ring-[var(--ds-color-danger)]',
     },
     unlocked: {
       text: trText('Unlocked'),
-      color: 'text-green-400',
-      field: 'border-green-500 focus:ring-green-500',
+      color: 'text-[var(--ds-color-success)]',
+      field: 'border-[var(--ds-color-success)] focus:ring-[var(--ds-color-success)]',
     },
   }) as const;
 
 const PASSWORD_INPUT_CLASS =
-  'w-full bg-gray-800 border text-gray-200 placeholder:text-gray-500 rounded-lg pl-9 pr-10 py-2 text-sm focus:outline-none focus:ring-2 focus:border-transparent';
+  'dp-input w-full min-h-[40px] rounded-[var(--ds-rounded-sm)] pl-9 pr-10 py-2 text-sm';
 
 const getDpiChoices = () => [
   { value: 0, label: trText('None') },
@@ -296,21 +296,21 @@ function buildOptionField(
   let help: HTMLParagraphElement | null = null;
   if (field.help) {
     help = document.createElement('p');
-    help.className = 'text-xs text-gray-300 mt-0.5';
+    help.className = 'text-xs text-[var(--ds-color-secondary)] mt-0.5 leading-relaxed';
     help.textContent = field.help;
   }
 
   if (field.type === 'bool') {
     const label = document.createElement('label');
-    label.className = 'flex items-start gap-2 cursor-pointer';
+    label.className = 'flex items-start gap-2.5 cursor-pointer';
     const input = document.createElement('input');
     input.type = 'checkbox';
     input.id = id;
-    input.className = 'w-4 h-4 mt-0.5 rounded flex-shrink-0';
+    input.className = 'dp-checkbox w-4 h-4 mt-0.5 rounded flex-shrink-0';
     input.addEventListener('change', () => onChange(field.key, input.checked));
     const text = document.createElement('span');
     const title = document.createElement('span');
-    title.className = 'block text-sm text-gray-300';
+    title.className = 'block text-sm font-medium text-[var(--ds-color-heading)]';
     title.textContent = field.label;
     text.append(title);
     if (help) text.append(help);
@@ -326,11 +326,11 @@ function buildOptionField(
 
   const label = document.createElement('label');
   label.htmlFor = id;
-  label.className = 'block mb-1 text-xs font-medium text-gray-400';
+  label.className = 'block mb-1 text-xs font-semibold text-[var(--ds-color-heading)]';
   label.textContent = field.label;
   wrapper.append(label);
   const controlClass =
-    'w-full bg-gray-700 border border-gray-600 text-white rounded-lg p-2 text-sm';
+    'dp-input w-full min-h-[40px] rounded-[var(--ds-rounded-sm)] p-2 text-sm';
 
   if (field.type === 'dpi') {
     const select = document.createElement('select');
@@ -390,16 +390,16 @@ function renderHyperOptions(
   const syncs: ((options: HyperCompressOptions) => void)[] = [];
   for (const section of getOptionSections()) {
     const details = document.createElement('details');
-    details.className = 'group rounded-lg border border-gray-700';
+    details.className = 'group rounded-[var(--ds-rounded-sm)] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface)]';
     details.open = Boolean(section.open);
     const summary = document.createElement('summary');
     summary.className =
-      'flex items-center justify-between cursor-pointer select-none list-none px-3 py-2 text-sm font-medium text-gray-200 [&::-webkit-details-marker]:hidden';
+      'flex items-center justify-between cursor-pointer select-none list-none px-3 py-2.5 text-sm font-semibold text-[var(--ds-color-heading)] [&::-webkit-details-marker]:hidden';
     summary.textContent = section.title;
     const chevron = document.createElement('i');
     chevron.setAttribute('data-lucide', 'chevron-down');
     chevron.className =
-      'w-4 h-4 text-gray-400 transition-transform group-open:rotate-180';
+      'w-4 h-4 text-[var(--ds-color-secondary)] transition-transform group-open:rotate-180';
     summary.append(chevron);
     const body = document.createElement('div');
     body.className = 'space-y-3 px-3 pb-3';
@@ -528,11 +528,11 @@ function createPasswordField(
 
   const lockIcon = createIcon(
     'lock',
-    'pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400'
+    'pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ds-color-secondary)]'
   );
   const unlockIcon = createIcon(
     'lock-open',
-    'pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-green-400 hidden'
+    'pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ds-color-success)] hidden'
   );
 
   const input = document.createElement('input');
@@ -549,7 +549,7 @@ function createPasswordField(
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className =
-    'absolute inset-y-0 right-0 flex items-center px-3 text-gray-400 hover:text-gray-200';
+    'absolute inset-y-0 right-0 flex items-center px-3 text-[var(--ds-color-secondary)] hover:text-[var(--ds-color-heading)]';
   toggle.setAttribute('aria-label', trText('Show password'));
   toggle.append(showIcon, hideIcon);
   toggle.addEventListener('click', () => {
@@ -566,7 +566,7 @@ function createPasswordField(
   root.append(lockIcon, unlockIcon, input, toggle);
 
   const status = document.createElement('p');
-  status.className = 'text-xs mt-1 text-gray-400';
+  status.className = 'text-xs mt-1 text-[var(--ds-color-secondary)]';
   status.setAttribute('aria-live', 'polite');
   return { root, input, status, lockIcon, unlockIcon };
 }
@@ -715,14 +715,14 @@ onPageReady(() => {
       sharedView.status.textContent = trText(
         'That password did not open any of the remaining files.'
       );
-      sharedView.status.className = 'text-xs mt-1 text-red-400';
+      sharedView.status.className = 'text-xs mt-1 font-medium text-[var(--ds-color-danger)]';
       return;
     }
     sharedView.status.textContent = trText(
       'Unlocked {{unlocked}} of {{length}} files.',
       { unlocked, length: files.length }
     );
-    sharedView.status.className = `text-xs mt-1 ${unlocked === files.length ? 'text-green-400' : 'text-gray-400'}`;
+    sharedView.status.className = `text-xs mt-1 font-medium ${unlocked === files.length ? 'text-[var(--ds-color-success)]' : 'text-[var(--ds-color-secondary)]'}`;
   };
 
   const paintLock = (file: File) => {
@@ -797,9 +797,9 @@ onPageReady(() => {
 
         if (protectedFiles().length > 1) {
           const sharedDiv = document.createElement('div');
-          sharedDiv.className = 'bg-gray-700 p-3 rounded-lg text-sm';
+          sharedDiv.className = 'bg-[var(--ds-color-ground)] border border-[var(--ds-color-border)] p-3 rounded-[var(--ds-rounded-sm)] text-sm';
           const sharedLabel = document.createElement('div');
-          sharedLabel.className = 'font-medium text-gray-200 text-sm';
+          sharedLabel.className = 'font-semibold text-[var(--ds-color-heading)] text-sm';
           sharedLabel.textContent = trText('Password for all locked files');
           sharedView = createPasswordField(
             trText('Password for all locked files'),
@@ -815,7 +815,7 @@ onPageReady(() => {
           const lock = fileLocks.get(file);
           const locked = isProtected(lock);
           const fileDiv = document.createElement('div');
-          fileDiv.className = 'bg-gray-700 p-3 rounded-lg text-sm';
+          fileDiv.className = 'bg-[var(--ds-color-surface-tint)] border border-[var(--ds-color-border)] p-3 rounded-[var(--ds-rounded-sm)] text-sm';
 
           const headerRow = document.createElement('div');
           headerRow.className = 'flex items-center justify-between';
@@ -825,11 +825,11 @@ onPageReady(() => {
 
           const nameSpan = document.createElement('div');
           nameSpan.className =
-            'truncate font-medium text-gray-200 text-sm mb-1';
+            'truncate font-semibold text-[var(--ds-color-heading)] text-sm mb-0.5';
           nameSpan.textContent = file.name;
 
           const metaSpan = document.createElement('div');
-          metaSpan.className = 'text-xs text-gray-400';
+          metaSpan.className = 'text-xs text-[var(--ds-color-secondary)] tabular-nums';
           metaSpan.textContent = formatBytes(file.size);
 
           infoContainer.append(nameSpan, metaSpan);
@@ -852,7 +852,7 @@ onPageReady(() => {
             sizeSpan.textContent = trText('{{size}} ·', {
               size: formatBytes(file.size),
             });
-            metaSpan.className = 'flex gap-1 min-w-0 text-xs text-gray-400';
+            metaSpan.className = 'flex gap-1 min-w-0 text-xs text-[var(--ds-color-secondary)] tabular-nums';
             metaSpan.replaceChildren(sizeSpan, view.status);
             fileDiv.append(view.root);
           }
@@ -860,7 +860,7 @@ onPageReady(() => {
           const removeBtn = document.createElement('button');
           removeBtn.type = 'button';
           removeBtn.className =
-            'ml-4 text-red-400 hover:text-red-300 hover:bg-gray-600/50 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0';
+            'ml-4 text-[var(--ds-color-danger)] hover:bg-[var(--ds-color-danger-surface)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0 transition-colors';
           const removeLabel = trText('Remove {{name}}', { name: file.name });
           removeBtn.title = removeLabel;
           removeBtn.setAttribute('aria-label', removeLabel);
@@ -1221,17 +1221,17 @@ onPageReady(() => {
 
     dropZone.addEventListener('dragover', (e) => {
       e.preventDefault();
-      dropZone.classList.add('bg-gray-700');
+      dropZone.classList.add('is-dragover');
     });
 
     dropZone.addEventListener('dragleave', (e) => {
       e.preventDefault();
-      dropZone.classList.remove('bg-gray-700');
+      dropZone.classList.remove('is-dragover');
     });
 
     dropZone.addEventListener('drop', (e) => {
       e.preventDefault();
-      dropZone.classList.remove('bg-gray-700');
+      dropZone.classList.remove('is-dragover');
       const files = e.dataTransfer?.files;
       if (files && files.length > 0) {
         const pdfFiles = Array.from(files).filter(

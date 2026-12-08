@@ -61,7 +61,7 @@ export function createPlaceholder(
 ): HTMLElement {
   const placeholder = document.createElement('div');
   placeholder.className =
-    'page-thumbnail relative cursor-move flex flex-col items-center gap-1 p-2 border-2 border-gray-600 rounded-lg bg-gray-800 transition-colors';
+    'page-thumbnail relative cursor-move flex flex-col items-center gap-1 p-2 border border-[var(--ds-color-border)] rounded-[var(--ds-rounded-md)] bg-[var(--ds-color-surface)] transition-colors';
   placeholder.dataset.pageNumber = pageNumber.toString();
   placeholder.dataset.pageIndex = (pageNumber - 1).toString();
   placeholder.dataset.originalPageIndex = (pageNumber - 1).toString();
@@ -73,10 +73,10 @@ export function createPlaceholder(
   // Create skeleton loader
   const skeletonContainer = document.createElement('div');
   skeletonContainer.className =
-    'relative w-full h-36 bg-gray-700 rounded-md animate-pulse flex items-center justify-center';
+    'relative w-full h-36 bg-[var(--ds-color-surface-muted)] rounded-[var(--ds-rounded-sm)] animate-pulse flex items-center justify-center';
 
   const loadingText = document.createElement('span');
-  loadingText.className = 'text-gray-300 text-xs';
+  loadingText.className = 'text-[var(--ds-color-secondary)] text-xs font-medium';
   loadingText.textContent = trText('Loading...');
 
   skeletonContainer.appendChild(loadingText);

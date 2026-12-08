@@ -51,14 +51,14 @@ function initializePage() {
   if (dropZone) {
     dropZone.addEventListener('dragover', (e) => {
       e.preventDefault();
-      dropZone.classList.add('bg-gray-700');
+      dropZone.classList.add('is-dragover');
     });
     dropZone.addEventListener('dragleave', () => {
-      dropZone.classList.remove('bg-gray-700');
+      dropZone.classList.remove('is-dragover');
     });
     dropZone.addEventListener('drop', (e) => {
       e.preventDefault();
-      dropZone.classList.remove('bg-gray-700');
+      dropZone.classList.remove('is-dragover');
       const droppedFiles = e.dataTransfer?.files;
       if (droppedFiles && droppedFiles.length > 0) handleFile(droppedFiles[0]);
     });
@@ -201,17 +201,17 @@ function updateFileDisplay() {
   fileDisplayArea.innerHTML = '';
   const fileDiv = document.createElement('div');
   fileDiv.className =
-    'flex items-center justify-between bg-gray-700 p-3 rounded-lg';
+    'flex items-center justify-between bg-[var(--ds-color-surface-tint)] border border-[var(--ds-color-border)] p-3 rounded-[var(--ds-rounded-sm)]';
 
   const infoContainer = document.createElement('div');
   infoContainer.className = 'flex flex-col flex-1 min-w-0';
 
   const nameSpan = document.createElement('div');
-  nameSpan.className = 'truncate font-medium text-gray-200 text-sm mb-1';
+  nameSpan.className = 'truncate font-semibold text-[var(--ds-color-heading)] text-sm mb-0.5';
   nameSpan.textContent = organizeState.file.name;
 
   const metaSpan = document.createElement('div');
-  metaSpan.className = 'text-xs text-gray-400';
+  metaSpan.className = 'text-xs text-[var(--ds-color-secondary)] tabular-nums';
   metaSpan.textContent = trText('{{size}} • {{totalPages}} pages', {
     size: formatBytes(organizeState.file.size),
     totalPages: organizeState.totalPages,
@@ -222,7 +222,7 @@ function updateFileDisplay() {
   const removeBtn = document.createElement('button');
   removeBtn.type = 'button';
   removeBtn.className =
-    'ml-4 text-red-400 hover:text-red-300 hover:bg-gray-600/50 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0';
+    'ml-4 text-[var(--ds-color-danger)] hover:bg-[var(--ds-color-danger-surface)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0 transition-colors';
   const removeLabel = trText('Remove {{name}}', {
     name: organizeState.file.name,
   });
@@ -295,7 +295,7 @@ async function renderThumbnails() {
   const createWrapper = (canvas: HTMLCanvasElement, pageNumber: number) => {
     const wrapper = document.createElement('div');
     wrapper.className =
-      'page-thumbnail relative cursor-move flex flex-col items-center gap-1 p-2 border-2 border-gray-600 hover:border-indigo-500 rounded-lg bg-gray-700 transition-colors group';
+      'page-thumbnail relative cursor-move flex flex-col items-center gap-1 p-2 border border-[var(--ds-color-border)] hover:border-[var(--ds-color-primary)] rounded-[var(--ds-rounded-md)] bg-[var(--ds-color-ground)] transition-colors group';
     wrapper.dataset.originalPageIndex = (pageNumber - 1).toString();
     wrapper.dataset.pageNumber = pageNumber.toString();
 
@@ -305,12 +305,12 @@ async function renderThumbnails() {
     const img = document.createElement('img');
     img.src = canvas.toDataURL();
     img.alt = trText('Page {{pageNumber}}', { pageNumber });
-    img.className = 'rounded-md shadow-md max-w-full h-auto';
+    img.className = 'rounded-md shadow-sm max-w-full h-auto';
     imgContainer.appendChild(img);
 
     const pageLabel = document.createElement('div');
     pageLabel.className =
-      'page-number absolute top-1 left-1 bg-indigo-600 text-white text-xs px-2 py-1 rounded-md font-semibold shadow-lg z-10 pointer-events-none';
+      'page-number page-number-badge absolute top-1 left-1 bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] text-xs px-2 py-1 rounded-[var(--ds-rounded-sm)] font-semibold tabular-nums shadow-sm z-10 pointer-events-none';
     pageLabel.textContent = pageNumber.toString();
     imgContainer.appendChild(pageLabel);
 
@@ -321,7 +321,7 @@ async function renderThumbnails() {
     const duplicateBtn = document.createElement('button');
     duplicateBtn.type = 'button';
     duplicateBtn.className =
-      'duplicate-btn bg-green-700 hover:bg-green-600 text-white rounded-full w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center';
+      'duplicate-btn bg-[var(--ds-color-success)] hover:bg-emerald-800 text-white rounded-full w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center';
     const dupLabel = trText('Duplicate Page');
     duplicateBtn.title = dupLabel;
     duplicateBtn.setAttribute('aria-label', dupLabel);
@@ -331,7 +331,7 @@ async function renderThumbnails() {
     const deleteBtn = document.createElement('button');
     deleteBtn.type = 'button';
     deleteBtn.className =
-      'delete-btn bg-red-700 hover:bg-red-600 text-white rounded-full w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center';
+      'delete-btn bg-[var(--ds-color-danger)] hover:bg-red-800 text-white rounded-full w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center';
     const delLabel = trText('Delete Page');
     deleteBtn.title = delLabel;
     deleteBtn.setAttribute('aria-label', delLabel);

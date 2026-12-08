@@ -76,7 +76,7 @@ function createPageWrapper(
 
   const container = document.createElement('div');
   container.className =
-    'page-thumbnail relative bg-gray-700 rounded-lg overflow-hidden';
+    'page-thumbnail relative bg-[var(--ds-color-surface-muted)] border border-[var(--ds-color-border)] rounded-[var(--ds-rounded-md)] overflow-hidden';
   container.dataset.pageIndex = pageIndex.toString();
   container.dataset.pageNumber = pageNumber.toString();
 
@@ -88,12 +88,12 @@ function createPageWrapper(
   const initialRotation = pageState.rotations[pageIndex] || 0;
   canvasWrapper.style.transform = `rotate(${initialRotation}deg)`;
 
-  canvas.className = 'max-w-full max-h-full object-contain';
+  canvas.className = 'max-w-full max-h-full object-contain shadow-xs';
   canvasWrapper.appendChild(canvas);
 
   const pageLabel = document.createElement('div');
   pageLabel.className =
-    'absolute top-1 left-1 bg-black bg-opacity-60 text-white text-xs px-2 py-1 rounded';
+    'page-number-badge absolute top-1 left-1 bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] text-xs font-semibold tabular-nums px-2 py-1 rounded-[var(--ds-rounded-sm)]';
   pageLabel.textContent = trText('{{pageNumber}}', { pageNumber });
 
   container.appendChild(canvasWrapper);
@@ -101,12 +101,12 @@ function createPageWrapper(
 
   // Per-page rotation controls - Left and Right buttons only
   const controls = document.createElement('div');
-  controls.className = 'flex items-center justify-center gap-2 p-2 bg-gray-800';
+  controls.className = 'flex items-center justify-center gap-2 p-2 bg-[var(--ds-color-surface)] border-t border-[var(--ds-color-border)]';
 
   const rotateLeftBtn = document.createElement('button');
   rotateLeftBtn.type = 'button';
   rotateLeftBtn.className =
-    'flex items-center justify-center gap-1 min-w-[44px] min-h-[44px] px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded border border-gray-600 text-xs cursor-pointer';
+    'dp-btn-secondary flex items-center justify-center gap-1 min-w-[44px] min-h-[44px] px-3 py-2 text-xs cursor-pointer';
   const leftLabel = trText('Rotate page {{pageNumber}} left 90°', {
     pageNumber,
   });
@@ -128,7 +128,7 @@ function createPageWrapper(
   const rotateRightBtn = document.createElement('button');
   rotateRightBtn.type = 'button';
   rotateRightBtn.className =
-    'flex items-center justify-center gap-1 min-w-[44px] min-h-[44px] px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded border border-gray-600 text-xs cursor-pointer';
+    'dp-btn-secondary flex items-center justify-center gap-1 min-w-[44px] min-h-[44px] px-3 py-2 text-xs cursor-pointer';
   const rightLabel = trText('Rotate page {{pageNumber}} right 90°', {
     pageNumber,
   });
@@ -193,17 +193,17 @@ async function updateUI() {
   if (pageState.file) {
     const fileDiv = document.createElement('div');
     fileDiv.className =
-      'flex items-center justify-between bg-gray-700 p-3 rounded-lg text-sm';
+      'flex items-center justify-between bg-[var(--ds-color-surface-tint)] border border-[var(--ds-color-border)] p-3 rounded-[var(--ds-rounded-sm)] text-sm';
 
     const infoContainer = document.createElement('div');
     infoContainer.className = 'flex flex-col overflow-hidden';
 
     const nameSpan = document.createElement('div');
-    nameSpan.className = 'truncate font-medium text-gray-200 text-sm mb-1';
+    nameSpan.className = 'truncate font-semibold text-[var(--ds-color-heading)] text-sm mb-0.5';
     nameSpan.textContent = pageState.file.name;
 
     const metaSpan = document.createElement('div');
-    metaSpan.className = 'text-xs text-gray-400';
+    metaSpan.className = 'text-xs text-[var(--ds-color-secondary)] tabular-nums';
     metaSpan.textContent = trText('{{size}} • Loading...', {
       size: formatBytes(pageState.file.size),
     });
@@ -213,7 +213,7 @@ async function updateUI() {
     const removeBtn = document.createElement('button');
     removeBtn.type = 'button';
     removeBtn.className =
-      'ml-4 text-red-400 hover:text-red-300 hover:bg-gray-600/50 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0';
+      'ml-4 text-[var(--ds-color-danger)] hover:bg-[var(--ds-color-danger-surface)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0 transition-colors';
     const removeLabel = trText('Remove {{name}}', {
       name: pageState.file.name,
     });
@@ -362,17 +362,17 @@ onPageReady(function () {
 
     dropZone.addEventListener('dragover', function (e) {
       e.preventDefault();
-      dropZone.classList.add('bg-gray-700');
+      dropZone.classList.add('is-dragover');
     });
 
     dropZone.addEventListener('dragleave', function (e) {
       e.preventDefault();
-      dropZone.classList.remove('bg-gray-700');
+      dropZone.classList.remove('is-dragover');
     });
 
     dropZone.addEventListener('drop', function (e) {
       e.preventDefault();
-      dropZone.classList.remove('bg-gray-700');
+      dropZone.classList.remove('is-dragover');
       const files = e.dataTransfer?.files;
       if (files && files.length > 0) {
         const pdfFiles = Array.from(files).filter(function (f) {

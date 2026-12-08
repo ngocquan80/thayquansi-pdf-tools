@@ -1,9 +1,9 @@
 <svg width="166" height="166" viewBox="0 0 166 166" fill="none" xmlns="http://www.w3.org/2000/svg">
-<!-- Circular Background -->
-<circle cx="83" cy="83" r="83" fill="#111827"/>
-<g transform="translate(48, 12) scale(0.85)">
-<path d="M56.7848 80.9116L0 25.6211L24.8434 1.43151C26.8037 -0.47717 29.9814 -0.47717 31.9414 1.43151L85.177 53.2662L56.7848 80.9116Z" fill="#A5B4FC"/>
-<path d="M-1.30805e-05 80.7335L21.2939 101.467L42.5878 80.7335L21.2939 60L-1.30805e-05 80.7335Z" fill="#E0E7FF"/>
-<path d="M56.7848 83L81.6279 107.19C83.5881 109.098 83.5881 112.192 81.6279 114.101L28.3925 165.936L0 138.29L56.7848 83Z" fill="#6366F1"/>
-</g>
+  <rect x="6" y="6" width="154" height="154" rx="34" fill="#124E96"/>
+  <rect x="52" y="38" width="72" height="96" rx="10" fill="#EDF3FA" opacity="0.28"/>
+  <path d="M38 36C38 30.4772 42.4772 26 48 26H92L118 52V124C118 129.523 113.523 134 108 134H48C42.4772 134 38 129.523 38 124V36Z" fill="#FAF8F4"/>
+  <path d="M90 26V48C90 51.3137 92.6863 54 96 54H118L90 26Z" fill="#9E4726"/>
+  <line x1="54" y1="74" x2="102" y2="74" stroke="#124E96" stroke-width="7.5" stroke-linecap="round"/>
+  <line x1="54" y1="94" x2="102" y2="94" stroke="#124E96" stroke-width="7.5" stroke-linecap="round"/>
+  <line x1="54" y1="114" x2="82" y2="114" stroke="#9E4726" stroke-width="7.5" stroke-linecap="round"/>
 </svg>

@@ -94,21 +94,21 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
   </head>
 
-  <body class="antialiased bg-gray-900">
+  <body class="antialiased bg-[var(--ds-color-ground)] text-[var(--ds-color-on-surface)]">
     {{> navbar }}
 
     <main
       id="uploader"
-      class="min-h-screen flex flex-col items-center justify-start py-12 p-4 bg-gray-900"
+      class="min-h-dvh flex flex-col items-center justify-start py-8 md:py-10 px-4 bg-[var(--ds-color-ground)]"
     >
       <div
         id="tool-uploader"
-        class="bg-gray-800 rounded-xl shadow-xl px-4 py-8 md:p-8 max-w-2xl w-full text-gray-200 border border-gray-700"
+        class="dp-tool-card px-4 py-6 sm:p-8"
       >
         <button
           id="back-to-tools"
           type="button"
-          class="flex items-center gap-2 text-indigo-300 hover:text-indigo-200 mb-6 font-semibold min-h-[44px] py-2"
+          class="flex items-center gap-2 text-[var(--ds-color-primary)] hover:text-[var(--ds-color-primary-hover)] mb-5 font-semibold min-h-[44px] py-2"
         >
           <i data-lucide="arrow-left" class="cursor-pointer"></i>
           <span class="cursor-pointer" data-i18n="tools.backToTools">
@@ -117,12 +117,12 @@
         </button>
 
         <h1
-          class="text-2xl font-bold text-white mb-2"
+          class="font-serif text-2xl sm:text-3xl font-semibold text-[var(--ds-color-heading)] mb-2"
           data-i18n="tools:mergePdf.name"
         >
           Merge PDF
         </h1>
-        <p class="text-gray-400 mb-6" data-i18n="tools:mergePdf.subtitle">
+        <p class="text-[var(--ds-color-secondary)] text-sm sm:text-base mb-6" data-i18n="tools:mergePdf.subtitle">
           Combine whole files, or select specific pages to merge into a new
           document.
         </p>
@@ -130,20 +130,20 @@
         <!-- Drop Zone for Main PDF Upload -->
         <div
           id="drop-zone"
-          class="relative flex flex-col items-center justify-center w-full h-48 md:h-64 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700 transition-colors duration-300"
+          class="dp-dropzone relative flex flex-col items-center justify-center w-full h-48 md:h-56 cursor-pointer"
         >
-          <div class="flex flex-col items-center justify-center pt-5 pb-6">
-            <i class="ph ph-upload-simple text-4xl mb-3 text-gray-400"></i>
-            <p class="mb-2 text-sm text-gray-400">
-              <span class="font-semibold" data-i18n="upload.clickToSelect"
+          <div class="flex flex-col items-center justify-center pt-5 pb-6 px-4 text-center">
+            <i class="ph ph-upload-simple text-4xl mb-3 text-[var(--ds-color-primary)]" aria-hidden="true"></i>
+            <p class="mb-2 text-sm text-[var(--ds-color-on-surface)]">
+              <span class="font-semibold text-[var(--ds-color-primary)]" data-i18n="upload.clickToSelect"
                 >Click to select a file</span
               >
               <span data-i18n="upload.orDragAndDrop">or drag and drop</span>
             </p>
-            <p class="text-xs text-gray-300" data-i18n="upload.hints.oneOrMorePdfs">
+            <p class="text-xs text-[var(--ds-color-secondary)]" data-i18n="upload.hints.oneOrMorePdfs">
               One or more PDF files
             </p>
-            <p class="text-xs text-gray-300" data-i18n="upload.filesNeverLeave">
+            <p class="text-xs text-[var(--ds-color-secondary)] mt-0.5" data-i18n="upload.filesNeverLeave">
               Your files never leave your device.
             </p>
           </div>
@@ -162,7 +162,7 @@
           <button
             id="add-more-btn"
             type="button"
-            class="btn bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2.5 min-h-[44px] rounded-lg flex items-center gap-2"
+            class="btn dp-btn-primary px-4 py-2.5 min-h-[44px] flex items-center gap-2"
           >
             <i data-lucide="plus"></i>
             <span data-i18n="upload.addMore">Add More Files</span>
@@ -170,7 +170,7 @@
           <button
             id="clear-files-btn"
             type="button"
-            class="btn bg-gray-700 hover:bg-gray-600 text-white font-semibold px-4 py-2.5 min-h-[44px] rounded-lg flex items-center gap-2"
+            class="btn dp-btn-secondary px-4 py-2.5 min-h-[44px] flex items-center gap-2"
           >
             <i data-lucide="trash-2"></i>
             <span data-i18n="upload.clearAll">Clear All</span>
@@ -179,31 +179,31 @@
 
         <div id="merge-options" class="hidden mt-6">
           <div
-            class="flex gap-2 p-1 rounded-lg bg-gray-900 border border-gray-700 mb-4"
+            class="flex gap-2 p-1 rounded-[var(--ds-rounded-md)] bg-[var(--ds-color-surface-muted)] border border-[var(--ds-color-border)] mb-4"
           >
             <button
               id="file-mode-btn"
               type="button"
-              class="flex-1 btn bg-indigo-600 text-white font-semibold py-2.5 min-h-[44px] rounded-md"
+              class="flex-1 btn bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] font-semibold py-2.5 min-h-[44px] rounded-[var(--ds-rounded-sm)]"
             >
               File Mode
             </button>
             <button
               id="page-mode-btn"
               type="button"
-              class="flex-1 btn text-gray-200 font-semibold py-2.5 min-h-[44px] rounded-md"
+              class="flex-1 btn text-[var(--ds-color-heading)] hover:bg-[var(--ds-color-surface)] font-semibold py-2.5 min-h-[44px] rounded-[var(--ds-rounded-sm)]"
             >
               Page Mode
             </button>
           </div>
 
           <div id="file-mode-panel">
-            <div class="p-3 bg-gray-900 rounded-lg border border-gray-700 mb-3">
-              <p class="text-sm text-gray-300">
-                <strong class="text-white">How it works:</strong>
+            <div class="dp-subpanel p-3.5 mb-3">
+              <p class="text-sm text-[var(--ds-color-heading)]">
+                <strong>How it works:</strong>
               </p>
               <ul
-                class="list-disc list-inside text-xs text-gray-400 mt-1 space-y-1"
+                class="list-disc list-inside text-xs text-[var(--ds-color-on-surface)] mt-1.5 space-y-1 leading-relaxed"
               >
                 <li>
                   Click and drag the
@@ -227,12 +227,12 @@
           </div>
 
           <div id="page-mode-panel" class="hidden">
-            <div class="p-3 bg-gray-900 rounded-lg border border-gray-700 mb-3">
-              <p class="text-sm text-gray-300">
-                <strong class="text-white">How it works:</strong>
+            <div class="dp-subpanel p-3.5 mb-3">
+              <p class="text-sm text-[var(--ds-color-heading)]">
+                <strong>How it works:</strong>
               </p>
               <ul
-                class="list-disc list-inside text-xs text-gray-400 mt-1 space-y-1"
+                class="list-disc list-inside text-xs text-[var(--ds-color-on-surface)] mt-1.5 space-y-1 leading-relaxed"
               >
                 <li>All pages from your uploaded PDFs are shown below.</li>
                 <li>
@@ -243,27 +243,27 @@
             </div>
             <div
               id="page-merge-preview"
-              class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-4 p-4 bg-gray-900 rounded-lg border border-gray-700 min-h-[200px]"
+              class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-4 p-4 bg-[var(--ds-color-surface-muted)] rounded-[var(--ds-rounded-md)] border border-[var(--ds-color-border)] min-h-[200px]"
             ></div>
           </div>
 
           <label
-            class="mt-4 flex items-start gap-2 text-sm text-gray-300 cursor-pointer"
+            class="mt-4 flex items-start gap-2.5 text-sm text-[var(--ds-color-on-surface)] cursor-pointer"
           >
             <input
               type="checkbox"
               id="retain-page-labels"
-              class="mt-0.5 w-4 h-4 rounded text-indigo-600 bg-gray-700 border-gray-600"
+              class="dp-checkbox mt-0.5 w-4 h-4 rounded"
             />
             <span>
               <span
-                class="font-medium"
+                class="font-medium text-[var(--ds-color-heading)]"
                 data-i18n="tools:mergePdf.retainPageLabels"
               >
                 Keep original page labels from each file
               </span>
               <span
-                class="block text-xs text-gray-400 mt-0.5"
+                class="block text-xs text-[var(--ds-color-secondary)] mt-0.5 leading-relaxed"
                 data-i18n="tools:mergePdf.retainPageLabelsHint"
               >
                 Off (default): the merged PDF uses natural page numbering 1 to
@@ -274,15 +274,15 @@
           </label>
 
           <label
-            class="mt-4 flex items-start gap-2 text-sm text-gray-300 cursor-pointer"
+            class="mt-4 flex items-start gap-2.5 text-sm text-[var(--ds-color-on-surface)] cursor-pointer"
           >
             <input
               type="checkbox"
               id="remove-duplicate-fonts"
-              class="mt-0.5 w-4 h-4 rounded text-indigo-600 bg-gray-700 border-gray-600"
+              class="dp-checkbox mt-0.5 w-4 h-4 rounded"
             />
             <span
-              class="font-medium"
+              class="font-medium text-[var(--ds-color-heading)]"
               data-i18n="tools:mergePdf.removeDuplicateFonts"
             >
               Remove duplicate fonts
@@ -302,15 +302,16 @@
       role="dialog"
       aria-modal="true"
       aria-labelledby="loader-text"
-      class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50"
+      class="hidden fixed inset-0 bg-[#162238]/60 flex items-center justify-center z-50 p-4"
     >
       <div
-        class="bg-gray-800 p-8 rounded-lg flex flex-col items-center gap-4 border border-gray-700 shadow-xl"
+        data-loader-card="true"
+        class="bg-[var(--ds-color-surface)] p-8 rounded-[var(--ds-rounded-lg)] flex flex-col items-center gap-4 border border-[var(--ds-color-border)] shadow-xl"
       >
         <div class="solid-spinner"></div>
         <p
           id="loader-text"
-          class="text-white text-lg font-medium"
+          class="text-[var(--ds-color-heading)] text-base font-semibold"
           data-i18n="loader.processing"
         >
           Đang xử lý...
@@ -324,24 +325,24 @@
       role="dialog"
       aria-modal="true"
       aria-labelledby="alert-title"
-      class="fixed inset-0 bg-gray-900 bg-opacity-90 flex items-center justify-center z-50 hidden p-4"
+      class="fixed inset-0 bg-[#162238]/60 flex items-center justify-center z-50 hidden p-4"
     >
       <div
-        class="bg-gray-800 rounded-lg shadow-xl p-6 max-w-sm w-full border border-gray-700"
+        class="bg-[var(--ds-color-surface)] rounded-[var(--ds-rounded-lg)] shadow-xl p-6 max-w-sm w-full border border-[var(--ds-color-border)]"
       >
         <h2
           id="alert-title"
-          class="text-xl font-bold text-white mb-2"
+          class="font-serif text-xl font-semibold text-[var(--ds-color-heading)] mb-2"
           data-i18n="alert.title"
         >
           Thông báo
         </h2>
-        <p id="alert-message" class="text-gray-200 mb-6 whitespace-pre-line"></p>
+        <p id="alert-message" class="text-[var(--ds-color-on-surface)] text-sm mb-6 whitespace-pre-line leading-relaxed"></p>
         <button
           id="alert-ok"
           type="button"
           data-i18n="alert.ok"
-          class="w-full min-h-[44px] bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors duration-200"
+          class="w-full min-h-[44px] bg-[var(--ds-color-primary)] hover:bg-[var(--ds-color-primary-hover)] text-[var(--ds-color-on-primary)] font-semibold py-2.5 px-4 rounded-[var(--ds-rounded-sm)] transition-colors duration-200"
         >
           Đồng ý
         </button>

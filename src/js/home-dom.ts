@@ -49,13 +49,13 @@ export const showLoader = (text = t('common.loading'), progress?: number) => {
         progressContainer = document.createElement('div');
         progressContainer.className = 'loader-progress-container w-64 mt-4';
         progressContainer.innerHTML = `
-                    <div class="bg-gray-700 rounded-full h-2 overflow-hidden">
-                        <div class="loader-progress-bar bg-indigo-500 h-full transition-all duration-300" style="width: 0%"></div>
+                    <div class="bg-[var(--ds-color-border)] rounded-full h-2 overflow-hidden">
+                        <div class="loader-progress-bar bg-[var(--ds-color-primary)] h-full transition-all duration-300" style="width: 0%"></div>
                     </div>
-                    <p class="loader-progress-text text-xs text-gray-400 mt-1 text-center">0%</p>
+                    <p class="loader-progress-text text-xs text-[var(--ds-color-secondary)] tabular-nums mt-1.5 text-center">0%</p>
                 `;
         loaderModal
-          .querySelector('.bg-gray-800')
+          .querySelector('[data-loader-card], .bg-gray-800')
           ?.appendChild(progressContainer);
         progressBar = progressContainer.querySelector(
           '.loader-progress-bar'
@@ -117,7 +117,12 @@ export const showAlert = (
         'border-emerald-500',
         'border-amber-500',
         'border-indigo-500',
-        'border-gray-700'
+        'border-gray-700',
+        'border-[var(--ds-color-danger)]',
+        'border-[var(--ds-color-success)]',
+        'border-[var(--ds-color-warning)]',
+        'border-[var(--ds-color-primary)]',
+        'border-[var(--ds-color-border)]'
       );
       let badge = card.querySelector<HTMLElement>('.alert-status-badge');
       if (!badge) {
@@ -128,24 +133,24 @@ export const showAlert = (
       }
 
       if (type === 'success') {
-        card.classList.add('border-emerald-500');
+        card.classList.add('border-[var(--ds-color-success)]');
         badge.className =
-          'alert-status-badge inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-3 bg-emerald-950 text-emerald-200 border border-emerald-600';
+          'alert-status-badge inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-3 bg-[var(--ds-color-success-surface)] text-[var(--ds-color-success)] border border-[var(--ds-color-success)]/30';
         badge.textContent = `✓ ${trText('Success')}`;
       } else if (type === 'warning') {
-        card.classList.add('border-amber-500');
+        card.classList.add('border-[var(--ds-color-warning)]');
         badge.className =
-          'alert-status-badge inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-3 bg-amber-950 text-amber-200 border border-amber-600';
+          'alert-status-badge inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-3 bg-[var(--ds-color-warning-surface)] text-[var(--ds-color-warning)] border border-[var(--ds-color-warning)]/30';
         badge.textContent = `! ${trText('Warning')}`;
       } else if (type === 'info') {
-        card.classList.add('border-indigo-500');
+        card.classList.add('border-[var(--ds-color-primary)]');
         badge.className =
-          'alert-status-badge inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-3 bg-indigo-950 text-indigo-200 border border-indigo-500';
+          'alert-status-badge inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-3 bg-[var(--ds-color-surface-tint)] text-[var(--ds-color-primary)] border border-[var(--ds-color-primary)]/25';
         badge.textContent = `i ${trText('Notice')}`;
       } else {
-        card.classList.add('border-red-500');
+        card.classList.add('border-[var(--ds-color-danger)]');
         badge.className =
-          'alert-status-badge inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-3 bg-red-950 text-red-200 border border-red-600';
+          'alert-status-badge inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-3 bg-[var(--ds-color-danger-surface)] text-[var(--ds-color-danger)] border border-[var(--ds-color-danger)]/30';
         badge.textContent = `✕ ${trText('Error')}`;
       }
     }

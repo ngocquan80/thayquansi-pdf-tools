@@ -31,40 +31,40 @@ function ensureSingleModal(): HTMLDivElement {
   modal.setAttribute('aria-modal', 'true');
   modal.setAttribute('aria-labelledby', 'password-modal-title');
   modal.className =
-    'fixed inset-0 bg-black/70 backdrop-blur-sm z-[100] hidden items-center justify-center p-4';
+    'fixed inset-0 bg-[#162238]/60 backdrop-blur-sm z-[100] hidden items-center justify-center p-4';
   modal.innerHTML = `
-    <div class="bg-gray-800 rounded-xl border border-gray-700 shadow-2xl max-w-md w-full overflow-hidden">
+    <div class="bg-[var(--ds-color-surface)] rounded-[var(--ds-rounded-lg)] border border-[var(--ds-color-border)] shadow-xl max-w-md w-full overflow-hidden">
       <div class="p-6">
         <div class="flex items-start gap-4 mb-4">
-          <div class="w-12 h-12 flex items-center justify-center rounded-full bg-indigo-500/10 flex-shrink-0">
-            <i data-lucide="lock" class="w-6 h-6 text-indigo-400"></i>
+          <div class="w-12 h-12 flex items-center justify-center rounded-full bg-[var(--ds-color-surface-tint)] border border-[var(--ds-color-border)] flex-shrink-0">
+            <i data-lucide="lock" class="w-6 h-6 text-[var(--ds-color-primary)]"></i>
           </div>
-          <div class="flex-1">
-            <h3 id="password-modal-title" class="text-xl font-bold text-white mb-1">${trHtml('Password Required')}</h3>
-            <p id="password-modal-subtitle" class="text-gray-400 text-sm truncate"></p>
+          <div class="flex-1 min-w-0">
+            <h3 id="password-modal-title" class="font-serif text-xl font-semibold text-[var(--ds-color-heading)] mb-1">${trHtml('Password Required')}</h3>
+            <p id="password-modal-subtitle" class="text-[var(--ds-color-secondary)] text-sm truncate"></p>
           </div>
         </div>
         <div class="mt-4">
           <div class="relative">
             <input type="password" id="password-modal-input"
-              class="w-full bg-gray-700 border border-gray-600 text-gray-200 rounded-lg px-4 py-2.5 pr-10 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              class="dp-input w-full min-h-[44px] rounded-[var(--ds-rounded-sm)] px-4 py-2.5 pr-11 text-sm"
               placeholder="${trHtml('Enter password')}" autocomplete="off" />
             <button id="password-modal-toggle" type="button"
-              class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-200">
+              class="absolute right-2 top-1/2 -translate-y-1/2 min-w-[36px] min-h-[36px] flex items-center justify-center text-[var(--ds-color-secondary)] hover:text-[var(--ds-color-heading)]">
               <i data-lucide="eye" class="w-4 h-4"></i>
             </button>
           </div>
-          <p id="password-modal-error" class="text-xs text-red-400 mt-2 hidden"></p>
-          <p id="password-modal-progress" class="text-xs text-gray-400 mt-2 hidden"></p>
+          <p id="password-modal-error" class="text-xs font-medium text-[var(--ds-color-danger)] mt-2 hidden"></p>
+          <p id="password-modal-progress" class="text-xs text-[var(--ds-color-secondary)] mt-2 hidden"></p>
         </div>
       </div>
-      <div class="flex gap-3 p-4 border-t border-gray-700">
+      <div class="flex gap-3 p-4 bg-[var(--ds-color-surface-muted)] border-t border-[var(--ds-color-border)]">
         <button id="password-modal-cancel"
-          class="flex-1 px-4 py-2.5 bg-gray-700 hover:bg-gray-600 text-white rounded-lg font-medium transition-colors">
+          class="flex-1 min-h-[44px] px-4 py-2.5 dp-btn-secondary transition-colors">
           ${trHtml('Skip')}
         </button>
         <button id="password-modal-submit"
-          class="flex-1 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-medium transition-colors">
+          class="flex-1 min-h-[44px] px-4 py-2.5 dp-btn-primary transition-colors">
           ${trHtml('Unlock')}
         </button>
       </div>
@@ -83,46 +83,46 @@ function ensureBatchModal(): HTMLDivElement {
   modal.setAttribute('aria-modal', 'true');
   modal.setAttribute('aria-labelledby', 'batch-modal-title');
   modal.className =
-    'fixed inset-0 bg-black/70 backdrop-blur-sm z-[100] hidden items-center justify-center p-4';
+    'fixed inset-0 bg-[#162238]/60 backdrop-blur-sm z-[100] hidden items-center justify-center p-4';
   modal.innerHTML = `
-    <div class="bg-gray-800 rounded-xl border border-gray-700 shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
+    <div class="bg-[var(--ds-color-surface)] rounded-[var(--ds-rounded-lg)] border border-[var(--ds-color-border)] shadow-xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
       <div class="p-6 overflow-y-auto flex-1 min-h-0">
         <div class="flex items-start gap-4 mb-4">
-          <div class="w-12 h-12 flex items-center justify-center rounded-full bg-indigo-500/10 flex-shrink-0">
-            <i data-lucide="lock" class="w-6 h-6 text-indigo-400"></i>
+          <div class="w-12 h-12 flex items-center justify-center rounded-full bg-[var(--ds-color-surface-tint)] border border-[var(--ds-color-border)] flex-shrink-0">
+            <i data-lucide="lock" class="w-6 h-6 text-[var(--ds-color-primary)]"></i>
           </div>
           <div class="flex-1">
-            <h3 id="batch-modal-title" class="text-xl font-bold text-white mb-1"></h3>
-            <p class="text-gray-400 text-sm">${trHtml('Enter passwords for each encrypted file')}</p>
+            <h3 id="batch-modal-title" class="font-serif text-xl font-semibold text-[var(--ds-color-heading)] mb-1"></h3>
+            <p class="text-[var(--ds-color-secondary)] text-sm">${trHtml('Enter passwords for each encrypted file')}</p>
           </div>
         </div>
         <div class="flex items-center gap-2 mt-3 mb-3">
           <input type="checkbox" id="batch-modal-same-pw" checked
-            class="w-4 h-4 rounded bg-gray-700 border-gray-600 text-indigo-500 focus:ring-indigo-500 focus:ring-offset-0 cursor-pointer" />
-          <label for="batch-modal-same-pw" class="text-sm text-gray-300 cursor-pointer select-none">${trHtml('Use same password for all files')}</label>
+            class="dp-checkbox w-4 h-4 rounded cursor-pointer" />
+          <label for="batch-modal-same-pw" class="text-sm text-[var(--ds-color-heading)] font-medium cursor-pointer select-none">${trHtml('Use same password for all files')}</label>
         </div>
         <div id="batch-modal-shared" class="mb-3">
           <div class="relative">
             <input type="password" id="batch-modal-shared-input"
-              class="w-full bg-gray-700 border border-gray-600 text-gray-200 rounded-lg px-4 py-2.5 pr-10 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              class="dp-input w-full min-h-[44px] rounded-[var(--ds-rounded-sm)] px-4 py-2.5 pr-11 text-sm"
               placeholder="${trHtml('Password for all files')}" autocomplete="off" />
             <button id="batch-modal-shared-toggle" type="button"
-              class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-200">
+              class="absolute right-2 top-1/2 -translate-y-1/2 min-w-[36px] min-h-[36px] flex items-center justify-center text-[var(--ds-color-secondary)] hover:text-[var(--ds-color-heading)]">
               <i data-lucide="eye" class="w-4 h-4"></i>
             </button>
           </div>
         </div>
         <div id="batch-modal-filelist" class="space-y-2 hidden"></div>
-        <p id="batch-modal-error" class="text-xs text-red-400 mt-2 hidden"></p>
-        <p id="batch-modal-progress" class="text-xs text-gray-400 mt-2 hidden"></p>
+        <p id="batch-modal-error" class="text-xs font-medium text-[var(--ds-color-danger)] mt-2 hidden"></p>
+        <p id="batch-modal-progress" class="text-xs text-[var(--ds-color-secondary)] mt-2 hidden"></p>
       </div>
-      <div class="flex gap-3 p-4 border-t border-gray-700 flex-shrink-0">
+      <div class="flex gap-3 p-4 bg-[var(--ds-color-surface-muted)] border-t border-[var(--ds-color-border)] flex-shrink-0">
         <button id="batch-modal-cancel"
-          class="flex-1 px-4 py-2.5 bg-gray-700 hover:bg-gray-600 text-white rounded-lg font-medium transition-colors">
+          class="flex-1 min-h-[44px] px-4 py-2.5 dp-btn-secondary transition-colors">
           ${trHtml('Skip All')}
         </button>
         <button id="batch-modal-submit"
-          class="flex-1 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-medium transition-colors">
+          class="flex-1 min-h-[44px] px-4 py-2.5 dp-btn-primary transition-colors">
           ${trHtml('Unlock All')}
         </button>
       </div>
@@ -472,14 +472,14 @@ export async function promptAndDecryptBatch(
   filelistEl.innerHTML = fileNames
     .map(
       (name, i) =>
-        `<div class="flex items-center gap-2 p-2 bg-gray-700/50 rounded-lg transition-all" data-file-idx="${i}">
-          <i data-lucide="file-lock" class="w-4 h-4 text-indigo-400 flex-shrink-0" data-icon-idx="${i}"></i>
-          <span class="text-sm text-gray-300 truncate flex-1" title="${esc(name)}">${esc(name)}</span>
+        `<div class="flex items-center gap-2 p-2.5 bg-[var(--ds-color-ground)] border border-[var(--ds-color-border)] rounded-[var(--ds-rounded-sm)] transition-all" data-file-idx="${i}">
+          <i data-lucide="file-lock" class="w-4 h-4 text-[var(--ds-color-primary)] flex-shrink-0" data-icon-idx="${i}"></i>
+          <span class="text-sm text-[var(--ds-color-heading)] truncate flex-1" title="${esc(name)}">${esc(name)}</span>
           <div class="flex items-center gap-1.5 flex-shrink-0">
             <input type="password" data-pw-idx="${i}" placeholder="${trHtml('Password')}"
-              class="w-32 bg-gray-600 border border-gray-500 text-gray-200 rounded px-2 py-1 text-xs focus:ring-1 focus:ring-indigo-500 focus:border-transparent" autocomplete="off" />
+              class="dp-input w-32 rounded px-2 py-1 text-xs" autocomplete="off" />
             <button type="button" data-skip-idx="${i}" title="${trHtml('Skip this file')}"
-              class="p-1 rounded text-gray-400 hover:text-red-400 hover:bg-gray-600 transition-colors">
+              class="p-1 rounded text-[var(--ds-color-secondary)] hover:text-[var(--ds-color-danger)] hover:bg-[var(--ds-color-danger-surface)] transition-colors">
               <i data-lucide="x" class="w-3.5 h-3.5"></i>
             </button>
           </div>

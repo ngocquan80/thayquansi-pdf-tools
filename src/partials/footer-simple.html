@@ -1,39 +1,39 @@
-<footer class="mt-16 border-t border-gray-700 bg-gray-900/80 py-8" data-simple-footer="true">
-  <div class="container mx-auto px-4 space-y-6">
-    <nav aria-label="Danh mục 10 tiện ích PDF 0đ" class="pb-5 border-b border-gray-800">
-      <p class="text-xs font-semibold uppercase tracking-wider text-gray-300 mb-3">
+<footer class="dp-footer mt-16 border-t border-white/10 bg-[var(--ds-color-accent)] text-[var(--ds-color-on-accent)] py-10" data-simple-footer="true">
+  <div class="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-6">
+    <nav aria-label="Danh mục 10 tiện ích PDF 0đ" class="pb-5 border-b border-white/15">
+      <p class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-3">
         10 tiện ích PDF 0đ chạy cục bộ
       </p>
-      <ul class="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+      <ul class="flex flex-wrap gap-x-5 gap-y-1 text-xs sm:text-sm">
         <li>
-          <a href="{{baseUrl}}merge-pdf" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">Ghép PDF</a>
+          <a href="{{baseUrl}}merge-pdf" class="dp-footer-link inline-flex items-center min-h-[44px] py-2">Ghép PDF</a>
         </li>
         <li>
-          <a href="{{baseUrl}}split-pdf" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">Tách trang PDF</a>
+          <a href="{{baseUrl}}split-pdf" class="dp-footer-link inline-flex items-center min-h-[44px] py-2">Tách trang PDF</a>
         </li>
         <li>
-          <a href="{{baseUrl}}organize-pdf" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">Sắp xếp &amp; Xóa trang</a>
+          <a href="{{baseUrl}}organize-pdf" class="dp-footer-link inline-flex items-center min-h-[44px] py-2">Sắp xếp &amp; Xóa trang</a>
         </li>
         <li>
-          <a href="{{baseUrl}}rotate-pdf" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">Xoay trang PDF</a>
+          <a href="{{baseUrl}}rotate-pdf" class="dp-footer-link inline-flex items-center min-h-[44px] py-2">Xoay trang PDF</a>
         </li>
         <li>
-          <a href="{{baseUrl}}image-to-pdf" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">Ảnh sang PDF</a>
+          <a href="{{baseUrl}}image-to-pdf" class="dp-footer-link inline-flex items-center min-h-[44px] py-2">Ảnh sang PDF</a>
         </li>
         <li>
-          <a href="{{baseUrl}}pdf-to-jpg" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">PDF sang Ảnh (JPG)</a>
+          <a href="{{baseUrl}}pdf-to-jpg" class="dp-footer-link inline-flex items-center min-h-[44px] py-2">PDF sang Ảnh (JPG)</a>
         </li>
         <li>
-          <a href="{{baseUrl}}compress-pdf" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">Nén dung lượng PDF</a>
+          <a href="{{baseUrl}}compress-pdf" class="dp-footer-link inline-flex items-center min-h-[44px] py-2">Nén dung lượng PDF</a>
         </li>
         <li>
-          <a href="{{baseUrl}}page-numbers" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">Đánh số trang</a>
+          <a href="{{baseUrl}}page-numbers" class="dp-footer-link inline-flex items-center min-h-[44px] py-2">Đánh số trang</a>
         </li>
         <li>
-          <a href="{{baseUrl}}n-up-pdf" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">In 2–4 trang lên 1 tờ A4</a>
+          <a href="{{baseUrl}}n-up-pdf" class="dp-footer-link inline-flex items-center min-h-[44px] py-2">In 2–4 trang lên 1 tờ A4</a>
         </li>
         <li>
-          <a href="{{baseUrl}}add-watermark" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">Chèn chữ chìm (Watermark)</a>
+          <a href="{{baseUrl}}add-watermark" class="dp-footer-link inline-flex items-center min-h-[44px] py-2">Chèn chữ chìm (Watermark)</a>
         </li>
       </ul>
     </nav>
@@ -45,36 +45,38 @@
             id="footer-logo"
             src="{{baseUrl}}{{#if brandLogo}}{{brandLogo}}{{else}}images/favicon.svg{{/if}}"
             alt="Biểu tượng Tiện ích PDF 0đ"
-            class="h-7 w-7"
+            width="28"
+            height="28"
+            class="h-7 w-7 rounded-md"
           />
-          <span id="footer-brand" class="text-white font-bold text-base">
+          <span id="footer-brand" class="font-serif text-[var(--ds-color-on-accent)] font-bold text-base sm:text-lg">
             {{#if brandName}}{{brandName}}{{else}}Tiện ích PDF 0đ{{/if}} — Học và làm từ nhu cầu
           </span>
         </div>
-        <p id="footer-copyright" class="text-gray-300 text-sm leading-relaxed">
+        <p id="footer-copyright" class="text-slate-200 text-sm leading-relaxed">
           {{#if footerText}}{{footerText}}{{else}}Phục vụ cộng đồng giáo viên Việt Nam hoàn toàn miễn phí 0đ. Không lưu trữ hay thu thập tệp tài liệu.{{/if}}
         </p>
-        <p class="text-gray-300 text-xs leading-relaxed">
-          Biên tập &amp; Việt hóa bởi <strong>Thầy Nguyễn Ngọc Quân — Giáo viên Vật lí</strong> (Trường THPT Phước Kiển, TP.HCM).
+        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+          Biên tập &amp; Việt hóa bởi <strong class="text-white">Thầy Nguyễn Ngọc Quân — Giáo viên Vật lí</strong> (Trường THPT Phước Kiển, TP.HCM).
         </p>
-        <p class="text-gray-300 text-xs leading-relaxed">
-          Xây dựng trên dự án mã nguồn mở <strong>BentoPDF</strong> (phiên bản
-          <span id="app-version">{{appVersion}}</span>) theo giấy phép
-          <strong>GNU AGPL-3.0</strong>.
+        <p class="text-slate-300 text-xs leading-relaxed">
+          Xây dựng trên dự án mã nguồn mở <strong class="text-white">BentoPDF</strong> (phiên bản
+          <span id="app-version" class="tabular-nums">{{appVersion}}</span>) theo giấy phép
+          <strong class="text-white">GNU AGPL-3.0</strong>.
         </p>
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 pt-1 text-xs">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 pt-1 text-xs sm:text-sm">
           {{#if sourceRepoUrl}}
           <a
             href="{{sourceRepoUrl}}"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center min-h-[44px] py-2 text-indigo-300 hover:text-indigo-200 underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded"
+            class="dp-footer-accent-link inline-flex items-center min-h-[44px] py-2 rounded"
           >
             Mã nguồn mở (AGPL-3.0)
           </a>
           {{else}}
           <span
-            class="inline-flex items-center min-h-[44px] py-2 text-gray-300"
+            class="inline-flex items-center min-h-[44px] py-2 text-slate-300"
             data-source-repo-status="local-poc"
           >
             Mã nguồn fork (AGPL-3.0): Bản thử nghiệm cục bộ (chưa công khai kho)
@@ -84,7 +86,7 @@
             href="https://github.com/alam00000/bentopdf"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center min-h-[44px] py-2 text-indigo-300 hover:text-indigo-200 underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded"
+            class="dp-footer-accent-link inline-flex items-center min-h-[44px] py-2 rounded"
           >
             Dự án gốc BentoPDF
           </a>
@@ -92,28 +94,28 @@
             href="{{baseUrl}}LICENSE.txt"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center min-h-[44px] py-2 text-indigo-300 hover:text-indigo-200 underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded"
+            class="dp-footer-accent-link inline-flex items-center min-h-[44px] py-2 rounded"
           >
             Giấy phép AGPL-3.0
           </a>
           <a
             href="https://thayquansi.id.vn/"
             rel="noopener noreferrer"
-            class="inline-flex items-center min-h-[44px] py-2 text-indigo-300 hover:text-indigo-200 underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded"
+            class="dp-footer-accent-link inline-flex items-center min-h-[44px] py-2 rounded"
           >
             Trang chủ thayquansi.id.vn
           </a>
           <a
             href="https://thayquansi.id.vn/gioi-thieu/"
             rel="noopener noreferrer"
-            class="inline-flex items-center min-h-[44px] py-2 text-indigo-300 hover:text-indigo-200 underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded"
+            class="dp-footer-accent-link inline-flex items-center min-h-[44px] py-2 rounded"
           >
             Giới thiệu tác giả
           </a>
           <a
             href="https://thayquansi.id.vn/contact/"
             rel="noopener noreferrer"
-            class="inline-flex items-center min-h-[44px] py-2 text-indigo-300 hover:text-indigo-200 underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded"
+            class="dp-footer-accent-link inline-flex items-center min-h-[44px] py-2 rounded"
           >
             Góp ý &amp; báo lỗi
           </a>

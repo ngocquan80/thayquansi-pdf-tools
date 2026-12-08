@@ -107,12 +107,12 @@ export const renderPageThumbnails = async (
 
     const pageNumSpan = document.createElement('div');
     pageNumSpan.className =
-      'absolute top-1 left-1 bg-indigo-600 text-white text-xs px-2 py-1 rounded-md font-semibold shadow-lg z-10 pointer-events-none';
+      'page-number-badge absolute top-1 left-1 bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] text-xs px-2 py-1 rounded-[var(--ds-rounded-sm)] font-semibold tabular-nums shadow-sm z-10 pointer-events-none';
     pageNumSpan.textContent = pageNumber.toString();
 
     if (toolId === 'organize') {
       wrapper.className =
-        'page-thumbnail relative cursor-move flex flex-col items-center gap-1 p-2 border-2 border-gray-600 hover:border-indigo-500 rounded-lg bg-gray-700 transition-colors group';
+        'page-thumbnail relative cursor-move flex flex-col items-center gap-1 p-2 border border-[var(--ds-color-border)] hover:border-[var(--ds-color-primary)] rounded-[var(--ds-rounded-md)] bg-[var(--ds-color-ground)] transition-colors group';
 
       imgContainer.appendChild(pageNumSpan);
       wrapper.appendChild(imgContainer);
@@ -120,7 +120,7 @@ export const renderPageThumbnails = async (
       const deleteBtn = document.createElement('button');
       deleteBtn.type = 'button';
       deleteBtn.className =
-        'delete-page-btn absolute top-1 right-1 bg-red-600 hover:bg-red-500 text-white rounded-full w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center z-10';
+        'delete-page-btn absolute top-1 right-1 bg-[var(--ds-color-danger)] hover:bg-red-800 text-white rounded-full w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center z-10';
       deleteBtn.setAttribute('aria-label', trText('Delete page'));
       deleteBtn.innerHTML = '&times;';
       deleteBtn.addEventListener('click', (e) => {
@@ -129,7 +129,7 @@ export const renderPageThumbnails = async (
         // Renumber remaining pages
         const pages = container.querySelectorAll('.page-thumbnail');
         pages.forEach((page, index) => {
-          const numSpan = page.querySelector('.bg-indigo-600');
+          const numSpan = page.querySelector('.page-number-badge, .bg-indigo-600');
           if (numSpan) {
             numSpan.textContent = (index + 1).toString();
           }
@@ -141,7 +141,7 @@ export const renderPageThumbnails = async (
       wrapper.appendChild(deleteBtn);
     } else if (toolId === 'rotate') {
       wrapper.className =
-        'page-rotator-item flex flex-col items-center gap-2 p-2 border-2 border-gray-600 hover:border-indigo-500 rounded-lg bg-gray-700 transition-colors relative group';
+        'page-rotator-item flex flex-col items-center gap-2 p-2 border border-[var(--ds-color-border)] hover:border-[var(--ds-color-primary)] rounded-[var(--ds-rounded-md)] bg-[var(--ds-color-ground)] transition-colors relative group';
 
       // Read rotation from state (handles "Rotate All" on lazy-loaded pages)
       const rotationStateArray = getRotationState();
@@ -166,23 +166,23 @@ export const renderPageThumbnails = async (
       // Custom Stepper Component
       const stepperContainer = document.createElement('div');
       stepperContainer.className =
-        'flex items-center border border-gray-600 rounded-md bg-gray-800 overflow-hidden w-24 h-8';
+        'flex items-center border border-[var(--ds-color-border-strong)] rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-surface)] overflow-hidden w-24 h-9';
 
       const decrementBtn = document.createElement('button');
       decrementBtn.className =
-        'px-2 h-full text-gray-400 hover:text-white hover:bg-gray-700 border-r border-gray-600 transition-colors flex items-center justify-center';
+        'px-2 h-full text-[var(--ds-color-heading)] hover:bg-[var(--ds-color-surface-muted)] border-r border-[var(--ds-color-border)] transition-colors flex items-center justify-center';
       decrementBtn.innerHTML = '<i data-lucide="minus" class="w-3 h-3"></i>';
 
       const angleInput = document.createElement('input');
       angleInput.type = 'number';
       angleInput.className =
-        'no-spinner w-full h-full bg-transparent text-white text-xs text-center focus:outline-none appearance-none m-0 p-0 border-none';
+        'no-spinner w-full h-full bg-transparent text-[var(--ds-color-heading)] text-xs font-medium tabular-nums text-center focus:outline-none appearance-none m-0 p-0 border-none';
       angleInput.value = initialRotation.toString();
       angleInput.placeholder = '0';
 
       const incrementBtn = document.createElement('button');
       incrementBtn.className =
-        'px-2 h-full text-gray-400 hover:text-white hover:bg-gray-700 border-l border-gray-600 transition-colors flex items-center justify-center';
+        'px-2 h-full text-[var(--ds-color-heading)] hover:bg-[var(--ds-color-surface-muted)] border-l border-[var(--ds-color-border)] transition-colors flex items-center justify-center';
       incrementBtn.innerHTML = '<i data-lucide="plus" class="w-3 h-3"></i>';
 
       // Helper to update rotation
@@ -225,7 +225,7 @@ export const renderPageThumbnails = async (
       const rotateBtn = document.createElement('button');
       rotateBtn.type = 'button';
       rotateBtn.className =
-        'rotate-btn btn bg-gray-700 hover:bg-gray-600 min-w-[44px] min-h-[44px] p-2 rounded-md text-gray-200 transition-colors flex-shrink-0 flex items-center justify-center';
+        'rotate-btn btn dp-btn-secondary min-w-[44px] min-h-[44px] p-2 transition-colors flex-shrink-0 flex items-center justify-center';
       rotateBtn.title = trText('Rotate +90°');
       rotateBtn.setAttribute('aria-label', trText('Rotate +90°'));
       rotateBtn.innerHTML = '<i data-lucide="rotate-cw" class="w-4 h-4"></i>';
@@ -331,14 +331,14 @@ export const renderFileDisplay = (container: HTMLElement, files: File[]) => {
     files.forEach((file: File) => {
       const fileDiv = document.createElement('div');
       fileDiv.className =
-        'flex items-center justify-between bg-gray-700 p-3 rounded-lg text-sm';
+        'flex items-center justify-between bg-[var(--ds-color-surface-tint)] border border-[var(--ds-color-border)] p-3 rounded-[var(--ds-rounded-sm)] text-sm';
 
       const nameSpan = document.createElement('span');
-      nameSpan.className = 'truncate font-medium text-gray-200';
+      nameSpan.className = 'truncate font-medium text-[var(--ds-color-heading)]';
       nameSpan.textContent = file.name;
 
       const sizeSpan = document.createElement('span');
-      sizeSpan.className = 'flex-shrink-0 ml-4 text-gray-400';
+      sizeSpan.className = 'flex-shrink-0 ml-4 text-[var(--ds-color-secondary)] tabular-nums';
       sizeSpan.textContent = formatBytes(file.size);
 
       fileDiv.append(nameSpan, sizeSpan);

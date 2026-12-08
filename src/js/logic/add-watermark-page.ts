@@ -84,14 +84,14 @@ function initializePage() {
   if (dropZone) {
     dropZone.addEventListener('dragover', (e) => {
       e.preventDefault();
-      dropZone.classList.add('border-indigo-500');
+      dropZone.classList.add('is-dragover');
     });
     dropZone.addEventListener('dragleave', () => {
-      dropZone.classList.remove('border-indigo-500');
+      dropZone.classList.remove('is-dragover');
     });
     dropZone.addEventListener('drop', (e) => {
       e.preventDefault();
-      dropZone.classList.remove('border-indigo-500');
+      dropZone.classList.remove('is-dragover');
       if (e.dataTransfer?.files.length) handleFiles(e.dataTransfer.files);
     });
   }
@@ -181,14 +181,14 @@ function updateFileDisplay() {
   fileDisplayArea.innerHTML = '';
   const fileDiv = document.createElement('div');
   fileDiv.className =
-    'flex items-center justify-between bg-gray-700 p-3 rounded-lg';
+    'flex items-center justify-between bg-[var(--ds-color-surface-tint)] border border-[var(--ds-color-border)] p-3 rounded-[var(--ds-rounded-sm)]';
   const infoContainer = document.createElement('div');
   infoContainer.className = 'flex flex-col flex-1 min-w-0';
   const nameSpan = document.createElement('div');
-  nameSpan.className = 'truncate font-medium text-gray-200 text-sm mb-1';
+  nameSpan.className = 'truncate font-semibold text-[var(--ds-color-heading)] text-sm mb-0.5';
   nameSpan.textContent = pageState.file.name;
   const metaSpan = document.createElement('div');
-  metaSpan.className = 'text-xs text-gray-400';
+  metaSpan.className = 'text-xs text-[var(--ds-color-secondary)] tabular-nums';
   metaSpan.textContent = trText('{{size}} • {{getPageCount}} pages', {
     size: formatBytes(pageState.file.size),
     getPageCount: pageState.pdfDoc.getPageCount(),
@@ -197,7 +197,7 @@ function updateFileDisplay() {
   const removeBtn = document.createElement('button');
   removeBtn.type = 'button';
   removeBtn.className =
-    'ml-4 text-red-400 hover:text-red-300 hover:bg-gray-600/50 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0';
+    'ml-4 text-[var(--ds-color-danger)] hover:bg-[var(--ds-color-danger-surface)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0 transition-colors';
   const removeLabel = trText('Remove {{name}}', { name: pageState.file.name });
   removeBtn.title = removeLabel;
   removeBtn.setAttribute('aria-label', removeLabel);
@@ -437,16 +437,16 @@ function loadPageConfig(pageNum: number) {
 
   if (config.type === 'text') {
     typeTextBtn!.className =
-      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-indigo-600 text-white transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-semibold rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] transition-colors';
     typeImageBtn!.className =
-      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-gray-700 text-gray-200 hover:bg-gray-600 transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-[var(--ds-rounded-sm)] dp-btn-secondary transition-colors';
     textOptions?.classList.remove('hidden');
     imageOptions?.classList.add('hidden');
   } else {
     typeImageBtn!.className =
-      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-indigo-600 text-white transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-semibold rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] transition-colors';
     typeTextBtn!.className =
-      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-gray-700 text-gray-200 hover:bg-gray-600 transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-[var(--ds-rounded-sm)] dp-btn-secondary transition-colors';
     textOptions?.classList.add('hidden');
     imageOptions?.classList.remove('hidden');
   }
@@ -572,9 +572,9 @@ function setupEditorControls() {
   typeTextBtn?.addEventListener('click', () => {
     watermarkType = 'text';
     typeTextBtn.className =
-      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-indigo-600 text-white transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-semibold rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] transition-colors';
     typeImageBtn!.className =
-      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-gray-700 text-gray-200 hover:bg-gray-600 transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-[var(--ds-rounded-sm)] dp-btn-secondary transition-colors';
     textOptions?.classList.remove('hidden');
     imageOptions?.classList.add('hidden');
     updateWatermarkOverlay();
@@ -583,9 +583,9 @@ function setupEditorControls() {
   typeImageBtn?.addEventListener('click', () => {
     watermarkType = 'image';
     typeImageBtn.className =
-      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-indigo-600 text-white transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-semibold rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] transition-colors';
     typeTextBtn!.className =
-      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-gray-700 text-gray-200 hover:bg-gray-600 transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-[var(--ds-rounded-sm)] dp-btn-secondary transition-colors';
     textOptions?.classList.add('hidden');
     imageOptions?.classList.remove('hidden');
     updateWatermarkOverlay();
@@ -707,10 +707,10 @@ function updatePresetHighlight(x: number, y: number) {
     const [bx, by] = pos.split(',').map(Number);
     if (Math.abs(bx - x) < 0.01 && Math.abs(by - y) < 0.01) {
       btn.className =
-        'pos-preset-btn py-2 px-2 min-h-[44px] text-xs bg-indigo-600 hover:bg-indigo-700 text-white rounded-md transition-colors';
+        'pos-preset-btn dp-btn-primary py-2 px-2 min-h-[44px] text-xs transition-colors';
     } else {
       btn.className =
-        'pos-preset-btn py-2 px-2 min-h-[44px] text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 rounded-md transition-colors';
+        'pos-preset-btn dp-btn-secondary py-2 px-2 min-h-[44px] text-xs transition-colors';
     }
   });
 }
@@ -737,9 +737,9 @@ function applyLayoutUI() {
   const dragHint = document.getElementById('drag-hint');
 
   const activeClass =
-    'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-indigo-600 text-white transition-colors';
+    'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-semibold rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] transition-colors';
   const inactiveClass =
-    'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-gray-700 text-gray-200 hover:bg-gray-600 transition-colors';
+    'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-[var(--ds-rounded-sm)] dp-btn-secondary transition-colors';
 
   const isTile = watermarkLayout === 'tile';
   if (singleBtn) singleBtn.className = isTile ? inactiveClass : activeClass;

@@ -153,7 +153,7 @@ async function renderPageMergeThumbnails() {
     ) => {
       const wrapper = document.createElement('div');
       wrapper.className =
-        'page-thumbnail relative cursor-move flex flex-col items-center gap-1 p-2 border-2 border-gray-600 hover:border-indigo-500 rounded-lg bg-gray-700 transition-colors';
+        'page-thumbnail relative cursor-move flex flex-col items-center gap-1 p-2 border border-[var(--ds-color-border)] hover:border-[var(--ds-color-primary)] rounded-[var(--ds-rounded-md)] bg-[var(--ds-color-surface)] transition-colors';
       wrapper.dataset.fileName = fileKey;
       wrapper.dataset.pageIndex = (pageNumber - 1).toString();
 
@@ -162,18 +162,18 @@ async function renderPageMergeThumbnails() {
 
       const img = document.createElement('img');
       img.src = canvas.toDataURL();
-      img.className = 'rounded-md shadow-md max-w-full h-auto';
+      img.className = 'rounded-md shadow-sm max-w-full h-auto';
 
       const pageNumDiv = document.createElement('div');
       pageNumDiv.className =
-        'absolute top-1 left-1 bg-indigo-600 text-white text-xs px-2 py-1 rounded-md font-semibold shadow-lg';
+        'page-number-badge absolute top-1 left-1 bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] text-xs px-2 py-1 rounded-[var(--ds-rounded-sm)] font-semibold tabular-nums shadow-sm';
       pageNumDiv.textContent = pageNumber.toString();
 
       imgContainer.append(img, pageNumDiv);
 
       const fileNamePara = document.createElement('p');
       fileNamePara.className =
-        'text-xs text-gray-400 truncate w-full text-center';
+        'text-xs text-[var(--ds-color-secondary)] truncate w-full text-center';
       const fullTitle = displayName
         ? `${displayName} (page ${pageNumber})`
         : trText('Page {{pageNumber}}', { pageNumber });
@@ -290,10 +290,10 @@ const resetState = async () => {
   const pagePanel = document.getElementById('page-mode-panel');
 
   if (fileModeBtn && pageModeBtn && filePanel && pagePanel) {
-    fileModeBtn.classList.add('bg-indigo-600', 'text-white');
-    fileModeBtn.classList.remove('bg-gray-700', 'text-gray-300');
-    pageModeBtn.classList.remove('bg-indigo-600', 'text-white');
-    pageModeBtn.classList.add('bg-gray-700', 'text-gray-300');
+    fileModeBtn.classList.add('bg-[var(--ds-color-primary)]', 'text-[var(--ds-color-on-primary)]');
+    fileModeBtn.classList.remove('bg-transparent', 'text-[var(--ds-color-heading)]', 'bg-gray-700', 'text-gray-300');
+    pageModeBtn.classList.remove('bg-[var(--ds-color-primary)]', 'text-[var(--ds-color-on-primary)]', 'bg-indigo-600', 'text-white');
+    pageModeBtn.classList.add('bg-transparent', 'text-[var(--ds-color-heading)]');
 
     filePanel.classList.remove('hidden');
     pagePanel.classList.add('hidden');
@@ -543,20 +543,20 @@ export async function refreshMergeUI() {
 
     const li = document.createElement('li');
     li.className =
-      'bg-gray-700 p-3 rounded-lg border border-gray-600 hover:border-indigo-500 transition-colors';
+      'bg-[var(--ds-color-ground)] p-3 rounded-[var(--ds-rounded-md)] border border-[var(--ds-color-border)] hover:border-[var(--ds-color-primary)] transition-colors';
     li.dataset.fileName = fileKey;
 
     const mainDiv = document.createElement('div');
     mainDiv.className = 'flex items-center justify-between';
 
     const nameSpan = document.createElement('span');
-    nameSpan.className = 'truncate font-medium text-white flex-1 mr-2';
+    nameSpan.className = 'truncate font-semibold text-[var(--ds-color-heading)] flex-1 mr-2 text-sm';
     nameSpan.title = f.name;
     nameSpan.textContent = f.name;
 
     const dragHandle = document.createElement('div');
     dragHandle.className =
-      'drag-handle cursor-move text-gray-400 hover:text-white p-1 rounded transition-colors';
+      'drag-handle cursor-move text-[var(--ds-color-secondary)] hover:text-[var(--ds-color-primary)] p-1 rounded transition-colors';
     dragHandle.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="5" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="19" r="1"/></svg>`; // Safe: static content
 
     mainDiv.append(nameSpan, dragHandle);
@@ -569,7 +569,7 @@ export async function refreshMergeUI() {
 
     const label = document.createElement('label');
     label.htmlFor = `range-${safeFileName}`;
-    label.className = 'text-xs text-gray-400';
+    label.className = 'text-xs text-[var(--ds-color-secondary)]';
     label.textContent = trText('Pages (e.g., 1-3, 5) - Total: {{pageCount}}', {
       pageCount,
     });
@@ -578,7 +578,7 @@ export async function refreshMergeUI() {
     input.type = 'text';
     input.id = `range-${safeFileName}`;
     input.className =
-      'w-full bg-gray-800 border border-gray-600 text-white rounded-md p-2 text-sm mt-1 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors';
+      'dp-input w-full min-h-[40px] rounded-[var(--ds-rounded-sm)] p-2 text-sm mt-1 tabular-nums';
     input.placeholder = trText('Leave blank for all pages');
 
     inputWrapper.append(label, input);
@@ -586,7 +586,7 @@ export async function refreshMergeUI() {
     const deleteBtn = document.createElement('button');
     deleteBtn.type = 'button';
     deleteBtn.className =
-      'text-red-400 hover:text-red-300 hover:bg-gray-600/50 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0 self-end';
+      'text-[var(--ds-color-danger)] hover:bg-[var(--ds-color-danger-surface)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0 self-end transition-colors';
     deleteBtn.innerHTML =
       '<i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>';
     const removeLabel = trText('Remove {{name}}', { name: f.name });
@@ -629,10 +629,10 @@ export async function refreshMergeUI() {
     filePanel.classList.remove('hidden');
     pagePanel.classList.add('hidden');
 
-    newFileModeBtn.classList.add('bg-indigo-600', 'text-white');
-    newFileModeBtn.classList.remove('bg-gray-700', 'text-gray-300');
-    newPageModeBtn.classList.remove('bg-indigo-600', 'text-white');
-    newPageModeBtn.classList.add('bg-gray-700', 'text-gray-300');
+    newFileModeBtn.classList.add('bg-[var(--ds-color-primary)]', 'text-[var(--ds-color-on-primary)]');
+    newFileModeBtn.classList.remove('bg-transparent', 'text-[var(--ds-color-heading)]', 'bg-gray-700', 'text-gray-300');
+    newPageModeBtn.classList.remove('bg-[var(--ds-color-primary)]', 'text-[var(--ds-color-on-primary)]', 'bg-indigo-600', 'text-white');
+    newPageModeBtn.classList.add('bg-transparent', 'text-[var(--ds-color-heading)]');
   });
 
   newPageModeBtn.addEventListener('click', async () => {
@@ -642,10 +642,10 @@ export async function refreshMergeUI() {
     filePanel.classList.add('hidden');
     pagePanel.classList.remove('hidden');
 
-    newPageModeBtn.classList.add('bg-indigo-600', 'text-white');
-    newPageModeBtn.classList.remove('bg-gray-700', 'text-gray-300');
-    newFileModeBtn.classList.remove('bg-indigo-600', 'text-white');
-    newFileModeBtn.classList.add('bg-gray-700', 'text-gray-300');
+    newPageModeBtn.classList.add('bg-[var(--ds-color-primary)]', 'text-[var(--ds-color-on-primary)]');
+    newPageModeBtn.classList.remove('bg-transparent', 'text-[var(--ds-color-heading)]', 'bg-gray-700', 'text-gray-300');
+    newFileModeBtn.classList.remove('bg-[var(--ds-color-primary)]', 'text-[var(--ds-color-on-primary)]', 'bg-indigo-600', 'text-white');
+    newFileModeBtn.classList.add('bg-transparent', 'text-[var(--ds-color-heading)]');
 
     await renderPageMergeThumbnails();
   });
@@ -655,15 +655,15 @@ export async function refreshMergeUI() {
     filePanel.classList.add('hidden');
     pagePanel.classList.remove('hidden');
 
-    newPageModeBtn.classList.add('bg-indigo-600', 'text-white');
-    newPageModeBtn.classList.remove('bg-gray-700', 'text-gray-300');
-    newFileModeBtn.classList.remove('bg-indigo-600', 'text-white');
-    newFileModeBtn.classList.add('bg-gray-700', 'text-gray-300');
+    newPageModeBtn.classList.add('bg-[var(--ds-color-primary)]', 'text-[var(--ds-color-on-primary)]');
+    newPageModeBtn.classList.remove('bg-transparent', 'text-[var(--ds-color-heading)]', 'bg-gray-700', 'text-gray-300');
+    newFileModeBtn.classList.remove('bg-[var(--ds-color-primary)]', 'text-[var(--ds-color-on-primary)]', 'bg-indigo-600', 'text-white');
+    newFileModeBtn.classList.add('bg-transparent', 'text-[var(--ds-color-heading)]');
 
     await renderPageMergeThumbnails();
   } else {
-    newFileModeBtn.classList.add('bg-indigo-600', 'text-white');
-    newPageModeBtn.classList.add('bg-gray-700', 'text-gray-300');
+    newFileModeBtn.classList.add('bg-[var(--ds-color-primary)]', 'text-[var(--ds-color-on-primary)]');
+    newPageModeBtn.classList.add('bg-transparent', 'text-[var(--ds-color-heading)]');
   }
 }
 
@@ -701,17 +701,17 @@ onPageReady(() => {
 
     dropZone.addEventListener('dragover', (e) => {
       e.preventDefault();
-      dropZone.classList.add('bg-gray-700');
+      dropZone.classList.add('is-dragover');
     });
 
     dropZone.addEventListener('dragleave', (e) => {
       e.preventDefault();
-      dropZone.classList.remove('bg-gray-700');
+      dropZone.classList.remove('is-dragover');
     });
 
     dropZone.addEventListener('drop', async (e) => {
       e.preventDefault();
-      dropZone.classList.remove('bg-gray-700');
+      dropZone.classList.remove('is-dragover');
       const files = e.dataTransfer?.files;
       if (files && files.length > 0) {
         const pdfFiles = Array.from(files).filter(

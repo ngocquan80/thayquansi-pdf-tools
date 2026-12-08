@@ -2,13 +2,13 @@
   <div>
     <label
       for="compression-level"
-      class="block mb-2 text-sm font-medium text-gray-200"
+      class="block mb-2 text-sm font-semibold text-[var(--ds-color-heading)]"
       >Mức độ nén</label
     >
     <select
       id="compression-level"
       autocomplete="off"
-      class="w-full min-h-[44px] bg-gray-700 border border-gray-600 text-white rounded-lg p-2.5 focus:ring-indigo-500 focus:border-indigo-500"
+      class="dp-input w-full min-h-[44px] rounded-[var(--ds-rounded-sm)] p-2.5"
     >
       <option value="low">Nén nhẹ (Giữ chất lượng cao nhất)</option>
       <option value="medium" selected>Nén vừa (Khuyên dùng)</option>
@@ -16,7 +16,7 @@
       <option value="lossless">Không giảm chất lượng (Giữ nguyên ảnh)</option>
       <option value="custom">Tùy chỉnh</option>
     </select>
-    <p class="mt-2 text-xs text-gray-300 leading-relaxed">
+    <p class="mt-2 text-xs text-[var(--ds-color-secondary)] leading-relaxed">
       Tự động nén ảnh, gọn phông chữ và loại bỏ dữ liệu thừa trong khi vẫn giữ
       nguyên chữ, liên kết và biểu mẫu. Với tệp chỉ chứa ảnh chụp/scan, thầy/cô
       có thể bật mục Chuyển trang thành ảnh trong Cài đặt tùy chỉnh.
@@ -26,7 +26,7 @@
   <div>
     <label
       for="target-size"
-      class="block mb-2 text-sm font-medium text-gray-200"
+      class="block mb-2 text-sm font-semibold text-[var(--ds-color-heading)]"
       >Dung lượng mục tiêu (Không bắt buộc)</label
     >
     <div class="flex gap-2">
@@ -38,20 +38,20 @@
         value="{{targetSize}}"
         placeholder="Để trống để dùng mức nén trên"
         autocomplete="off"
-        class="flex-1 min-w-0 min-h-[44px] bg-gray-700 border border-gray-600 text-white rounded-lg p-2.5 focus:ring-indigo-500 focus:border-indigo-500 placeholder-gray-300"
+        class="dp-input flex-1 min-w-0 min-h-[44px] rounded-[var(--ds-rounded-sm)] p-2.5 tabular-nums"
       />
       <select
         id="target-size-unit"
         data-default-unit="{{targetUnit}}"
         aria-label="Đơn vị dung lượng mục tiêu"
         autocomplete="off"
-        class="min-h-[44px] bg-gray-700 border border-gray-600 text-white rounded-lg p-2.5 focus:ring-indigo-500 focus:border-indigo-500"
+        class="dp-input min-h-[44px] rounded-[var(--ds-rounded-sm)] p-2.5"
       >
         <option value="kb">KB</option>
         <option value="mb" selected>MB</option>
       </select>
     </div>
-    <p class="text-xs text-gray-300 mt-1.5">
+    <p class="text-xs text-[var(--ds-color-secondary)] mt-1.5">
       Hệ thống tự tìm độ nét tối ưu vừa với dung lượng mục tiêu. Bỏ trống để nén
       theo mức đã chọn ở trên.
     </p>
@@ -61,7 +61,7 @@
     <button
       id="toggle-custom-settings"
       type="button"
-      class="inline-flex items-center gap-2 min-h-[44px] py-2 text-indigo-300 hover:text-indigo-200 text-sm font-medium"
+      class="inline-flex items-center gap-2 min-h-[44px] py-2 text-[var(--ds-color-primary)] hover:text-[var(--ds-color-primary-hover)] text-sm font-semibold"
     >
       <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
       <span>Cài đặt tùy chỉnh</span>
@@ -75,9 +75,9 @@
 
     <div
       id="custom-settings-panel"
-      class="hidden mt-4 p-4 bg-gray-900 rounded-lg border border-gray-700 space-y-3"
+      class="hidden mt-3 p-4 bg-[var(--ds-color-ground)] rounded-[var(--ds-rounded-md)] border border-[var(--ds-color-border)] space-y-3"
     >
-      <p class="text-sm text-gray-300 leading-relaxed">
+      <p class="text-sm text-[var(--ds-color-on-surface)] leading-relaxed">
         Tinh chỉnh chi tiết cách nén PDF. Khi đổi Mức độ nén ở trên, các mục
         dưới đây sẽ đặt lại theo mức đó (trừ Bỏ qua bảo vệ nội dung, Chuyển sang
         đen trắng, Giữ chuẩn PDF/A và Nén nâng cao PDF 2.0).
@@ -87,13 +87,13 @@
           type="checkbox"
           id="override-protection"
           autocomplete="off"
-          class="w-4 h-4 mt-0.5 rounded flex-shrink-0"
+          class="dp-checkbox w-4 h-4 mt-0.5 rounded flex-shrink-0"
         />
         <span>
-          <span class="block text-sm text-gray-200 font-medium"
+          <span class="block text-sm text-[var(--ds-color-heading)] font-medium"
             >Bỏ qua bảo vệ nội dung</span
           >
-          <span class="block text-xs text-gray-300 mt-0.5 leading-relaxed"
+          <span class="block text-xs text-[var(--ds-color-secondary)] mt-0.5 leading-relaxed"
             >Mặc định công cụ giữ nguyên PDF có chữ ký số và không chuyển trang
             văn bản thành ảnh. Bật mục này để bỏ qua cả hai (PDF đã ký sẽ mất
             chữ ký số và văn bản sẽ không còn bôi đen được nếu bật chuyển thành

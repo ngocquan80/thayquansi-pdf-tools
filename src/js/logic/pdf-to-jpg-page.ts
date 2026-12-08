@@ -31,17 +31,17 @@ const updateUI = () => {
     files.forEach((file) => {
       const fileDiv = document.createElement('div');
       fileDiv.className =
-        'flex items-center justify-between bg-gray-700 p-3 rounded-lg text-sm';
+        'flex items-center justify-between bg-[var(--ds-color-surface-tint)] border border-[var(--ds-color-border)] p-3 rounded-[var(--ds-rounded-sm)] text-sm';
 
       const infoContainer = document.createElement('div');
       infoContainer.className = 'flex flex-col overflow-hidden';
 
       const nameSpan = document.createElement('div');
-      nameSpan.className = 'truncate font-medium text-gray-200 text-sm mb-1';
+      nameSpan.className = 'truncate font-semibold text-[var(--ds-color-heading)] text-sm mb-0.5';
       nameSpan.textContent = file.name;
 
       const metaSpan = document.createElement('div');
-      metaSpan.className = 'text-xs text-gray-400';
+      metaSpan.className = 'text-xs text-[var(--ds-color-secondary)] tabular-nums';
       metaSpan.textContent = trText('{{size}} • {{loadingPageCount}}', {
         size: formatBytes(file.size),
         loadingPageCount: t('common.loadingPageCount'),
@@ -52,7 +52,7 @@ const updateUI = () => {
       const removeBtn = document.createElement('button');
       removeBtn.type = 'button';
       removeBtn.className =
-        'ml-4 text-red-400 hover:text-red-300 hover:bg-gray-600/50 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0';
+        'ml-4 text-[var(--ds-color-danger)] hover:bg-[var(--ds-color-danger-surface)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0 transition-colors';
       const removeLabel = trText('Remove {{name}}', { name: file.name });
       removeBtn.title = removeLabel;
       removeBtn.setAttribute('aria-label', removeLabel);
@@ -264,17 +264,17 @@ onPageReady(() => {
 
     dropZone.addEventListener('dragover', (e) => {
       e.preventDefault();
-      dropZone.classList.add('bg-gray-700');
+      dropZone.classList.add('is-dragover');
     });
 
     dropZone.addEventListener('dragleave', (e) => {
       e.preventDefault();
-      dropZone.classList.remove('bg-gray-700');
+      dropZone.classList.remove('is-dragover');
     });
 
     dropZone.addEventListener('drop', (e) => {
       e.preventDefault();
-      dropZone.classList.remove('bg-gray-700');
+      dropZone.classList.remove('is-dragover');
       handleFileSelect(e.dataTransfer?.files ?? null);
     });
 

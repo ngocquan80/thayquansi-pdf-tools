@@ -78,17 +78,17 @@ onPageReady(() => {
         fileDisplayArea.innerHTML = '';
         const fileDiv = document.createElement('div');
         fileDiv.className =
-          'flex items-center justify-between bg-gray-700 p-3 rounded-lg text-sm';
+          'flex items-center justify-between bg-[var(--ds-color-surface-tint)] border border-[var(--ds-color-border)] p-3 rounded-[var(--ds-rounded-sm)] text-sm';
 
         const infoContainer = document.createElement('div');
         infoContainer.className = 'flex flex-col overflow-hidden';
 
         const nameSpan = document.createElement('div');
-        nameSpan.className = 'truncate font-medium text-gray-200 text-sm mb-1';
+        nameSpan.className = 'truncate font-semibold text-[var(--ds-color-heading)] text-sm mb-0.5';
         nameSpan.textContent = file.name;
 
         const metaSpan = document.createElement('div');
-        metaSpan.className = 'text-xs text-gray-400';
+        metaSpan.className = 'text-xs text-[var(--ds-color-secondary)] tabular-nums';
         metaSpan.textContent = trText('{{size}} • {{loadingPageCount}}', {
           size: formatBytes(file.size),
           loadingPageCount: t('common.loadingPageCount'),
@@ -100,7 +100,7 @@ onPageReady(() => {
         const removeBtn = document.createElement('button');
         removeBtn.type = 'button';
         removeBtn.className =
-          'ml-4 text-red-400 hover:text-red-300 hover:bg-gray-600/50 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0';
+          'ml-4 text-[var(--ds-color-danger)] hover:bg-[var(--ds-color-danger-surface)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0 transition-colors';
         const removeLabel = trText('Remove {{name}}', { name: file.name });
         removeBtn.title = removeLabel;
         removeBtn.setAttribute('aria-label', removeLabel);
@@ -199,7 +199,7 @@ onPageReady(() => {
       const createWrapper = (canvas: HTMLCanvasElement, pageNumber: number) => {
         const wrapper = document.createElement('div');
         wrapper.className =
-          'page-thumbnail-wrapper p-2 border-2 border-gray-600 rounded-lg cursor-pointer hover:border-indigo-500 bg-gray-700 transition-colors relative group flex flex-col items-center gap-1';
+          'page-thumbnail-wrapper p-2 border-2 border-[var(--ds-color-border)] rounded-[var(--ds-rounded-md)] cursor-pointer hover:border-[var(--ds-color-primary)] bg-[var(--ds-color-surface)] transition-colors relative group flex flex-col items-center gap-1';
         wrapper.dataset.pageIndex = (pageNumber - 1).toString();
         wrapper.dataset.pageNumber = pageNumber.toString();
 
@@ -208,11 +208,11 @@ onPageReady(() => {
 
         const img = document.createElement('img');
         img.src = canvas.toDataURL();
-        img.className = 'rounded-md shadow-md max-w-full h-auto';
+        img.className = 'rounded-md shadow-sm max-w-full h-auto';
 
         const pageNumDiv = document.createElement('div');
         pageNumDiv.className =
-          'absolute top-1 left-1 bg-indigo-600 text-white text-xs px-2 py-1 rounded-md font-semibold shadow-lg z-10 pointer-events-none';
+          'page-number-badge absolute top-1 left-1 bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] text-xs px-2 py-1 rounded-[var(--ds-rounded-sm)] font-semibold tabular-nums shadow-sm z-10 pointer-events-none';
         pageNumDiv.textContent = pageNumber.toString();
 
         imgContainer.append(img, pageNumDiv);
@@ -224,11 +224,11 @@ onPageReady(() => {
           const isSelected = wrapper.classList.contains('selected');
 
           if (isSelected) {
-            wrapper.classList.remove('selected', 'border-indigo-500');
-            wrapper.classList.add('border-gray-600');
+            wrapper.classList.remove('selected', 'border-[var(--ds-color-primary)]', 'bg-[var(--ds-color-surface-tint)]');
+            wrapper.classList.add('border-[var(--ds-color-border)]', 'bg-[var(--ds-color-surface)]');
           } else {
-            wrapper.classList.add('selected', 'border-indigo-500');
-            wrapper.classList.remove('border-gray-600');
+            wrapper.classList.add('selected', 'border-[var(--ds-color-primary)]', 'bg-[var(--ds-color-surface-tint)]');
+            wrapper.classList.remove('border-[var(--ds-color-border)]', 'bg-[var(--ds-color-surface)]');
           }
         };
 
@@ -283,8 +283,8 @@ onPageReady(() => {
     document
       .querySelectorAll('.page-thumbnail-wrapper.selected')
       .forEach((el) => {
-        el.classList.remove('selected', 'border-indigo-500');
-        el.classList.add('border-transparent');
+        el.classList.remove('selected', 'border-[var(--ds-color-primary)]', 'bg-[var(--ds-color-surface-tint)]');
+        el.classList.add('border-[var(--ds-color-border)]', 'bg-[var(--ds-color-surface)]');
       });
     visualSelectorRendered = false;
     const container = document.getElementById('page-selector-grid');
@@ -595,17 +595,17 @@ onPageReady(() => {
 
     dropZone.addEventListener('dragover', (e) => {
       e.preventDefault();
-      dropZone.classList.add('bg-gray-700');
+      dropZone.classList.add('is-dragover');
     });
 
     dropZone.addEventListener('dragleave', (e) => {
       e.preventDefault();
-      dropZone.classList.remove('bg-gray-700');
+      dropZone.classList.remove('is-dragover');
     });
 
     dropZone.addEventListener('drop', (e) => {
       e.preventDefault();
-      dropZone.classList.remove('bg-gray-700');
+      dropZone.classList.remove('is-dragover');
       const files = e.dataTransfer?.files;
       if (files) {
         const pdfFiles = Array.from(files).filter(

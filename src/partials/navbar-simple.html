@@ -1,28 +1,30 @@
 <header class="sticky top-0 z-30">
   <nav
-    class="bg-gray-900 border-b border-gray-700"
+    class="dp-navbar border-b border-[var(--ds-color-border)]"
     data-simple-nav="true"
     aria-label="Điều hướng chính"
   >
-    <div class="container mx-auto px-3 sm:px-4">
-      <div class="flex justify-between items-center min-h-14 sm:min-h-16 py-1 sm:py-2 gap-1.5 sm:gap-3">
+    <div class="max-w-[1160px] mx-auto px-3 sm:px-6">
+      <div class="flex justify-between items-center min-h-[60px] sm:min-h-[68px] py-1.5 gap-2 sm:gap-3">
         <a
           href="{{baseUrl}}"
-          class="flex items-center gap-1.5 sm:gap-2 text-white font-bold text-sm sm:text-xl rounded-lg px-1 sm:px-2 py-1.5 min-h-[44px] flex-shrink-0 whitespace-nowrap hover:text-indigo-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+          class="flex items-center gap-2 sm:gap-2.5 text-[var(--ds-color-heading)] font-serif font-bold text-base sm:text-xl rounded-[var(--ds-rounded-sm)] px-1 sm:px-2 py-1.5 min-h-[44px] flex-shrink-0 whitespace-nowrap hover:text-[var(--ds-color-primary)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)]"
         >
           <img
             id="nav-logo"
             src="{{baseUrl}}{{#if brandLogo}}{{brandLogo}}{{else}}images/favicon-no-bg.svg{{/if}}"
             alt="Biểu tượng Tiện ích PDF 0đ"
-            class="h-6 w-6 sm:h-8 sm:w-8 flex-shrink-0"
+            width="30"
+            height="30"
+            class="h-7 w-7 sm:h-8 sm:w-8 flex-shrink-0"
           />
           <span id="nav-brand">{{#if brandName}}{{brandName}}{{else}}Tiện ích PDF 0đ{{/if}}</span>
         </a>
 
-        <div class="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
+        <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
           <a
             href="{{baseUrl}}#huong-dan-3-buoc"
-            class="inline-flex items-center justify-center px-2 sm:px-3 py-2 min-h-[44px] text-xs sm:text-sm font-medium text-gray-200 bg-gray-800 hover:bg-gray-700 border border-gray-600 rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+            class="inline-flex items-center justify-center px-2.5 sm:px-3.5 py-2 min-h-[44px] text-xs sm:text-sm font-medium text-[var(--ds-color-heading)] bg-[var(--ds-color-surface)] hover:bg-[var(--ds-color-surface-muted)] border border-[var(--ds-color-border-strong)] rounded-[var(--ds-rounded-sm)] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)]"
           >
             <span class="hidden sm:inline">Hướng dẫn 3 bước</span>
             <span class="sm:hidden">3 bước</span>
@@ -30,7 +32,7 @@
           <a
             href="https://thayquansi.id.vn/goc-giao-vien/"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center px-2 sm:px-3.5 py-2 min-h-[44px] text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+            class="inline-flex items-center justify-center px-2.5 sm:px-4 py-2 min-h-[44px] text-xs sm:text-sm font-semibold text-[var(--ds-color-on-primary)] bg-[var(--ds-color-primary)] hover:bg-[var(--ds-color-primary-hover)] rounded-[var(--ds-rounded-sm)] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)]"
           >
             <span class="hidden sm:inline">← Về thayquansi.id.vn</span>
             <span class="sm:hidden">← Blog</span>
@@ -43,9 +45,9 @@
   <div
     role="region"
     aria-label="Cam kết quyền riêng tư"
-    class="bg-emerald-950 border-b border-emerald-700/80 text-emerald-50 text-xs sm:text-sm py-1 sm:py-1.5 px-3 sm:px-4 text-center"
+    class="bg-[var(--ds-color-surface-tint)] border-b border-[var(--ds-color-border)] text-[var(--ds-color-primary-hover)] text-xs sm:text-sm py-1.5 px-3 sm:px-6 text-center"
   >
-    <p class="container mx-auto font-medium leading-snug">
+    <p class="max-w-[1160px] mx-auto font-medium leading-snug">
       Miễn phí 0đ · Xử lý 100% trên máy thầy/cô · Không gửi đề lên mạng
     </p>
   </div>

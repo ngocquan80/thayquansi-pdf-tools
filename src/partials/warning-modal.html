@@ -4,40 +4,40 @@
   role="dialog"
   aria-modal="true"
   aria-labelledby="warning-title"
-  class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4"
+  class="fixed inset-0 bg-[#162238]/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4"
 >
   <div
-    class="bg-gray-800 rounded-xl border border-gray-700 shadow-2xl max-w-md w-full overflow-hidden animate-scale-in"
+    class="bg-[var(--ds-color-surface)] rounded-[var(--ds-rounded-lg)] border border-[var(--ds-color-border)] shadow-xl max-w-md w-full overflow-hidden animate-scale-in"
   >
     <div class="p-6">
-      <div class="flex items-start gap-4 mb-4">
+      <div class="flex items-start gap-4 mb-2">
         <div
           id="warning-icon"
-          class="w-12 h-12 flex items-center justify-center rounded-full bg-yellow-500/10 flex-shrink-0"
+          class="w-12 h-12 flex items-center justify-center rounded-full bg-[var(--ds-color-warning-surface)] border border-[var(--ds-color-border)] flex-shrink-0"
           aria-hidden="true"
         >
-          <i data-lucide="alert-triangle" class="w-6 h-6 text-yellow-400"></i>
+          <i data-lucide="alert-triangle" class="w-6 h-6 text-[var(--ds-color-warning)]"></i>
         </div>
         <div class="flex-1">
           <h2
             id="warning-title"
-            class="text-xl font-bold text-white mb-2"
+            class="font-serif text-xl font-semibold text-[var(--ds-color-heading)] mb-2"
             data-i18n="warning.title"
           >
             Cảnh báo
           </h2>
           <p
             id="warning-message"
-            class="text-gray-200 text-sm leading-relaxed"
+            class="text-[var(--ds-color-on-surface)] text-sm leading-relaxed"
           ></p>
         </div>
       </div>
     </div>
-    <div class="flex gap-3 p-4 bg-gray-900 border-t border-gray-700">
+    <div class="flex gap-3 p-4 bg-[var(--ds-color-surface-muted)] border-t border-[var(--ds-color-border)]">
       <button
         id="warning-cancel-btn"
         type="button"
-        class="flex-1 min-h-[44px] px-4 py-2.5 bg-gray-700 hover:bg-gray-600 text-white rounded-lg font-medium transition-colors"
+        class="flex-1 min-h-[44px] px-4 py-2.5 bg-[var(--ds-color-surface)] hover:bg-[var(--ds-color-ground)] text-[var(--ds-color-heading)] border border-[var(--ds-color-border-strong)] rounded-[var(--ds-rounded-sm)] font-medium transition-colors"
         data-i18n="warning.cancel"
       >
         Hủy
@@ -45,7 +45,7 @@
       <button
         id="warning-confirm-btn"
         type="button"
-        class="flex-1 min-h-[44px] px-4 py-2.5 bg-amber-700 hover:bg-amber-800 text-white rounded-lg font-medium transition-colors"
+        class="flex-1 min-h-[44px] px-4 py-2.5 bg-[var(--ds-color-craft)] hover:bg-[var(--ds-color-craft-hover)] text-[var(--ds-color-on-craft)] rounded-[var(--ds-rounded-sm)] font-semibold transition-colors"
         data-i18n="warning.proceed"
       >
         Tiếp tục

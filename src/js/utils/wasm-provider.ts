@@ -414,55 +414,55 @@ export function showWasmRequiredDialog(
 
   const modal = document.createElement('div');
   modal.className =
-    'bg-gray-800 rounded-2xl max-w-md w-full shadow-2xl border border-gray-700';
+    'bg-[var(--ds-color-surface)] rounded-[var(--ds-rounded-lg)] max-w-md w-full shadow-2xl border border-[var(--ds-color-border)]';
 
   const safeDisplayName = escapeHtml(displayName);
   const safeFeatures = features
     .slice(0, 4)
     .map(
       (f) =>
-        `<li class="flex items-center gap-2"><span class="text-green-400">✓</span> ${escapeHtml(f)}</li>`
+        `<li class="flex items-center gap-2"><span class="text-[var(--ds-color-success)]">✓</span> ${escapeHtml(f)}</li>`
     )
     .join('');
 
   modal.innerHTML = `
     <div class="p-6">
       <div class="flex items-center gap-3 mb-4">
-        <div class="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center">
-          <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <div class="w-12 h-12 rounded-full bg-[var(--ds-color-warning-bg)] flex items-center justify-center">
+          <svg class="w-6 h-6 text-[var(--ds-color-warning)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
           </svg>
         </div>
         <div>
-          <h2 id="wasm-modal-title" class="text-lg font-semibold text-white">${trHtml('Advanced Feature Required')}</h2>
-          <p class="text-sm text-gray-300">${trHtml('External processing module needed')}</p>
+          <h2 id="wasm-modal-title" class="font-serif text-lg font-semibold text-[var(--ds-color-heading)]">${trHtml('Advanced Feature Required')}</h2>
+          <p class="text-sm text-[var(--ds-color-secondary)]">${trHtml('External processing module needed')}</p>
         </div>
       </div>
 
-      <p class="text-gray-200 mb-4">
-        ${trHtml('This feature requires {{name}} to be configured.', { name: '\u0000' }).replace('\u0000', `<strong class="text-white">${safeDisplayName}</strong>`)}
+      <p class="text-[var(--ds-color-on-surface)] mb-4">
+        ${trHtml('This feature requires {{name}} to be configured.', { name: '\u0000' }).replace('\u0000', `<strong class="text-[var(--ds-color-heading)]">${safeDisplayName}</strong>`)}
       </p>
 
-      <div class="bg-gray-700/50 rounded-lg p-4 mb-4">
-        <p class="text-sm text-gray-300 mb-2">${trHtml('Features enabled by this module:')}</p>
-        <ul class="text-sm text-gray-200 space-y-1">
+      <div class="bg-[var(--ds-color-surface-muted)] border border-[var(--ds-color-border)] rounded-[var(--ds-rounded-sm)] p-4 mb-4">
+        <p class="text-sm text-[var(--ds-color-secondary)] mb-2">${trHtml('Features enabled by this module:')}</p>
+        <ul class="text-sm text-[var(--ds-color-on-surface)] space-y-1">
           ${safeFeatures}
-          ${features.length > 4 ? `<li class="text-gray-300">${trHtml('+ {{n}} more...', { n: features.length - 4 })}</li>` : ''}
+          ${features.length > 4 ? `<li class="text-[var(--ds-color-secondary)]">${trHtml('+ {{n}} more...', { n: features.length - 4 })}</li>` : ''}
         </ul>
       </div>
 
-      <p class="text-xs text-gray-300 mb-4">
+      <p class="text-xs text-[var(--ds-color-secondary)] mb-4">
         ${trHtml('This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.')}
       </p>
     </div>
 
-    <div class="border-t border-gray-700 p-4 flex gap-3">
-      <button id="wasm-modal-cancel" type="button" class="flex-1 px-4 py-2.5 min-h-[44px] rounded-lg bg-gray-700 text-gray-200 hover:bg-gray-600 transition-colors font-medium">
+    <div class="border-t border-[var(--ds-color-border)] p-4 flex gap-3">
+      <button id="wasm-modal-cancel" type="button" class="flex-1 px-4 py-2.5 min-h-[44px] rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-surface)] border border-[var(--ds-color-border-strong)] text-[var(--ds-color-heading)] hover:bg-[var(--ds-color-surface-muted)] transition-colors font-medium">
         ${trHtml('Cancel')}
       </button>
       ${
         onConfigure
-          ? `<button id="wasm-modal-configure" type="button" class="flex-1 px-4 py-2.5 min-h-[44px] rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-all font-medium">${trHtml('Configure')}</button>`
+          ? `<button id="wasm-modal-configure" type="button" class="flex-1 px-4 py-2.5 min-h-[44px] rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] hover:bg-[var(--ds-color-primary-hover)] text-[var(--ds-color-on-primary)] transition-colors font-medium">${trHtml('Configure')}</button>`
           : ''
       }
     </div>
