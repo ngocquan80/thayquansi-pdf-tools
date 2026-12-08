@@ -170,7 +170,16 @@ let qpdfInstance: QpdfInstanceExtended | null = null;
 export async function initializeQpdf(): Promise<QpdfInstanceExtended> {
   if (qpdfInstance) return qpdfInstance;
 
-  showLoader('Initializing PDF engine...');
+  const loaderEl =
+    typeof document !== 'undefined'
+      ? document.getElementById('loader-modal')
+      : null;
+  const loaderAlreadyVisible =
+    !!loaderEl && !loaderEl.classList.contains('hidden');
+
+  if (!loaderAlreadyVisible) {
+    showLoader('Initializing PDF engine...');
+  }
   try {
     qpdfInstance = (await createModule({
       locateFile: () => import.meta.env.BASE_URL + 'qpdf.wasm',
@@ -183,7 +192,9 @@ export async function initializeQpdf(): Promise<QpdfInstanceExtended> {
     );
     throw error;
   } finally {
-    hideLoader();
+    if (!loaderAlreadyVisible) {
+      hideLoader();
+    }
   }
 
   return qpdfInstance;

@@ -4,9 +4,16 @@ import { setStoredItem } from '../utils/safe-storage.js';
 import { fillPlaceholders } from './placeholders.js';
 import enCommon from '../../../public/locales/en/common.json';
 import enTools from '../../../public/locales/en/tools.json';
+import viCommon from '../../../public/locales/vi/common.json';
+import viTools from '../../../public/locales/vi/tools.json';
+import viUi from '../../../public/locales/vi/ui.json';
 
-// Supported languages
+export const LANGUAGE_CHOICE_KEY = 'bentopdf-language';
+
+// Vietnamese-only slim UI edition (keeps supportedLanguages for upstream type compatibility)
+export const uiLanguages = ['vi'] as const;
 export const supportedLanguages = [
+  'vi',
   'en',
   'ar',
   'be',
@@ -16,7 +23,6 @@ export const supportedLanguages = [
   'es',
   'zh',
   'zh-TW',
-  'vi',
   'tr',
   'id',
   'it',
@@ -35,6 +41,7 @@ export const supportedLanguages = [
 export type SupportedLanguage = (typeof supportedLanguages)[number];
 
 export const languageNames: Record<SupportedLanguage, string> = {
+  vi: 'Tiếng Việt',
   en: 'English',
   ar: 'العربية',
   be: 'Беларуская',
@@ -44,7 +51,6 @@ export const languageNames: Record<SupportedLanguage, string> = {
   es: 'Español',
   zh: '中文',
   'zh-TW': '繁體中文（台灣）',
-  vi: 'Tiếng Việt',
   tr: 'Türkçe',
   id: 'Bahasa Indonesia',
   it: 'Italiano',
@@ -61,13 +67,12 @@ export const languageNames: Record<SupportedLanguage, string> = {
   fa: 'فارسی',
 };
 
-// Longest codes first so multi-part tags like zh-TW win over their prefix (zh).
+// Longest codes first so multi-part tags win over their prefix.
 const LANGUAGE_PATTERN = [...supportedLanguages]
   .sort((a, b) => b.length - a.length)
   .join('|');
 
 const URL_LANGUAGE_REGEX = new RegExp(`^/(${LANGUAGE_PATTERN})(?:/|$)`);
-const LANGUAGE_PREFIX_REGEX = new RegExp(`^/(${LANGUAGE_PATTERN})(/.*)?$`);
 
 export const getLanguageFromUrl = (): SupportedLanguage => {
   const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -89,15 +94,19 @@ export const getLanguageFromUrl = (): SupportedLanguage => {
     return langMatch[1] as SupportedLanguage;
   }
 
-  return 'en';
-};
+  const envDefault = import.meta.env.VITE_DEFAULT_LANGUAGE;
+  if (envDefault === 'vi' || envDefault === 'en') {
+    return envDefault;
+  }
 
-export const LANGUAGE_CHOICE_KEY = 'bentopdf-language';
+  return 'vi';
+};
 
 let initPromise: Promise<typeof i18next> | null = null;
 
 const runInit = async (): Promise<typeof i18next> => {
   const currentLang = getLanguageFromUrl();
+  const isBundled = currentLang === 'vi' || currentLang === 'en';
 
   await i18next.use(HttpBackend).init({
     lng: currentLang,
@@ -106,12 +115,17 @@ const runInit = async (): Promise<typeof i18next> => {
     ns: currentLang === 'en' ? ['common', 'tools'] : ['common', 'tools', 'ui'],
     defaultNS: 'common',
     preload: [currentLang],
-    partialBundledLanguages: true,
+    partialBundledLanguages: !isBundled,
     resources: {
       en: {
         common: enCommon,
         tools: enTools,
         ui: {},
+      },
+      vi: {
+        common: viCommon,
+        tools: viTools,
+        ui: viUi,
       },
     },
     backend: {
@@ -122,8 +136,14 @@ const runInit = async (): Promise<typeof i18next> => {
     },
   });
 
-  await i18next.loadNamespaces('tools');
-  if (currentLang !== 'en') {
+  if (!i18next.hasResourceBundle(currentLang, 'tools')) {
+    try {
+      await i18next.loadNamespaces('tools');
+    } catch (error) {
+      console.warn('[i18n] Could not load tool messages:', error);
+    }
+  }
+  if (currentLang !== 'en' && !i18next.hasResourceBundle(currentLang, 'ui')) {
     try {
       await i18next.loadNamespaces('ui');
     } catch (error) {
@@ -204,49 +224,7 @@ export const trHtml = (
 export const changeLanguage = (lang: SupportedLanguage): void => {
   if (!supportedLanguages.includes(lang)) return;
   setStoredItem(LANGUAGE_CHOICE_KEY, lang);
-
-  const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
-  let relativePath = window.location.pathname;
-
-  if (basePath && basePath !== '/' && relativePath.startsWith(basePath)) {
-    relativePath = relativePath.slice(basePath.length) || '/';
-  }
-
-  if (!relativePath.startsWith('/')) {
-    relativePath = '/' + relativePath;
-  }
-
-  let pagePathWithoutLang = relativePath;
-  const langPrefixMatch = relativePath.match(LANGUAGE_PREFIX_REGEX);
-  if (langPrefixMatch) {
-    pagePathWithoutLang = langPrefixMatch[2] || '/';
-  }
-
-  if (!pagePathWithoutLang.startsWith('/')) {
-    pagePathWithoutLang = '/' + pagePathWithoutLang;
-  }
-
-  let newRelativePath: string;
-  if (lang === 'en') {
-    newRelativePath = pagePathWithoutLang;
-  } else {
-    newRelativePath =
-      pagePathWithoutLang === '/'
-        ? `/${lang}`
-        : `/${lang}${pagePathWithoutLang}`;
-  }
-
-  let newPath: string;
-  if (basePath && basePath !== '/') {
-    newPath = basePath + newRelativePath;
-  } else {
-    newPath = newRelativePath;
-  }
-
-  newPath = newPath.replace(/\/+/g, '/');
-
-  const newUrl = newPath + window.location.search + window.location.hash;
-  window.location.href = newUrl;
+  window.location.reload();
 };
 
 // Apply translations to all elements with data-i18n attribute
@@ -288,74 +266,8 @@ export const applyTranslations = (): void => {
 };
 
 export const rewriteLinks = (): void => {
-  const currentLang = getLanguageFromUrl();
-  if (currentLang === 'en') return;
-
-  const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
-  const links = document.querySelectorAll('a[href]');
-
-  links.forEach((link) => {
-    const href = link.getAttribute('href');
-    if (!href) return;
-
-    if (
-      href.startsWith('http') ||
-      href.startsWith('//') ||
-      href.startsWith('mailto:') ||
-      href.startsWith('tel:') ||
-      href.startsWith('#') ||
-      href.startsWith('javascript:') ||
-      href.startsWith('data:') ||
-      href.startsWith('vbscript:')
-    ) {
-      return;
-    }
-
-    if (href.includes('/assets/')) {
-      return;
-    }
-
-    const pathOnly =
-      basePath && basePath !== '/' && href.startsWith(`${basePath}/`)
-        ? href.slice(basePath.length)
-        : href;
-    if (/^\/(blog|docs)(\/|$|[?#])/.test(pathOnly)) {
-      return;
-    }
-
-    const langPrefixRegex = new RegExp(
-      `^(${basePath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})?/?(${LANGUAGE_PATTERN})(/|$|[?#])`
-    );
-    if (langPrefixRegex.test(href)) {
-      return;
-    }
-
-    let newHref: string;
-    if (basePath && basePath !== '/' && href.startsWith(basePath)) {
-      const pathAfterBase = href.slice(basePath.length);
-      newHref = `${basePath}/${currentLang}${pathAfterBase}`;
-    } else if (href.startsWith('/')) {
-      if (basePath && basePath !== '/') {
-        newHref = `${basePath}/${currentLang}${href}`;
-      } else {
-        newHref = `/${currentLang}${href}`;
-      }
-    } else if (href === '' || href === 'index.html') {
-      if (basePath && basePath !== '/') {
-        newHref = `${basePath}/${currentLang}/`;
-      } else {
-        newHref = `/${currentLang}/`;
-      }
-    } else {
-      newHref = `/${currentLang}/${href}`;
-    }
-
-    newHref = newHref
-      .replace(/([^:])\/+/g, '$1/')
-      .replace(/^([^?#]*[^/?#])\/(?=$|[?#])/, '$1');
-
-    link.setAttribute('href', newHref);
-  });
+  // Vietnamese is served natively at root paths without /vi/ URL prefixes.
+  return;
 };
 
 export default i18next;

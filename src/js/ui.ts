@@ -109,30 +109,122 @@ export const hideLoader = () => {
   if (dom.loaderModal) dom.loaderModal.classList.add('hidden');
 };
 
+let alertPreviousFocus: HTMLElement | null = null;
+let alertKeydownHandler: ((e: KeyboardEvent) => void) | null = null;
+
 export const showAlert = (
   title: string,
   message: string,
   type: string = 'error',
   callback?: () => void
 ) => {
-  if (dom.alertTitle) dom.alertTitle.textContent = trText(title);
-  if (dom.alertMessage) dom.alertMessage.textContent = trText(message);
-  if (dom.alertModal) dom.alertModal.classList.remove('hidden');
+  const modal = dom.alertModal || document.getElementById('alert-modal');
+  const titleEl = dom.alertTitle || document.getElementById('alert-title');
+  const msgEl = dom.alertMessage || document.getElementById('alert-message');
+  const okBtn = dom.alertOkBtn || document.getElementById('alert-ok');
 
-  if (dom.alertOkBtn) {
-    const newOkBtn = dom.alertOkBtn.cloneNode(true) as HTMLElement;
-    dom.alertOkBtn.replaceWith(newOkBtn);
+  if (modal) {
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    if (titleEl) {
+      modal.setAttribute('aria-labelledby', titleEl.id || 'alert-title');
+    }
+    modal.dataset.alertType = type;
+
+    // Visual & non-color status cue (WCAG 1.4.1)
+    const card = modal.firstElementChild as HTMLElement | null;
+    if (card) {
+      card.classList.remove(
+        'border-red-500',
+        'border-emerald-500',
+        'border-amber-500',
+        'border-indigo-500',
+        'border-gray-700'
+      );
+      let badge = card.querySelector<HTMLElement>('.alert-status-badge');
+      if (!badge) {
+        badge = document.createElement('div');
+        badge.className =
+          'alert-status-badge inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-3';
+        card.insertBefore(badge, card.firstChild);
+      }
+
+      if (type === 'success') {
+        card.classList.add('border-emerald-500');
+        badge.className =
+          'alert-status-badge inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-3 bg-emerald-950 text-emerald-200 border border-emerald-600';
+        badge.textContent = `✓ ${trText('Success')}`;
+      } else if (type === 'warning') {
+        card.classList.add('border-amber-500');
+        badge.className =
+          'alert-status-badge inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-3 bg-amber-950 text-amber-200 border border-amber-600';
+        badge.textContent = `! ${trText('Warning')}`;
+      } else if (type === 'info') {
+        card.classList.add('border-indigo-500');
+        badge.className =
+          'alert-status-badge inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-3 bg-indigo-950 text-indigo-200 border border-indigo-500';
+        badge.textContent = `i ${trText('Notice')}`;
+      } else {
+        card.classList.add('border-red-500');
+        badge.className =
+          'alert-status-badge inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-3 bg-red-950 text-red-200 border border-red-600';
+        badge.textContent = `✕ ${trText('Error')}`;
+      }
+    }
+  }
+
+  if (titleEl) titleEl.textContent = trText(title);
+  if (msgEl) msgEl.textContent = trText(message);
+
+  if (document.activeElement instanceof HTMLElement) {
+    alertPreviousFocus = document.activeElement;
+  }
+
+  if (modal) modal.classList.remove('hidden');
+
+  if (alertKeydownHandler) {
+    document.removeEventListener('keydown', alertKeydownHandler);
+    alertKeydownHandler = null;
+  }
+
+  const closeAndRun = () => {
+    hideAlert();
+    if (callback) callback();
+  };
+
+  if (okBtn) {
+    const newOkBtn = okBtn.cloneNode(true) as HTMLElement;
+    const translatedOk = t('alert.ok');
+    if (translatedOk && translatedOk !== 'alert.ok') {
+      newOkBtn.textContent = translatedOk;
+    }
+    okBtn.replaceWith(newOkBtn);
     dom.alertOkBtn = newOkBtn;
 
-    newOkBtn.addEventListener('click', () => {
-      hideAlert();
-      if (callback) callback();
-    });
+    newOkBtn.addEventListener('click', closeAndRun);
+    requestAnimationFrame(() => newOkBtn.focus());
   }
+
+  alertKeydownHandler = (e: KeyboardEvent) => {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      e.preventDefault();
+      closeAndRun();
+    }
+  };
+  document.addEventListener('keydown', alertKeydownHandler);
 };
 
 export const hideAlert = () => {
-  if (dom.alertModal) dom.alertModal.classList.add('hidden');
+  const modal = dom.alertModal || document.getElementById('alert-modal');
+  if (modal) modal.classList.add('hidden');
+  if (alertKeydownHandler) {
+    document.removeEventListener('keydown', alertKeydownHandler);
+    alertKeydownHandler = null;
+  }
+  if (alertPreviousFocus && alertPreviousFocus.isConnected) {
+    alertPreviousFocus.focus();
+  }
+  alertPreviousFocus = null;
 };
 
 export const switchView = (view: string) => {
@@ -256,8 +348,10 @@ export const renderPageThumbnails = async (
       wrapper.appendChild(imgContainer);
 
       const deleteBtn = document.createElement('button');
+      deleteBtn.type = 'button';
       deleteBtn.className =
-        'delete-page-btn absolute top-1 right-1 bg-red-600 hover:bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center z-10';
+        'delete-page-btn absolute top-1 right-1 bg-red-600 hover:bg-red-500 text-white rounded-full w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center z-10';
+      deleteBtn.setAttribute('aria-label', trText('Delete page'));
       deleteBtn.innerHTML = '&times;';
       deleteBtn.addEventListener('click', (e) => {
         (e.currentTarget as HTMLElement).parentElement.remove();
@@ -359,9 +453,11 @@ export const renderPageThumbnails = async (
       stepperContainer.append(decrementBtn, angleInput, incrementBtn);
 
       const rotateBtn = document.createElement('button');
+      rotateBtn.type = 'button';
       rotateBtn.className =
-        'rotate-btn btn bg-gray-700 hover:bg-gray-600 p-1.5 rounded-md text-gray-200 transition-colors flex-shrink-0';
+        'rotate-btn btn bg-gray-700 hover:bg-gray-600 min-w-[44px] min-h-[44px] p-2 rounded-md text-gray-200 transition-colors flex-shrink-0 flex items-center justify-center';
       rotateBtn.title = trText('Rotate +90°');
+      rotateBtn.setAttribute('aria-label', trText('Rotate +90°'));
       rotateBtn.innerHTML = '<i data-lucide="rotate-cw" class="w-4 h-4"></i>';
       rotateBtn.addEventListener('click', (e) => {
         e.stopPropagation();

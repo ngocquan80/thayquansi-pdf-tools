@@ -182,9 +182,13 @@ describe('XSS replay — WASM provider localStorage poisoning', () => {
     vi.resetModules();
     const { WasmProvider } = await import('../js/utils/wasm-provider');
 
-    const got = WasmProvider.getUrl('pymupdf');
-    expect(got).not.toContain('attacker.test');
-    expect(got).toMatch(/cdn\.jsdelivr\.net|^https?:\/\/[^/]+\//);
+    const gotPymupdf = WasmProvider.getUrl('pymupdf');
+    expect(gotPymupdf ?? '').not.toContain('attacker.test');
+    expect(gotPymupdf).toBeUndefined();
+
+    const gotCpdf = WasmProvider.getUrl('cpdf');
+    expect(gotCpdf).not.toContain('attacker.test');
+    expect(gotCpdf).toMatch(/^https?:\/\/[^/]+\//);
 
     const remaining = JSON.parse(
       localStorage.getItem('bentopdf:wasm-providers') || '{}'

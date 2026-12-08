@@ -16,39 +16,42 @@ const failLocaleFetches = () => {
   );
 };
 
-describe('i18n resilience on hardened browsers', () => {
+describe('i18n resilience on hardened/offline browsers', () => {
   beforeEach(() => {
     vi.resetModules();
     vi.unstubAllGlobals();
   });
 
-  it('getLanguageFromUrl does not throw when localStorage access is blocked', async () => {
+  it('getLanguageFromUrl defaults to Vietnamese and does not throw when localStorage access is blocked', async () => {
     blockStorage();
     const { getLanguageFromUrl } = await import('../js/i18n/i18n');
     expect(() => getLanguageFromUrl()).not.toThrow();
-    expect(getLanguageFromUrl()).toBe('en');
+    expect(getLanguageFromUrl()).toBe('vi');
   });
 
-  it('initI18n succeeds with blocked storage and failing locale fetches', async () => {
+  it('initI18n succeeds immediately offline with blocked storage and failing locale fetches', async () => {
     blockStorage();
     failLocaleFetches();
-    const { initI18n, t } = await import('../js/i18n/i18n');
+    const start = Date.now();
+    const { initI18n, t, trText } = await import('../js/i18n/i18n');
     await expect(initI18n()).resolves.toBeDefined();
+    expect(Date.now() - start).toBeLessThan(1000);
     expect(t('simpleMode.title')).not.toBe('simpleMode.title');
+    expect(trText('Delete page')).toBe('Xóa trang này');
   });
 
-  it('t() serves bundled English instead of raw keys when fetches fail', async () => {
+  it('t() serves bundled Vietnamese translations without network fetches', async () => {
     failLocaleFetches();
     const { initI18n, t } = await import('../js/i18n/i18n');
     await initI18n();
-    expect(t('simpleMode.title')).toBe('PDF Tools');
-    expect(t('tools:pdfToTiff.name')).toBe('PDF to TIFF');
-    expect(t('common.error')).not.toBe('common.error');
+    expect(t('simpleMode.title')).toBe('Bộ Tiện Ích PDF 0đ cho Giáo viên');
+    expect(t('tools:mergePdf.name')).toBe('Ghép PDF');
+    expect(t('common.error')).toBe('Lỗi');
   });
 
   it('changeLanguage does not throw when storage is blocked', async () => {
     blockStorage();
     const { changeLanguage } = await import('../js/i18n/i18n');
-    expect(() => changeLanguage('de')).not.toThrow();
+    expect(() => changeLanguage('vi')).not.toThrow();
   });
 });

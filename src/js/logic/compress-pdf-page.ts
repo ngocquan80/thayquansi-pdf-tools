@@ -296,7 +296,7 @@ function buildOptionField(
   let help: HTMLParagraphElement | null = null;
   if (field.help) {
     help = document.createElement('p');
-    help.className = 'text-xs text-gray-500 mt-0.5';
+    help.className = 'text-xs text-gray-300 mt-0.5';
     help.textContent = field.help;
   }
 
@@ -464,7 +464,10 @@ function describeCompressResult(
       );
     } else {
       parts.push(
-        `It is still above the ${formatBytes(targetBytes)} target. This is the smallest these settings allow; for image-only scans, turn on Rasterize pages under Custom Settings.`
+        trText(
+          'It is still above the {{targetBytes}} target. This is the smallest these settings allow; for image-only scans, turn on Rasterize pages under Custom Settings.',
+          { targetBytes: formatBytes(targetBytes) }
+        )
       );
     }
   }
@@ -857,11 +860,10 @@ onPageReady(() => {
           const removeBtn = document.createElement('button');
           removeBtn.type = 'button';
           removeBtn.className =
-            'ml-4 text-red-400 hover:text-red-300 flex-shrink-0';
-          removeBtn.setAttribute(
-            'aria-label',
-            trText('Remove {{name}}', { name: file.name })
-          );
+            'ml-4 text-red-400 hover:text-red-300 hover:bg-gray-600/50 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0';
+          const removeLabel = trText('Remove {{name}}', { name: file.name });
+          removeBtn.title = removeLabel;
+          removeBtn.setAttribute('aria-label', removeLabel);
           removeBtn.append(createIcon('trash', ''));
           removeBtn.onclick = () => {
             state.files = state.files.filter((f) => f !== file);
@@ -945,7 +947,7 @@ onPageReady(() => {
       title,
       password
         ? trText(
-            '{{message}} It was password protected, so the compressed copy has no password. Use Protect PDF to add one again.',
+            '{{message}} It was password protected, so the compressed copy has no password.',
             { message }
           )
         : message,
@@ -1045,27 +1047,42 @@ onPageReady(() => {
     ];
     if (signedCount > 0) {
       parts.push(
-        `${signedCount} digitally signed PDF(s) were left as they are to keep their signatures valid. Turn on Override content protection under Custom Settings to compress them anyway.`
+        trText(
+          '{{signedCount}} digitally signed PDF(s) were left as they are to keep their signatures valid. Turn on Override content protection under Custom Settings to compress them anyway.',
+          { signedCount }
+        )
       );
     }
     if (signaturesRemovedCount > 0) {
       parts.push(
-        `${signaturesRemovedCount} had their digital signatures removed so they could be compressed.`
+        trText(
+          '{{signaturesRemovedCount}} had their digital signatures removed so they could be compressed.',
+          { signaturesRemovedCount }
+        )
       );
     }
     if (unlockedCount > 0) {
       parts.push(
-        `${unlockedCount} password-protected PDF(s) were unlocked, so their compressed copies have no password. Use Protect PDF to add one again.`
+        trText(
+          '{{unlockedCount}} password-protected PDF(s) were unlocked, so their compressed copies have no password.',
+          { unlockedCount }
+        )
       );
     }
     if (missedTargetCount > 0 && targetBytes !== undefined) {
       parts.push(
-        `${missedTargetCount} could not get under the ${formatBytes(targetBytes)} target.`
+        trText(
+          '{{missedTargetCount}} could not get under the {{targetBytes}} target.',
+          { missedTargetCount, targetBytes: formatBytes(targetBytes) }
+        )
       );
     }
     if (withdrawnPdfaCount > 0) {
       parts.push(
-        `${withdrawnPdfaCount} no longer claim PDF/A conformance. Turn on Preserve PDF/A under Custom Settings to keep it.`
+        trText(
+          '{{withdrawnPdfaCount}} no longer claim PDF/A conformance. Turn on Preserve PDF/A under Custom Settings to keep it.',
+          { withdrawnPdfaCount }
+        )
       );
     }
     if (failures.length > 0) {

@@ -27,6 +27,9 @@ function ensureSingleModal(): HTMLDivElement {
 
   modal = document.createElement('div');
   modal.id = 'password-modal';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-labelledby', 'password-modal-title');
   modal.className =
     'fixed inset-0 bg-black/70 backdrop-blur-sm z-[100] hidden items-center justify-center p-4';
   modal.innerHTML = `
@@ -76,6 +79,9 @@ function ensureBatchModal(): HTMLDivElement {
 
   modal = document.createElement('div');
   modal.id = 'password-batch-modal';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-labelledby', 'batch-modal-title');
   modal.className =
     'fixed inset-0 bg-black/70 backdrop-blur-sm z-[100] hidden items-center justify-center p-4';
   modal.innerHTML = `
@@ -332,7 +338,7 @@ export async function promptAndDecryptFile(file: File): Promise<File | null> {
         if (progressEl) progressEl.classList.add('hidden');
         if (errorEl) {
           errorEl.textContent = trText(
-            'Failed to decrypt. Try the Decrypt tool instead.'
+            'Could not decrypt this PDF file. Please verify the password and file integrity.'
           );
           errorEl.classList.remove('hidden');
         }

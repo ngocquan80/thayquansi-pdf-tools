@@ -7,8 +7,7 @@ import {
   enableFileListSort,
   moveItem,
 } from '@/js/utils/sortable-file-list.js';
-import { loadPyMuPDF } from '@/js/utils/pymupdf-loader.js';
-import type { PyMuPDFInstance } from '@/types';
+import { PDFDocument, degrees } from 'pdf-lib';
 import {
   getSelectedQuality,
   compressImageFile,
@@ -16,14 +15,15 @@ import {
 import {
   IMAGE_ACCEPT,
   IMAGE_FORMATS_LABEL,
+  detectImageFormat,
   isValidImageFile,
   preprocessImageFile,
+  readJpegExifOrientation,
 } from '@/js/utils/image-input-utils.js';
 
 import { trText, onPageReady } from '../i18n/i18n.js';
 
 let files: File[] = [];
-let pymupdf: PyMuPDFInstance | null = null;
 
 onPageReady(initializePage);
 
@@ -100,12 +100,16 @@ function handleFileUpload(e: Event) {
 }
 
 function handleFiles(newFiles: FileList) {
-  const validFiles = Array.from(newFiles).filter(isValidImageFile);
+  const incoming = Array.from(newFiles);
+  const validFiles = incoming.filter(isValidImageFile);
 
-  if (validFiles.length < newFiles.length) {
+  if (validFiles.length < incoming.length) {
     showAlert(
       'Invalid Files',
-      'Some files were skipped. Only supported image formats are allowed.'
+      trText(
+        'Some files were skipped. Only {{formats}} images are supported.',
+        { formats: IMAGE_FORMATS_LABEL }
+      )
     );
   }
 
@@ -154,9 +158,14 @@ function updateUI() {
       infoContainer.append(createDragHandle(), nameSpan, sizeSpan);
 
       const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
       removeBtn.className =
-        'ml-4 text-red-400 hover:text-red-300 flex-shrink-0';
-      removeBtn.innerHTML = '<i data-lucide="trash-2" class="w-4 h-4"></i>';
+        'ml-4 text-red-400 hover:text-red-300 hover:bg-gray-600/50 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0';
+      const removeLabel = trText('Remove {{name}}', { name: file.name });
+      removeBtn.title = removeLabel;
+      removeBtn.setAttribute('aria-label', removeLabel);
+      removeBtn.innerHTML =
+        '<i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>';
       removeBtn.onclick = () => {
         files = files.filter((_, i) => i !== index);
         updateUI();
@@ -180,11 +189,125 @@ function updateUI() {
   }
 }
 
-async function ensurePyMuPDF(): Promise<PyMuPDFInstance> {
-  if (!pymupdf) {
-    pymupdf = (await loadPyMuPDF()) as PyMuPDFInstance;
+async function rasterizeToPngBytes(file: File): Promise<Uint8Array> {
+  return new Promise<Uint8Array>((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth || img.width;
+      canvas.height = img.naturalHeight || img.height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        URL.revokeObjectURL(url);
+        canvas.width = 0;
+        canvas.height = 0;
+        reject(new Error(trText('Canvas context failed')));
+        return;
+      }
+      ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(async (blob) => {
+        try {
+          if (!blob) {
+            reject(new Error(trText('Canvas toBlob failed')));
+            return;
+          }
+          resolve(new Uint8Array(await blob.arrayBuffer()));
+        } catch (err) {
+          reject(err);
+        } finally {
+          canvas.width = 0;
+          canvas.height = 0;
+        }
+      }, 'image/png');
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(
+        new Error(trText('Failed to load image: {{name}}', { name: file.name }))
+      );
+    };
+    img.src = url;
+  });
+}
+
+async function imagesToPdfLocal(imageFiles: File[]): Promise<Blob> {
+  const pdfDoc = await PDFDocument.create();
+  for (const file of imageFiles) {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const format = detectImageFormat(bytes);
+
+    let embedded;
+    let exifOrientation = 1;
+    if (format === 'jpeg') {
+      exifOrientation = readJpegExifOrientation(bytes);
+      embedded = await pdfDoc.embedJpg(bytes);
+    } else if (format === 'png') {
+      embedded = await pdfDoc.embedPng(bytes);
+    } else if (format === 'webp' || format === 'bmp' || format === 'gif') {
+      const pngBytes = await rasterizeToPngBytes(file);
+      embedded = await pdfDoc.embedPng(pngBytes);
+    } else {
+      throw new Error(
+        trText('Failed to load image: {{name}}', { name: file.name })
+      );
+    }
+
+    const rawW = embedded.width;
+    const rawH = embedded.height;
+    const swapAxes = exifOrientation === 6 || exifOrientation === 8;
+    const visRawW = swapAxes ? rawH : rawW;
+    const visRawH = swapAxes ? rawW : rawH;
+
+    const maxPagePts = 842; // A4 long edge in points for readable scaling
+    const scale =
+      visRawW > maxPagePts || visRawH > maxPagePts
+        ? Math.min(maxPagePts / visRawW, maxPagePts / visRawH)
+        : 1;
+    const pageW = Math.max(1, visRawW * scale);
+    const pageH = Math.max(1, visRawH * scale);
+    const drawW = Math.max(1, rawW * scale);
+    const drawH = Math.max(1, rawH * scale);
+
+    const page = pdfDoc.addPage([pageW, pageH]);
+    if (exifOrientation === 6) {
+      page.drawImage(embedded, {
+        x: 0,
+        y: pageH,
+        width: drawW,
+        height: drawH,
+        rotate: degrees(-90),
+      });
+    } else if (exifOrientation === 8) {
+      page.drawImage(embedded, {
+        x: pageW,
+        y: 0,
+        width: drawW,
+        height: drawH,
+        rotate: degrees(90),
+      });
+    } else if (exifOrientation === 3) {
+      page.drawImage(embedded, {
+        x: pageW,
+        y: pageH,
+        width: drawW,
+        height: drawH,
+        rotate: degrees(180),
+      });
+    } else {
+      page.drawImage(embedded, {
+        x: 0,
+        y: 0,
+        width: pageW,
+        height: pageH,
+      });
+    }
   }
-  return pymupdf;
+  const pdfBytes = await pdfDoc.save();
+  return new Blob([pdfBytes as unknown as BlobPart], {
+    type: 'application/pdf',
+  });
 }
 
 async function convertToPdf() {
@@ -200,8 +323,10 @@ async function convertToPdf() {
     const processedFiles: File[] = [];
     for (const file of files) {
       try {
-        const processed = await preprocessImageFile(file);
-        const compressed = await compressImageFile(processed, quality);
+        // Avoid double canvas rasterization for WebP when compressImageFile will encode JPEG directly
+        const source =
+          quality === 'high' ? await preprocessImageFile(file) : file;
+        const compressed = await compressImageFile(source, quality);
         processedFiles.push(compressed);
       } catch (error: unknown) {
         console.warn(error);
@@ -209,11 +334,8 @@ async function convertToPdf() {
       }
     }
 
-    showLoader('Loading engine...');
-    const mupdf = await ensurePyMuPDF();
-
     showLoader('Converting images to PDF...');
-    const pdfBlob = await mupdf.imagesToPdf(processedFiles);
+    const pdfBlob = await imagesToPdfLocal(processedFiles);
 
     downloadFile(pdfBlob, 'images_to_pdf.pdf');
 

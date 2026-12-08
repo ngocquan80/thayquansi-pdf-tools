@@ -61,36 +61,37 @@ describe('Navigation BASE_URL Consistency', () => {
   });
 
   it('ensures brand anchor in standalone templates asserts href="{{baseUrl}}"', () => {
-    const standaloneTemplates = [
+    const simpleIndex = fs.readFileSync(
       path.join(rootDir, 'simple-index.html'),
-      path.join(rootDir, 'src/partials/navbar-simple.html'),
+      'utf-8'
+    );
+    expect(simpleIndex).toContain('{{> navbar-simple }}');
+
+    const navbarSimplePath = path.join(
+      rootDir,
+      'src/partials/navbar-simple.html'
+    );
+    const content = fs.readFileSync(navbarSimplePath, 'utf-8');
+    const anchors = [
+      ...content.matchAll(
+        /<a\b[^>]*href=["']([^"']*)["'][^>]*>([\s\S]*?)<\/a\s*>/gi
+      ),
     ];
 
-    for (const filePath of standaloneTemplates) {
-      if (!fs.existsSync(filePath)) continue;
+    const brandAnchor = anchors.find(([, , innerContent]) =>
+      /{{#if\s+brandName}}|BentoPDF/i.test(innerContent)
+    );
 
-      const content = fs.readFileSync(filePath, 'utf-8');
-      const anchors = [
-        ...content.matchAll(
-          /<a\b[^>]*href=["']([^"']*)["'][^>]*>([\s\S]*?)<\/a\s*>/gi
-        ),
-      ];
+    expect(
+      brandAnchor,
+      'Could not locate brand anchor in navbar-simple.html'
+    ).toBeDefined();
 
-      const brandAnchor = anchors.find(([, , innerContent]) =>
-        /{{#if\s+brandName}}|BentoPDF/i.test(innerContent)
-      );
-
-      expect(
-        brandAnchor,
-        `Could not locate brand anchor in ${path.basename(filePath)}`
-      ).toBeDefined();
-
-      const href = brandAnchor?.[1];
-      expect(
-        href,
-        `Expected ${path.basename(filePath)} brand anchor href to be "{{baseUrl}}" but got "${href}"`
-      ).toBe('{{baseUrl}}');
-    }
+    const href = brandAnchor?.[1];
+    expect(
+      href,
+      `Expected navbar-simple.html brand anchor href to be "{{baseUrl}}" but got "${href}"`
+    ).toBe('{{baseUrl}}');
   });
 
   it('ensures pdf-multi-tool uses standard navbar partial', () => {

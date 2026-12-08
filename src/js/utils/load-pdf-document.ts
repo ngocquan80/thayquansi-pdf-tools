@@ -72,19 +72,16 @@ export async function loadPdfDocument(
     ...options,
   };
 
-  const inputBytes = pdf instanceof Uint8Array ? pdf : new Uint8Array(pdf);
-  const repaired = await repairPdfBytes(inputBytes);
+  try {
+    return await PDFDocument.load(pdf, loadOpts);
+  } catch (directError) {
+    const inputBytes = pdf instanceof Uint8Array ? pdf : new Uint8Array(pdf);
+    const repaired = await repairPdfBytes(inputBytes);
 
-  if (repaired) {
-    try {
+    if (repaired) {
       return await PDFDocument.load(repaired, loadOpts);
-    } catch (e) {
-      console.warn(
-        '[loadPdfDocument] Failed to load repaired PDF, falling back to original:',
-        e
-      );
     }
-  }
 
-  return PDFDocument.load(pdf, loadOpts);
+    throw directError;
+  }
 }

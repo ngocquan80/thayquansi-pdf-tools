@@ -33,8 +33,7 @@ self.onmessage = async function (e) {
   if (!cpdfUrl) {
     self.postMessage({
       status: 'error',
-      message:
-        'CoherentPDF URL not provided. Please configure it in WASM Settings.',
+      message: 'CoherentPDF module URL not provided.',
     });
     return;
   }
@@ -60,8 +59,9 @@ self.onmessage = async function (e) {
 };
 
 function mergePDFs(files, jobs, retainPageLabels, removeDuplicateFonts) {
+  const loadedPdfs = {};
+  let mergedPdf = null;
   try {
-    const loadedPdfs = {};
     const pdfsToMerge = [];
     const rangesToMerge = [];
 
@@ -79,10 +79,13 @@ function mergePDFs(files, jobs, retainPageLabels, removeDuplicateFonts) {
       if (job.rangeType === 'all') {
         range = coherentpdf.all(sourcePdf);
       } else if (job.rangeType === 'specific') {
-        if (coherentpdf.validatePagespec(job.rangeString)) {
+        if (!coherentpdf.validatePagespec(job.rangeString)) {
+          throw new Error('INVALID_PAGESPEC:' + job.rangeString);
+        }
+        try {
           range = coherentpdf.parsePagespec(sourcePdf, job.rangeString);
-        } else {
-          range = coherentpdf.all(sourcePdf);
+        } catch {
+          throw new Error('INVALID_PAGESPEC:' + job.rangeString);
         }
       } else if (job.rangeType === 'single') {
         const pageNum = job.pageIndex + 1;
@@ -99,7 +102,7 @@ function mergePDFs(files, jobs, retainPageLabels, removeDuplicateFonts) {
       throw new Error('No valid files or pages to merge.');
     }
 
-    const mergedPdf = coherentpdf.mergeSame(
+    mergedPdf = coherentpdf.mergeSame(
       pdfsToMerge,
       retainPageLabels,
       removeDuplicateFonts,
@@ -108,9 +111,6 @@ function mergePDFs(files, jobs, retainPageLabels, removeDuplicateFonts) {
 
     const mergedPdfBytes = coherentpdf.toMemory(mergedPdf, false, true);
     const buffer = mergedPdfBytes.buffer;
-
-    coherentpdf.deletePdf(mergedPdf);
-    Object.values(loadedPdfs).forEach((pdf) => coherentpdf.deletePdf(pdf));
 
     self.postMessage(
       {
@@ -123,6 +123,21 @@ function mergePDFs(files, jobs, retainPageLabels, removeDuplicateFonts) {
     self.postMessage({
       status: 'error',
       message: error.message || 'Unknown error during merge',
+    });
+  } finally {
+    if (mergedPdf) {
+      try {
+        coherentpdf.deletePdf(mergedPdf);
+      } catch {
+        // Ignore cleanup errors
+      }
+    }
+    Object.values(loadedPdfs).forEach((pdf) => {
+      try {
+        coherentpdf.deletePdf(pdf);
+      } catch {
+        // Ignore cleanup errors
+      }
     });
   }
 }

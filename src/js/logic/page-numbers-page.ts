@@ -78,7 +78,11 @@ function handleFileUpload(e: Event) {
 
 async function handleFiles(files: FileList) {
   const file = files[0];
-  if (!file || file.type !== 'application/pdf') {
+  if (
+    !file ||
+    (file.type !== 'application/pdf' &&
+      !file.name.toLowerCase().endsWith('.pdf'))
+  ) {
     showAlert('Invalid File', 'Please upload a valid PDF file.');
     return;
   }
@@ -128,8 +132,14 @@ function updateFileDisplay() {
   infoContainer.append(nameSpan, metaSpan);
 
   const removeBtn = document.createElement('button');
-  removeBtn.className = 'ml-4 text-red-400 hover:text-red-300 flex-shrink-0';
-  removeBtn.innerHTML = '<i data-lucide="trash-2" class="w-4 h-4"></i>';
+  removeBtn.type = 'button';
+  removeBtn.className =
+    'ml-4 text-red-400 hover:text-red-300 hover:bg-gray-600/50 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0';
+  const removeLabel = trText('Remove {{name}}', { name: pageState.file.name });
+  removeBtn.title = removeLabel;
+  removeBtn.setAttribute('aria-label', removeLabel);
+  removeBtn.innerHTML =
+    '<i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>';
   removeBtn.onclick = resetState;
 
   fileDiv.append(infoContainer, removeBtn);

@@ -29,11 +29,12 @@
   --color-gray-800: rgb(42, 42, 42);
   --color-gray-700: rgb(56, 56, 56);
   --color-gray-600: rgb(68, 68, 68);
+  --color-gray-500: #9ca3af;
   --color-indigo-300: #a5b4fc;
   --color-indigo-400: #818cf8;
   --color-indigo-500: #6366f1;
-  --color-indigo-600: #6366f1;
-  --color-indigo-700: #4f46e5;
+  --color-indigo-600: #4f46e5;
+  --color-indigo-700: #4338ca;
 }
 
 @layer base {
@@ -55,6 +56,11 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+#huong-dan-3-buoc,
+#tools-header {
+  scroll-margin-top: 7.5rem;
 }
 
 body {
@@ -136,12 +142,14 @@ body {
 
 .tool-fav-btn {
   position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
+  top: 0.25rem;
+  right: 0.25rem;
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   border-radius: 0.375rem;
@@ -200,7 +208,9 @@ body {
 
 @media (hover: none) {
   .tool-fav-btn:not(.is-favorite) {
-    visibility: hidden;
+    visibility: visible;
+    opacity: 0.85;
+    color: #d1d5db;
   }
 
   .tool-tile > .tool-card {
@@ -279,12 +289,14 @@ body {
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    width: 2rem;
-    height: 2rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 44px;
+    min-height: 44px;
     padding: 0;
     border: 0;
     background: none;
-    color: var(--lp-text-2, #b4b4b0);
+    color: var(--lp-text-2, #d1d5db);
     font-size: 1rem;
   }
 
@@ -477,18 +489,19 @@ footer a {
 }
 
 .cta-button {
-  background-color: #6366f1;
-  /* indigo-600 */
+  background-color: #4f46e5;
+  /* indigo-600 WCAG AA >= 6.29:1 with white */
   color: white;
   font-weight: 600;
   padding: 12px 24px;
+  min-height: 44px;
   border-radius: 8px;
   /* rounded-lg */
   transition: background-color 0.2s ease-in-out;
 }
 
 .cta-button:hover {
-  background-color: #4f46e5;
+  background-color: #4338ca;
   /* indigo-700 */
 }
 
@@ -533,13 +546,16 @@ footer a {
 }
 
 .btn-gradient {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   padding: 0.75rem 2rem;
   /* py-3 px-8 */
   border-radius: 0.5rem;
   /* rounded-lg */
-  background-image: linear-gradient(to bottom, #6366f1, #6366f1);
-  /* from-indigo-500 to-indigo-600 */
+  background-image: linear-gradient(to bottom, #4f46e5, #4338ca);
+  /* WCAG AA >= 6.29:1 with white */
   color: #ffffff;
   /* text-white */
   font-weight: 600;

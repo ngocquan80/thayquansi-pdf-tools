@@ -7,8 +7,9 @@ import {
   deletePdfPages,
   rotatePdfUniform,
   rotatePdfPages,
+  addPageNumbers,
 } from '../js/utils/pdf-operations';
-import { PDFDocument } from 'pdf-lib';
+import { PDFDocument, degrees } from 'pdf-lib';
 
 async function createTestPdf(pageCount: number): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
@@ -267,6 +268,43 @@ describe('pdf-operations', () => {
       const doc = await PDFDocument.load(rotated);
       expect(doc.getPage(0).getRotation().angle).toBe(0);
       expect(doc.getPage(1).getRotation().angle).toBe(0);
+    });
+
+    it('normalizes cumulative /Rotate angles into [0, 360) even with negative deltas', async () => {
+      const doc = await PDFDocument.create();
+      const p0 = doc.addPage([595, 842]);
+      p0.setRotation(degrees(270));
+      const p1 = doc.addPage([595, 842]);
+      p1.setRotation(degrees(90));
+      const src = new Uint8Array(await doc.save());
+
+      const rotated = await rotatePdfPages(src, [180, -180]);
+      const out = await PDFDocument.load(rotated);
+      expect(out.getPage(0).getRotation().angle).toBe(90);
+      expect(out.getPage(1).getRotation().angle).toBe(270);
+    });
+  });
+
+  describe('addPageNumbers on rotated and cropped pages', () => {
+    it('succeeds on /Rotate 90, 180, 270 and non-zero CropBox without throwing', async () => {
+      const doc = await PDFDocument.create();
+      for (const angle of [0, 90, 180, 270]) {
+        const page = doc.addPage([595, 842]);
+        page.setCropBox(40, 50, 500, 740);
+        page.setRotation(degrees(angle));
+      }
+      const src = new Uint8Array(await doc.save());
+      const numbered = await addPageNumbers(src, {
+        position: 'bottom-center',
+        fontSize: 12,
+        format: 'page_x_of_y',
+        color: { r: 0, g: 0, b: 0 },
+      });
+      const out = await PDFDocument.load(numbered);
+      expect(out.getPageCount()).toBe(4);
+      expect(out.getPage(1).getRotation().angle).toBe(90);
+      expect(out.getPage(2).getRotation().angle).toBe(180);
+      expect(out.getPage(3).getRotation().angle).toBe(270);
     });
   });
 });

@@ -976,7 +976,7 @@ describe('promptAndDecryptFile', () => {
       'password-modal-error'
     ) as HTMLParagraphElement;
     expect(errorEl.textContent).toBe(
-      'Failed to decrypt. Try the Decrypt tool instead.'
+      'Could not decrypt this PDF file. Please verify the password and file integrity.'
     );
 
     const cancelBtn = document.getElementById(

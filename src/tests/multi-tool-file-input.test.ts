@@ -42,14 +42,16 @@ describe('partitionIncomingFiles', () => {
     expect(result.pdfFiles).toHaveLength(0);
   });
 
-  it('routes images by extension when MIME is missing (HEIC, BMP, TIFF)', () => {
+  it('routes supported images by extension when MIME is missing (BMP, GIF, WebP) and skips unsupported formats (HEIC, TIFF)', () => {
     const result = partitionIncomingFiles([
-      makeFile('photo.heic', ''),
       makeFile('scan.bmp', ''),
+      makeFile('anim.gif', ''),
+      makeFile('pic.webp', ''),
+      makeFile('photo.heic', ''),
       makeFile('page.tiff', ''),
     ]);
     expect(result.imageFiles).toHaveLength(3);
-    expect(result.skipped).toHaveLength(0);
+    expect(result.skipped).toEqual(['photo.heic', 'page.tiff']);
   });
 
   it('splits a mixed batch into PDFs, images, and skipped', () => {

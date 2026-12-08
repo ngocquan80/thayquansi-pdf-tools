@@ -15,10 +15,19 @@ export function parseRangeGroups(
 
     const groupIndices: number[] = [];
     if (trimmedRange.includes('-')) {
-      const [start, end] = trimmedRange.split('-').map(Number);
+      const parts = trimmedRange.split('-').map((s) => s.trim());
       if (
-        isNaN(start) ||
-        isNaN(end) ||
+        parts.length !== 2 ||
+        !/^\d+$/.test(parts[0]) ||
+        !/^\d+$/.test(parts[1])
+      ) {
+        continue;
+      }
+      const start = Number(parts[0]);
+      const end = Number(parts[1]);
+      if (
+        !Number.isInteger(start) ||
+        !Number.isInteger(end) ||
         start < 1 ||
         end > totalPages ||
         start > end
@@ -26,8 +35,10 @@ export function parseRangeGroups(
         continue;
       for (let i = start; i <= end; i++) groupIndices.push(i - 1);
     } else {
+      if (!/^\d+$/.test(trimmedRange)) continue;
       const pageNum = Number(trimmedRange);
-      if (isNaN(pageNum) || pageNum < 1 || pageNum > totalPages) continue;
+      if (!Number.isInteger(pageNum) || pageNum < 1 || pageNum > totalPages)
+        continue;
       groupIndices.push(pageNum - 1);
     }
 
@@ -76,17 +87,23 @@ export function bookmarkSplitGroups(
   splitPages: number[],
   totalPages: number
 ): number[][] {
-  const sorted = [...splitPages].sort((a, b) => a - b);
+  if (totalPages <= 0) return [];
+  const sorted = [...new Set(splitPages)]
+    .filter((p) => Number.isInteger(p) && p > 0 && p < totalPages)
+    .sort((a, b) => a - b);
+  const boundaries = [0, ...sorted, totalPages];
   const groups: number[][] = [];
-  for (let i = 0; i < sorted.length; i++) {
-    const startPage = i === 0 ? 0 : sorted[i];
-    const endPage = i < sorted.length - 1 ? sorted[i + 1] - 1 : totalPages - 1;
-    groups.push(
-      Array.from(
-        { length: endPage - startPage + 1 },
-        (_, idx) => startPage + idx
-      )
-    );
+  for (let i = 0; i < boundaries.length - 1; i++) {
+    const startPage = boundaries[i];
+    const endPage = boundaries[i + 1] - 1;
+    if (startPage <= endPage) {
+      groups.push(
+        Array.from(
+          { length: endPage - startPage + 1 },
+          (_, idx) => startPage + idx
+        )
+      );
+    }
   }
   return groups;
 }

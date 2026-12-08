@@ -1,4 +1,5 @@
 import { trHtml, trText } from '../i18n/i18n.js';
+import { escapeHtml } from './helpers.js';
 export type WasmPackage = 'pymupdf' | 'ghostscript' | 'cpdf';
 
 interface WasmProviderConfig {
@@ -10,30 +11,41 @@ interface WasmProviderConfig {
 const STORAGE_KEY = 'bentopdf:wasm-providers';
 
 const CDN_DEFAULTS: Record<WasmPackage, string> = {
-  pymupdf: 'https://cdn.jsdelivr.net/npm/@bentopdf/pymupdf-wasm@0.11.16/',
-  ghostscript: 'https://cdn.jsdelivr.net/npm/@bentopdf/gs-wasm@0.1.1/assets/',
-  cpdf: 'https://cdn.jsdelivr.net/npm/coherentpdf@2.5.5/dist/',
+  pymupdf: '',
+  ghostscript: '',
+  cpdf: '',
 };
 
+function getSameOriginBaseUrl(): string {
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+  if (typeof location !== 'undefined' && location.origin) {
+    return `${location.origin}${base}`;
+  }
+  return base;
+}
+
 function envOrDefault(envVar: string | undefined, fallback: string): string {
-  return envVar || fallback;
+  const trimmed = (envVar || '').trim();
+  return trimmed || fallback;
 }
 
 const ENV_DEFAULTS: Record<WasmPackage, string> = {
-  pymupdf: envOrDefault(
-    import.meta.env.VITE_WASM_PYMUPDF_URL,
-    CDN_DEFAULTS.pymupdf
+  pymupdf: envOrDefault(import.meta.env.VITE_WASM_PYMUPDF_URL, ''),
+  ghostscript: envOrDefault(import.meta.env.VITE_WASM_GS_URL, ''),
+  cpdf: envOrDefault(
+    import.meta.env.VITE_WASM_CPDF_URL,
+    getSameOriginBaseUrl()
   ),
-  ghostscript: envOrDefault(
-    import.meta.env.VITE_WASM_GS_URL,
-    CDN_DEFAULTS.ghostscript
-  ),
-  cpdf: envOrDefault(import.meta.env.VITE_WASM_CPDF_URL, CDN_DEFAULTS.cpdf),
 };
 
 function hostnameOf(url: string): string | null {
+  if (!url) return null;
   try {
-    return new URL(url).hostname;
+    const base =
+      typeof location !== 'undefined' && location.origin
+        ? location.origin
+        : 'http://localhost';
+    return new URL(url, base).hostname;
   } catch {
     return null;
   }
@@ -59,6 +71,7 @@ const BUILTIN_TRUSTED_HOSTS = collectBuiltinTrustedHosts();
 
 function isOutdatedCdnPin(packageName: WasmPackage, url: string): boolean {
   const current = CDN_DEFAULTS[packageName];
+  if (!current) return false;
   const packageUrl = current.slice(0, current.lastIndexOf('@'));
   return (
     url !== current &&
@@ -130,7 +143,12 @@ class WasmProviderManager {
   }
 
   private getEnvDefault(packageName: WasmPackage): string | undefined {
-    return ENV_DEFAULTS[packageName];
+    const val = ENV_DEFAULTS[packageName];
+    if (!val) return undefined;
+    if (val.startsWith('/') && typeof location !== 'undefined' && location.origin) {
+      return withTrailingSlash(`${location.origin}${val}`);
+    }
+    return withTrailingSlash(val);
   }
 
   private saveConfig(): void {
@@ -390,55 +408,63 @@ export function showWasmRequiredDialog(
   overlay.className =
     'fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4';
   overlay.id = 'wasm-required-modal';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-labelledby', 'wasm-modal-title');
 
   const modal = document.createElement('div');
   modal.className =
     'bg-gray-800 rounded-2xl max-w-md w-full shadow-2xl border border-gray-700';
 
+  const safeDisplayName = escapeHtml(displayName);
+  const safeFeatures = features
+    .slice(0, 4)
+    .map(
+      (f) =>
+        `<li class="flex items-center gap-2"><span class="text-green-400">✓</span> ${escapeHtml(f)}</li>`
+    )
+    .join('');
+
   modal.innerHTML = `
     <div class="p-6">
       <div class="flex items-center gap-3 mb-4">
         <div class="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center">
-          <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
           </svg>
         </div>
         <div>
-          <h3 class="text-lg font-semibold text-white">${trHtml('Advanced Feature Required')}</h3>
-          <p class="text-sm text-gray-400">${trHtml('External processing module needed')}</p>
+          <h2 id="wasm-modal-title" class="text-lg font-semibold text-white">${trHtml('Advanced Feature Required')}</h2>
+          <p class="text-sm text-gray-300">${trHtml('External processing module needed')}</p>
         </div>
       </div>
 
-      <p class="text-gray-300 mb-4">
-        ${trHtml('This feature requires {{name}} to be configured.', { name: '\u0000' }).replace('\u0000', `<strong class="text-white">${displayName}</strong>`)}
+      <p class="text-gray-200 mb-4">
+        ${trHtml('This feature requires {{name}} to be configured.', { name: '\u0000' }).replace('\u0000', `<strong class="text-white">${safeDisplayName}</strong>`)}
       </p>
 
       <div class="bg-gray-700/50 rounded-lg p-4 mb-4">
-        <p class="text-sm text-gray-400 mb-2">${trHtml('Features enabled by this module:')}</p>
-        <ul class="text-sm text-gray-300 space-y-1">
-          ${features
-            .slice(0, 4)
-            .map(
-              (f) =>
-                `<li class="flex items-center gap-2"><span class="text-green-400">✓</span> ${f}</li>`
-            )
-            .join('')}
-          ${features.length > 4 ? `<li class="text-gray-500">${trHtml('+ {{n}} more...', { n: features.length - 4 })}</li>` : ''}
+        <p class="text-sm text-gray-300 mb-2">${trHtml('Features enabled by this module:')}</p>
+        <ul class="text-sm text-gray-200 space-y-1">
+          ${safeFeatures}
+          ${features.length > 4 ? `<li class="text-gray-300">${trHtml('+ {{n}} more...', { n: features.length - 4 })}</li>` : ''}
         </ul>
       </div>
 
-      <p class="text-xs text-gray-500 mb-4">
+      <p class="text-xs text-gray-300 mb-4">
         ${trHtml('This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.')}
       </p>
     </div>
 
     <div class="border-t border-gray-700 p-4 flex gap-3">
-      <button id="wasm-modal-cancel" class="flex-1 px-4 py-2.5 rounded-lg bg-gray-700 text-gray-300 hover:bg-gray-600 transition-colors font-medium">
+      <button id="wasm-modal-cancel" type="button" class="flex-1 px-4 py-2.5 min-h-[44px] rounded-lg bg-gray-700 text-gray-200 hover:bg-gray-600 transition-colors font-medium">
         ${trHtml('Cancel')}
       </button>
-      <button id="wasm-modal-configure" class="flex-1 px-4 py-2.5 rounded-lg bg-gradient-to-r from-blue-600 to-blue-500 text-white hover:from-blue-500 hover:to-blue-400 transition-all font-medium">
-        ${trHtml('Configure')}
-      </button>
+      ${
+        onConfigure
+          ? `<button id="wasm-modal-configure" type="button" class="flex-1 px-4 py-2.5 min-h-[44px] rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-all font-medium">${trHtml('Configure')}</button>`
+          : ''
+      }
     </div>
   `;
 
@@ -461,8 +487,6 @@ export function showWasmRequiredDialog(
     closeModal();
     if (onConfigure) {
       onConfigure();
-    } else {
-      window.location.href = `${import.meta.env.BASE_URL}wasm-settings.html`;
     }
   });
 }

@@ -205,6 +205,7 @@ async function renderPageMergeThumbnails() {
           batchSize: 8,
           useLazyLoading: true,
           lazyLoadMargin: '300px',
+          fileName: fileKey,
           onProgress: () => {
             currentPageNumber++;
             showLoader(t('tools:mergePdf.loader.renderingPreviews'));
@@ -248,11 +249,23 @@ const updateUI = async () => {
   }
 };
 
+const destroyLoadedDocs = () => {
+  for (const doc of Object.values(mergeState.pdfDocs)) {
+    try {
+      doc.destroy();
+    } catch {
+      // Ignore already-destroyed docs
+    }
+  }
+  mergeState.pdfDocs = {};
+};
+
 const resetState = async () => {
+  cleanupLazyRendering();
+  destroyLoadedDocs();
   state.files = [];
   state.pdfDoc = null;
 
-  mergeState.pdfDocs = {};
   mergeState.pdfBytes = {};
   mergeState.activeMode = 'file';
   mergeState.cachedThumbnails = null;
@@ -287,6 +300,14 @@ export async function merge() {
   // Check if CPDF is configured
   if (!isCpdfAvailable()) {
     showWasmRequiredDialog('cpdf');
+    return;
+  }
+
+  if (state.files.length < 2) {
+    showAlert(
+      t('common.error'),
+      trText('Please select at least 2 PDF files to merge.')
+    );
     return;
   }
 
@@ -385,7 +406,7 @@ export async function merge() {
     for (const name of uniqueFileNames) {
       const bytes = mergeState.pdfBytes[name];
       if (bytes) {
-        filesToMerge.push({ name, data: bytes });
+        filesToMerge.push({ name, data: bytes.slice(0) });
       }
     }
 
@@ -426,10 +447,22 @@ export async function merge() {
           }
         );
       } else {
-        // The worker has no access to i18next: its message is technical and
-        // English-only, so it goes to the console, not to the user.
-        console.error('Worker merge error:', e.data.message);
-        showAlert(t('common.error'), t('tools:mergePdf.alert.mergeFailed'));
+        const msg = e.data.message || '';
+        if (msg.startsWith('INVALID_PAGESPEC:')) {
+          const invalidSpec = msg.slice('INVALID_PAGESPEC:'.length).trim();
+          showAlert(
+            t('common.error'),
+            trText(
+              'Invalid page range "{{range}}". Please check the page numbers and try again.',
+              { range: invalidSpec }
+            )
+          );
+        } else {
+          // The worker has no access to i18next: its message is technical and
+          // English-only, so it goes to the console, not to the user.
+          console.error('Worker merge error:', msg);
+          showAlert(t('common.error'), t('tools:mergePdf.alert.mergeFailed'));
+        }
       }
     };
 
@@ -456,7 +489,7 @@ export async function refreshMergeUI() {
 
   showLoader(t('tools:mergePdf.loader.loadingDocuments'));
   try {
-    mergeState.pdfDocs = {};
+    destroyLoadedDocs();
     mergeState.pdfBytes = {};
 
     hideLoader();
@@ -544,10 +577,14 @@ export async function refreshMergeUI() {
     inputWrapper.append(label, input);
 
     const deleteBtn = document.createElement('button');
+    deleteBtn.type = 'button';
     deleteBtn.className =
-      'text-red-400 hover:text-red-300 p-2 flex-shrink-0 self-end';
-    deleteBtn.innerHTML = '<i data-lucide="trash-2" class="w-4 h-4"></i>';
-    deleteBtn.title = trText('Remove file');
+      'text-red-400 hover:text-red-300 hover:bg-gray-600/50 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0 self-end';
+    deleteBtn.innerHTML =
+      '<i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>';
+    const removeLabel = trText('Remove {{name}}', { name: f.name });
+    deleteBtn.title = removeLabel;
+    deleteBtn.setAttribute('aria-label', removeLabel);
     deleteBtn.onclick = (e) => {
       e.stopPropagation();
       state.files = itemsInListOrder(

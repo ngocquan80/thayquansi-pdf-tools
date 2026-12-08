@@ -72,6 +72,13 @@ describe('split-pdf-helpers (pure planning)', () => {
         indices: [],
       });
     });
+
+    it('rejects decimal and partial numeric tokens like 1.5', () => {
+      expect(parseRangeGroups('1.5, 2.3-4, 1-3.5', 10)).toEqual({
+        groups: [],
+        indices: [],
+      });
+    });
   });
 
   describe('evenOddIndices', () => {
@@ -127,27 +134,33 @@ describe('split-pdf-helpers (pure planning)', () => {
   });
 
   describe('bookmarkSplitGroups', () => {
-    it('builds consecutive ranges from boundary pages, first section starts at 0', () => {
+    it('builds consecutive ranges from boundary pages including pages before first bookmark', () => {
       expect(bookmarkSplitGroups([2, 4], 8)).toEqual([
-        [0, 1, 2, 3],
+        [0, 1],
+        [2, 3],
         [4, 5, 6, 7],
       ]);
     });
 
-    it('sorts unsorted boundaries before grouping', () => {
-      expect(bookmarkSplitGroups([4, 2], 8)).toEqual([
-        [0, 1, 2, 3],
+    it('sorts and deduplicates unsorted boundaries before grouping', () => {
+      expect(bookmarkSplitGroups([4, 2, 2], 8)).toEqual([
+        [0, 1],
+        [2, 3],
         [4, 5, 6, 7],
       ]);
     });
 
-    it('treats a lone boundary as one whole-document group (preserves existing behavior)', () => {
-      expect(bookmarkSplitGroups([3], 5)).toEqual([[0, 1, 2, 3, 4]]);
+    it('splits cleanly at a single mid-document bookmark boundary', () => {
+      expect(bookmarkSplitGroups([3], 5)).toEqual([
+        [0, 1, 2],
+        [3, 4],
+      ]);
     });
 
-    it('splits at every boundary after the first', () => {
-      expect(bookmarkSplitGroups([2, 4, 6], 8)).toEqual([
-        [0, 1, 2, 3],
+    it('does not create an empty leading group when first bookmark is on page 0', () => {
+      expect(bookmarkSplitGroups([0, 2, 4, 6], 8)).toEqual([
+        [0, 1],
+        [2, 3],
         [4, 5],
         [6, 7],
       ]);
@@ -318,7 +331,8 @@ describe('split modes end-to-end with real qpdf', () => {
     const outputs = groups.map((g) => extract(src, g));
     const ids = await Promise.all(outputs.map((o) => originalIndices(o)));
     expect(ids).toEqual([
-      [0, 1, 2, 3],
+      [0, 1],
+      [2, 3],
       [4, 5, 6, 7],
     ]);
   });

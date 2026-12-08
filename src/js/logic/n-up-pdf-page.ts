@@ -1,7 +1,12 @@
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { downloadFile, formatBytes, hexToRgb } from '../utils/helpers.js';
 import { createIcons, icons } from 'lucide';
-import { PDFDocument as PDFLibDocument, rgb, PageSizes } from 'pdf-lib';
+import {
+  PDFDocument as PDFLibDocument,
+  degrees,
+  rgb,
+  PageSizes,
+} from 'pdf-lib';
 import { loadPdfWithPasswordPrompt } from '../utils/password-prompt.js';
 import { loadPdfDocument } from '../utils/load-pdf-document.js';
 
@@ -60,8 +65,16 @@ async function updateUI() {
     infoContainer.append(nameSpan, metaSpan);
 
     const removeBtn = document.createElement('button');
-    removeBtn.className = 'ml-4 text-red-400 hover:text-red-300 flex-shrink-0';
-    removeBtn.innerHTML = '<i data-lucide="trash-2" class="w-4 h-4"></i>';
+    removeBtn.type = 'button';
+    removeBtn.className =
+      'ml-4 text-red-400 hover:text-red-300 hover:bg-gray-600/50 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0';
+    const removeLabel = trText('Remove {{name}}', {
+      name: pageState.file.name,
+    });
+    removeBtn.title = removeLabel;
+    removeBtn.setAttribute('aria-label', removeLabel);
+    removeBtn.innerHTML =
+      '<i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>';
     removeBtn.onclick = function () {
       resetState();
     };
@@ -131,29 +144,76 @@ async function nUpTool() {
     const newDoc = await PDFLibDocument.create();
     const sourcePages = sourceDoc.getPages();
 
+    if (sourcePages.length === 0) {
+      showAlert('Error', 'This PDF has no pages.');
+      return;
+    }
+
     const gridDims: Record<number, [number, number]> = {
       2: [2, 1],
       4: [2, 2],
       9: [3, 3],
       16: [4, 4],
     };
-    const dims = gridDims[n];
+    const dims = gridDims[n] || [2, 2];
 
-    let [pageWidth, pageHeight] = PageSizes[pageSizeKey];
-
-    if (orientation === 'auto') {
-      const firstPage = sourcePages[0];
-      const isSourceLandscape = firstPage.getWidth() > firstPage.getHeight();
-      orientation =
-        isSourceLandscape && dims[0] > dims[1] ? 'landscape' : 'portrait';
-    }
-
-    if (orientation === 'landscape' && pageWidth < pageHeight) {
-      [pageWidth, pageHeight] = [pageHeight, pageWidth];
-    }
+    const getEffectiveBox = (
+      page: ReturnType<PDFLibDocument['getPages']>[number]
+    ) => {
+      const mediaBox = page.getMediaBox();
+      const cropBox = page.getCropBox() || mediaBox;
+      const left = Math.max(mediaBox.x, cropBox.x);
+      const bottom = Math.max(mediaBox.y, cropBox.y);
+      const right = Math.min(
+        mediaBox.x + mediaBox.width,
+        cropBox.x + cropBox.width
+      );
+      const top = Math.min(
+        mediaBox.y + mediaBox.height,
+        cropBox.y + cropBox.height
+      );
+      const valid = right > left && top > bottom;
+      const box = valid
+        ? { left, bottom, right, top }
+        : {
+            left: mediaBox.x,
+            bottom: mediaBox.y,
+            right: mediaBox.x + mediaBox.width,
+            top: mediaBox.y + mediaBox.height,
+          };
+      const rot = ((page.getRotation().angle % 360) + 360) % 360;
+      const boxW = box.right - box.left;
+      const boxH = box.top - box.bottom;
+      const visW = rot === 90 || rot === 270 ? boxH : boxW;
+      const visH = rot === 90 || rot === 270 ? boxW : boxH;
+      return { box, rot, boxW, boxH, visW, visH };
+    };
 
     const margin = useMargins ? 36 : 0;
     const gutter = useMargins ? 10 : 0;
+
+    let [baseW, baseH] = PageSizes[pageSizeKey] || PageSizes.A4;
+    if (baseW > baseH) [baseW, baseH] = [baseH, baseW];
+
+    if (orientation === 'auto') {
+      const firstInfo = getEffectiveBox(sourcePages[0]);
+      const pCellW = (baseW - margin * 2 - gutter * (dims[0] - 1)) / dims[0];
+      const pCellH = (baseH - margin * 2 - gutter * (dims[1] - 1)) / dims[1];
+      const lCellW = (baseH - margin * 2 - gutter * (dims[0] - 1)) / dims[0];
+      const lCellH = (baseW - margin * 2 - gutter * (dims[1] - 1)) / dims[1];
+      const portraitScale = Math.min(
+        pCellW / firstInfo.visW,
+        pCellH / firstInfo.visH
+      );
+      const landscapeScale = Math.min(
+        lCellW / firstInfo.visW,
+        lCellH / firstInfo.visH
+      );
+      orientation = landscapeScale > portraitScale ? 'landscape' : 'portrait';
+    }
+
+    let [pageWidth, pageHeight] =
+      orientation === 'landscape' ? [baseH, baseW] : [baseW, baseH];
 
     const usableWidth = pageWidth - margin * 2;
     const usableHeight = pageHeight - margin * 2;
@@ -170,14 +230,14 @@ async function nUpTool() {
 
       for (let j = 0; j < chunk.length; j++) {
         const sourcePage = chunk[j];
-        const embeddedPage = await newDoc.embedPage(sourcePage);
+        const info = getEffectiveBox(sourcePage);
+        const embeddedPage = await newDoc.embedPage(sourcePage, info.box);
 
-        const scale = Math.min(
-          cellWidth / embeddedPage.width,
-          cellHeight / embeddedPage.height
-        );
-        const scaledWidth = embeddedPage.width * scale;
-        const scaledHeight = embeddedPage.height * scale;
+        const scale = Math.min(cellWidth / info.visW, cellHeight / info.visH);
+        const visScaledW = info.visW * scale;
+        const visScaledH = info.visH * scale;
+        const uW = info.boxW * scale;
+        const uH = info.boxH * scale;
 
         const row = Math.floor(j / dims[0]);
         const col = j % dims[0];
@@ -185,22 +245,41 @@ async function nUpTool() {
         const cellY =
           pageHeight - margin - (row + 1) * cellHeight - row * gutter;
 
-        const x = cellX + (cellWidth - scaledWidth) / 2;
-        const y = cellY + (cellHeight - scaledHeight) / 2;
+        const destX = cellX + (cellWidth - visScaledW) / 2;
+        const destY = cellY + (cellHeight - visScaledH) / 2;
+
+        let drawX = destX;
+        let drawY = destY;
+        let drawAngle = 0;
+
+        if (info.rot === 90) {
+          drawAngle = -90;
+          drawX = destX;
+          drawY = destY + visScaledH;
+        } else if (info.rot === 180) {
+          drawAngle = 180;
+          drawX = destX + visScaledW;
+          drawY = destY + visScaledH;
+        } else if (info.rot === 270) {
+          drawAngle = 90;
+          drawX = destX + visScaledW;
+          drawY = destY;
+        }
 
         outputPage.drawPage(embeddedPage, {
-          x,
-          y,
-          width: scaledWidth,
-          height: scaledHeight,
+          x: drawX,
+          y: drawY,
+          width: uW,
+          height: uH,
+          ...(drawAngle !== 0 ? { rotate: degrees(drawAngle) } : {}),
         });
 
         if (addBorder) {
           outputPage.drawRectangle({
-            x,
-            y,
-            width: scaledWidth,
-            height: scaledHeight,
+            x: destX,
+            y: destY,
+            width: visScaledW,
+            height: visScaledH,
             borderColor: rgb(borderColor.r, borderColor.g, borderColor.b),
             borderWidth: 1,
           });

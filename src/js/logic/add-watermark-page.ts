@@ -36,7 +36,9 @@ const pageState: AddWatermarkState = {
 };
 
 const WATERMARK_FONT_STACK =
-  '"Noto Sans SC", "Noto Sans JP", "Noto Sans KR", "Noto Sans Arabic", Arial, sans-serif';
+  '"DM Sans", "Segoe UI", "Noto Sans", Arial, sans-serif';
+const DEFAULT_WATERMARK_PREVIEW_TEXT = 'TÀI LIỆU ÔN TẬP';
+let dragHandlersAttached = false;
 
 let watermarkType: 'text' | 'image' = 'text';
 let watermarkLayout: WatermarkLayout = 'single';
@@ -119,7 +121,11 @@ function handleFileUpload(e: Event) {
 
 async function handleFiles(files: FileList) {
   const file = files[0];
-  if (!file || file.type !== 'application/pdf') {
+  if (
+    !file ||
+    (file.type !== 'application/pdf' &&
+      !file.name.toLowerCase().endsWith('.pdf'))
+  ) {
     showAlert('Invalid File', 'Please upload a valid PDF file.');
     return;
   }
@@ -127,6 +133,14 @@ async function handleFiles(files: FileList) {
     const result = await loadPdfWithPasswordPrompt(file);
     if (!result) return;
     showLoader('Loading PDF...');
+    if (cachedPdfjsDoc) {
+      try {
+        cachedPdfjsDoc.destroy();
+      } catch {
+        // Ignore destroy errors
+      }
+      cachedPdfjsDoc = null;
+    }
     const pdfBytes = new Uint8Array(result.bytes);
     pageState.pdfDoc = await loadPdfDocument(pdfBytes);
     pageState.file = result.file;
@@ -181,8 +195,14 @@ function updateFileDisplay() {
   });
   infoContainer.append(nameSpan, metaSpan);
   const removeBtn = document.createElement('button');
-  removeBtn.className = 'ml-4 text-red-400 hover:text-red-300 flex-shrink-0';
-  removeBtn.innerHTML = '<i data-lucide="trash-2" class="w-4 h-4"></i>';
+  removeBtn.type = 'button';
+  removeBtn.className =
+    'ml-4 text-red-400 hover:text-red-300 hover:bg-gray-600/50 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0';
+  const removeLabel = trText('Remove {{name}}', { name: pageState.file.name });
+  removeBtn.title = removeLabel;
+  removeBtn.setAttribute('aria-label', removeLabel);
+  removeBtn.innerHTML =
+    '<i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>';
   removeBtn.onclick = resetState;
   fileDiv.append(infoContainer, removeBtn);
   fileDisplayArea.appendChild(fileDiv);
@@ -199,7 +219,14 @@ function resetState() {
   imageWatermarkDataUrl = null;
   imageWatermarkFile = null;
   imageWatermarkBitmap = null;
-  cachedPdfjsDoc = null;
+  if (cachedPdfjsDoc) {
+    try {
+      cachedPdfjsDoc.destroy();
+    } catch {
+      // Ignore destroy errors
+    }
+    cachedPdfjsDoc = null;
+  }
   currentPageNum = 1;
   totalPageCount = 1;
   pageWatermarks.clear();
@@ -238,13 +265,24 @@ function setupPageNavigation() {
     'apply-all-pages'
   ) as HTMLInputElement;
   const pageRangeSection = document.getElementById('page-range-section');
+  const pageRangeInput = document.getElementById(
+    'page-range-input'
+  ) as HTMLInputElement | null;
+
+  const syncPageRangeVisibility = () => {
+    if (pageRangeSection) {
+      pageRangeSection.classList.toggle('hidden', applyToAllPages);
+    }
+    if (pageRangeInput) {
+      pageRangeInput.disabled = applyToAllPages;
+    }
+  };
+  syncPageRangeVisibility();
+
   applyAllCheckbox?.addEventListener('change', () => {
     const wasApplyAll = applyToAllPages;
     applyToAllPages = applyAllCheckbox.checked;
-
-    if (pageRangeSection) {
-      pageRangeSection.style.display = applyToAllPages ? '' : 'none';
-    }
+    syncPageRangeVisibility();
 
     if (!applyToAllPages && wasApplyAll) {
       const config = getCurrentConfig();
@@ -399,16 +437,16 @@ function loadPageConfig(pageNum: number) {
 
   if (config.type === 'text') {
     typeTextBtn!.className =
-      'flex-1 py-2 px-3 text-sm font-medium rounded-lg bg-indigo-600 text-white transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-indigo-600 text-white transition-colors';
     typeImageBtn!.className =
-      'flex-1 py-2 px-3 text-sm font-medium rounded-lg bg-gray-700 text-gray-300 hover:bg-gray-600 transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-gray-700 text-gray-200 hover:bg-gray-600 transition-colors';
     textOptions?.classList.remove('hidden');
     imageOptions?.classList.add('hidden');
   } else {
     typeImageBtn!.className =
-      'flex-1 py-2 px-3 text-sm font-medium rounded-lg bg-indigo-600 text-white transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-indigo-600 text-white transition-colors';
     typeTextBtn!.className =
-      'flex-1 py-2 px-3 text-sm font-medium rounded-lg bg-gray-700 text-gray-300 hover:bg-gray-600 transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-gray-700 text-gray-200 hover:bg-gray-600 transition-colors';
     textOptions?.classList.add('hidden');
     imageOptions?.classList.remove('hidden');
   }
@@ -534,9 +572,9 @@ function setupEditorControls() {
   typeTextBtn?.addEventListener('click', () => {
     watermarkType = 'text';
     typeTextBtn.className =
-      'flex-1 py-2 px-3 text-sm font-medium rounded-lg bg-indigo-600 text-white transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-indigo-600 text-white transition-colors';
     typeImageBtn!.className =
-      'flex-1 py-2 px-3 text-sm font-medium rounded-lg bg-gray-700 text-gray-300 hover:bg-gray-600 transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-gray-700 text-gray-200 hover:bg-gray-600 transition-colors';
     textOptions?.classList.remove('hidden');
     imageOptions?.classList.add('hidden');
     updateWatermarkOverlay();
@@ -545,9 +583,9 @@ function setupEditorControls() {
   typeImageBtn?.addEventListener('click', () => {
     watermarkType = 'image';
     typeImageBtn.className =
-      'flex-1 py-2 px-3 text-sm font-medium rounded-lg bg-indigo-600 text-white transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-indigo-600 text-white transition-colors';
     typeTextBtn!.className =
-      'flex-1 py-2 px-3 text-sm font-medium rounded-lg bg-gray-700 text-gray-300 hover:bg-gray-600 transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-gray-700 text-gray-200 hover:bg-gray-600 transition-colors';
     textOptions?.classList.add('hidden');
     imageOptions?.classList.remove('hidden');
     updateWatermarkOverlay();
@@ -669,10 +707,10 @@ function updatePresetHighlight(x: number, y: number) {
     const [bx, by] = pos.split(',').map(Number);
     if (Math.abs(bx - x) < 0.01 && Math.abs(by - y) < 0.01) {
       btn.className =
-        'pos-preset-btn py-1.5 text-xs bg-indigo-600 hover:bg-indigo-500 text-white rounded-md transition-colors';
+        'pos-preset-btn py-2 px-2 min-h-[44px] text-xs bg-indigo-600 hover:bg-indigo-700 text-white rounded-md transition-colors';
     } else {
       btn.className =
-        'pos-preset-btn py-1.5 text-xs bg-gray-700 hover:bg-gray-600 text-gray-300 rounded-md transition-colors';
+        'pos-preset-btn py-2 px-2 min-h-[44px] text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 rounded-md transition-colors';
     }
   });
 }
@@ -699,9 +737,9 @@ function applyLayoutUI() {
   const dragHint = document.getElementById('drag-hint');
 
   const activeClass =
-    'flex-1 py-2 px-3 text-sm font-medium rounded-lg bg-indigo-600 text-white transition-colors';
+    'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-indigo-600 text-white transition-colors';
   const inactiveClass =
-    'flex-1 py-2 px-3 text-sm font-medium rounded-lg bg-gray-700 text-gray-300 hover:bg-gray-600 transition-colors';
+    'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-lg bg-gray-700 text-gray-200 hover:bg-gray-600 transition-colors';
 
   const isTile = watermarkLayout === 'tile';
   if (singleBtn) singleBtn.className = isTile ? inactiveClass : activeClass;
@@ -753,7 +791,7 @@ function renderTilePreview() {
   if (watermarkType === 'text') {
     const text =
       (document.getElementById('watermark-text') as HTMLInputElement)?.value ||
-      'CONFIDENTIAL';
+      DEFAULT_WATERMARK_PREVIEW_TEXT;
     const fontSize = readNumberInput('font-size', 72);
     uiAngle = readNumberInput('angle-text', 0);
     opacity = readNumberInput('opacity-text', 0.3);
@@ -867,7 +905,7 @@ function updateWatermarkOverlay() {
 
     const text =
       (document.getElementById('watermark-text') as HTMLInputElement)?.value ||
-      'CONFIDENTIAL';
+      DEFAULT_WATERMARK_PREVIEW_TEXT;
     const fontSizePdf =
       parseInt(
         (document.getElementById('font-size') as HTMLInputElement)?.value
@@ -890,8 +928,7 @@ function updateWatermarkOverlay() {
     textOverlay.style.fontSize = fontSizePreview + 'px';
     textOverlay.style.color = color;
     textOverlay.style.opacity = String(opacity);
-    textOverlay.style.fontFamily =
-      '"Noto Sans SC", "Noto Sans JP", "Noto Sans KR", "Noto Sans Arabic", sans-serif';
+    textOverlay.style.fontFamily = WATERMARK_FONT_STACK;
     textOverlay.style.fontWeight = 'bold';
 
     box.style.left = pageState.watermarkX * containerW + 'px';
@@ -932,6 +969,8 @@ function updateWatermarkOverlay() {
 }
 
 function setupDragHandlers(container: HTMLElement) {
+  if (dragHandlersAttached) return;
+  dragHandlersAttached = true;
   const box = document.getElementById('watermark-box')!;
 
   function onPointerDown(e: PointerEvent) {
@@ -1057,18 +1096,26 @@ async function applyWatermark() {
     const pdfBytes = new Uint8Array(await pageState.pdfDoc.save());
     let resultBytes = pdfBytes;
 
-    if (applyToAllPages) {
+    const pageRangeStr = (
+      (document.getElementById('page-range-input') as HTMLInputElement)
+        ?.value || ''
+    ).trim();
+    const useSingleConfigRange =
+      applyToAllPages || pageRangeStr.length > 0;
+
+    if (useSingleConfigRange) {
       const config = getCurrentConfig();
       const posY = 1 - config.y;
 
-      const pageRangeStr =
-        (
-          document.getElementById('page-range-input') as HTMLInputElement
-        )?.value.trim() || 'all';
       const pageIndices =
+        applyToAllPages ||
+        !pageRangeStr ||
         pageRangeStr.toLowerCase() === 'all'
           ? undefined
           : parsePageRange(pageRangeStr, pageState.pdfDoc!.getPageCount());
+      if (pageIndices && pageIndices.length === 0) {
+        throw new Error(trText('Choose a valid page range.'));
+      }
 
       if (config.type === 'text') {
         const text = config.text;
@@ -1227,49 +1274,77 @@ async function applyWatermark() {
       const watermarkedPdf = await getPDFDocument({
         data: resultBytes.slice(),
       }).promise;
-      const flattenedDoc = await PDFLibDocument.create();
-      const totalPages = watermarkedPdf.numPages;
-      const renderScale = 2.5;
+      try {
+        const flattenedDoc = await PDFLibDocument.create();
+        const totalPages = watermarkedPdf.numPages;
+        const renderScale = 2.5;
 
-      for (let i = 1; i <= totalPages; i++) {
-        showLoader(
-          trText('Flattening page {{i}} of {{totalPages}}...', {
-            i,
-            totalPages,
-          })
-        );
-        const page = await watermarkedPdf.getPage(i);
-        const unscaledVP = page.getViewport({ scale: 1 });
-        const viewport = page.getViewport({ scale: renderScale });
+        for (let i = 1; i <= totalPages; i++) {
+          showLoader(
+            trText('Flattening page {{i}} of {{totalPages}}...', {
+              i,
+              totalPages,
+            })
+          );
+          const page = await watermarkedPdf.getPage(i);
+          const canvas = document.createElement('canvas');
+          try {
+            const unscaledVP = page.getViewport({ scale: 1 });
+            const viewport = page.getViewport({ scale: renderScale });
 
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d')!;
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
-        await page.render({ canvasContext: ctx, canvas, viewport }).promise;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) throw new Error(trText('Canvas context failed'));
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            await page.render({ canvasContext: ctx, canvas, viewport }).promise;
 
-        const jpegBytes = await new Promise<ArrayBuffer>((resolve) =>
-          canvas.toBlob(
-            (blob) => blob?.arrayBuffer().then(resolve),
-            'image/jpeg',
-            0.92
-          )
-        );
+            const jpegBytes = await new Promise<ArrayBuffer>(
+              (resolve, reject) =>
+                canvas.toBlob(
+                  (blob) => {
+                    if (!blob) {
+                      reject(new Error(trText('Canvas toBlob failed')));
+                      return;
+                    }
+                    blob.arrayBuffer().then(resolve, reject);
+                  },
+                  'image/jpeg',
+                  0.92
+                )
+            );
 
-        const image = await flattenedDoc.embedJpg(jpegBytes);
-        const newPage = flattenedDoc.addPage([
-          unscaledVP.width,
-          unscaledVP.height,
-        ]);
-        newPage.drawImage(image, {
-          x: 0,
-          y: 0,
-          width: unscaledVP.width,
-          height: unscaledVP.height,
-        });
+            const image = await flattenedDoc.embedJpg(jpegBytes);
+            const newPage = flattenedDoc.addPage([
+              unscaledVP.width,
+              unscaledVP.height,
+            ]);
+            newPage.drawImage(image, {
+              x: 0,
+              y: 0,
+              width: unscaledVP.width,
+              height: unscaledVP.height,
+            });
+          } finally {
+            canvas.width = 0;
+            canvas.height = 0;
+            try {
+              page.cleanup();
+            } catch {
+              // Ignore cleanup errors
+            }
+          }
+        }
+
+        resultBytes = new Uint8Array(await flattenedDoc.save());
+      } finally {
+        try {
+          await watermarkedPdf.destroy();
+        } catch {
+          // Ignore destroy errors
+        }
       }
-
-      resultBytes = new Uint8Array(await flattenedDoc.save());
     }
 
     downloadFile(

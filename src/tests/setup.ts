@@ -15,6 +15,48 @@ if (typeof globalThis.DOMMatrix === 'undefined') {
 
 const hasDom = typeof window !== 'undefined';
 
+if (hasDom) {
+  let hasWorkingStorage = false;
+  try {
+    hasWorkingStorage = typeof window.localStorage?.getItem === 'function';
+  } catch {
+    hasWorkingStorage = true;
+  }
+  if (!hasWorkingStorage) {
+    const store = new Map<string, string>();
+    const memoryStorage: Storage = {
+      get length() {
+        return store.size;
+      },
+      clear() {
+        store.clear();
+      },
+      getItem(key: string) {
+        return store.has(key) ? store.get(key)! : null;
+      },
+      key(index: number) {
+        return Array.from(store.keys())[index] ?? null;
+      },
+      removeItem(key: string) {
+        store.delete(key);
+      },
+      setItem(key: string, value: string) {
+        store.set(String(key), String(value));
+      },
+    };
+    Object.defineProperty(window, 'localStorage', {
+      value: memoryStorage,
+      writable: true,
+      configurable: true,
+    });
+    Object.defineProperty(globalThis, 'localStorage', {
+      value: memoryStorage,
+      writable: true,
+      configurable: true,
+    });
+  }
+}
+
 afterEach(() => {
   if (!hasDom) return;
   document.body.innerHTML = '';

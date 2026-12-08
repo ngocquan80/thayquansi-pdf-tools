@@ -60,15 +60,15 @@
     "title": "Bắt đầu với",
     "toolsLabel": "Công cụ",
     "subtitle": "Nhấp vào một công cụ để mở trình tải tệp lên",
-    "searchPlaceholder": "Tìm kiếm công cụ (ví dụ: 'chia', 'sắp xếp'...)",
-    "backToTools": "Quay lại Công cụ",
+    "searchPlaceholder": "Tìm nhanh công cụ (ví dụ: ghép, tách, xoay, nén...)",
+    "backToTools": "Quay lại danh sách công cụ",
     "firstLoadNotice": "Lần tải đầu tiên sẽ mất một chút thời gian vì chúng tôi đang tải xuống công cụ chuyển đổi. Sau đó, mọi lần tải sẽ ngay lập tức."
   },
   "upload": {
-    "clickToSelect": "Nhấp để chọn tệp",
-    "orDragAndDrop": "hoặc kéo và thả",
+    "clickToSelect": "Bấm để chọn tệp từ máy",
+    "orDragAndDrop": "hoặc kéo thả vào đây",
     "pdfOrImages": "PDF hoặc Hình ảnh",
-    "filesNeverLeave": "Tệp của bạn không bao giờ rời khỏi thiết bị.",
+    "filesNeverLeave": "Tệp xử lý 100% trên máy thầy/cô, không gửi lên mạng.",
     "addMore": "Thêm tệp",
     "clearAll": "Xóa tất cả",
     "clearFiles": "Xóa tệp",
@@ -116,7 +116,7 @@
   },
   "alert": {
     "title": "Thông báo",
-    "ok": "OK"
+    "ok": "Đồng ý"
   },
   "preview": {
     "title": "Xem trước tài liệu",
@@ -383,8 +383,8 @@
     "failedToLoad": "Không thể tải"
   },
   "simpleMode": {
-    "title": "Công cụ PDF",
-    "subtitle": "Chọn một công cụ để bắt đầu"
+    "title": "Bộ Tiện Ích PDF 0đ cho Giáo viên",
+    "subtitle": "Bấm chọn công cụ bên dưới để ghép, tách, xoay, nén hoặc chuyển đổi PDF ngay trên máy tính và điện thoại."
   },
   "disabledTool": {
     "title": "Công cụ không khả dụng",

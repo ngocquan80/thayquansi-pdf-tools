@@ -39,7 +39,7 @@ export function extractUiStrings() {
   function add(text, file) {
     if (!LETTERS.test(text)) return;
     const entry = strings.get(text) || { files: [] };
-    const relative = path.relative(ROOT, file);
+    const relative = path.relative(ROOT, file).replace(/\\/g, '/');
     if (!entry.files.includes(relative)) entry.files.push(relative);
     strings.set(text, entry);
   }
@@ -93,9 +93,9 @@ export function extractUiStrings() {
           add(formatControlLabel(node.arguments[0].text), file);
         }
       }
-      const relative = path.relative(ROOT, file);
+      const relative = path.relative(ROOT, file).replace(/\\/g, '/');
       if (
-        relative === path.join('workflow', 'nodes', 'registry.ts') &&
+        relative === 'workflow/nodes/registry.ts' &&
         ts.isPropertyAssignment(node) &&
         ts.isIdentifier(node.name) &&
         ['label', 'description'].includes(node.name.text) &&
@@ -104,7 +104,7 @@ export function extractUiStrings() {
         add(node.initializer.text, file);
       }
       if (
-        relative === path.join('workflow', 'nodes', 'control-specs.ts') &&
+        relative === 'workflow/nodes/control-specs.ts' &&
         ts.isArrayLiteralExpression(node) &&
         node.elements.length === 2 &&
         node.elements.every(isStringLike)

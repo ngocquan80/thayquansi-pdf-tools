@@ -79,7 +79,7 @@ function createMenuItem(
   item.setAttribute('role', 'menuitemradio');
   item.setAttribute('aria-checked', String(checked));
   item.className =
-    'w-full flex items-center justify-between gap-6 px-4 py-2 text-sm whitespace-nowrap text-gray-200 hover:bg-gray-700 focus:bg-gray-700 focus:outline-none text-left';
+    'w-full flex items-center justify-between gap-6 px-4 py-2.5 min-h-[44px] text-sm whitespace-nowrap text-gray-200 hover:bg-gray-700 focus:bg-gray-700 focus:outline-none text-left';
   const text = document.createElement('span');
   text.className = 'flex items-center gap-2';
   if (iconName) text.appendChild(createIcon(iconName, 'text-base'));
@@ -100,7 +100,7 @@ function createSortControl(): SortControl {
   const button = document.createElement('button');
   button.type = 'button';
   button.className =
-    'flex items-center gap-2 h-10 bg-gray-700 hover:bg-gray-600 border border-gray-600 text-white rounded-lg px-3';
+    'flex items-center justify-center gap-2 min-h-[44px] min-w-[44px] h-11 bg-gray-700 hover:bg-gray-600 border border-gray-600 text-white rounded-lg px-3';
   button.setAttribute('aria-label', trText('Sort by'));
   button.setAttribute('aria-haspopup', 'menu');
   button.setAttribute('aria-expanded', 'false');
@@ -240,7 +240,7 @@ export function moveItem<T>(
 export function createDragHandle(): HTMLElement {
   const handle = document.createElement('div');
   handle.className =
-    'drag-handle cursor-move text-gray-400 hover:text-white p-1 rounded transition-colors flex-shrink-0';
+    'drag-handle cursor-move text-gray-300 hover:text-white min-w-[44px] min-h-[44px] flex items-center justify-center rounded transition-colors flex-shrink-0';
   const label = trText('Drag to reorder');
   handle.title = label;
   handle.setAttribute('aria-label', label);

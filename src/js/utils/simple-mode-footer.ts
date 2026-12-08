@@ -1,13 +1,15 @@
-import { createLanguageSwitcher } from '../i18n/language-switcher.js';
-import { onPageReady } from '../i18n/i18n.js';
-
-// Handle simple mode adjustments for tool pages
+// Handle simple mode adjustments for tool pages (Vietnamese-only slim edition)
 if (__SIMPLE_MODE__) {
   const sectionsToHide = [
     'How It Works',
     'Related PDF Tools',
     'Related Tools',
     'Frequently Asked Questions',
+    'Compress to Specific Size',
+    'Cách thức hoạt động',
+    'Công cụ PDF liên quan',
+    'Câu hỏi thường gặp',
+    'Nén đến dung lượng cụ thể',
   ];
 
   const keysToHide = [
@@ -29,17 +31,4 @@ if (__SIMPLE_MODE__) {
       }
     }
   });
-
-  const langContainer = document.getElementById('simple-mode-lang-switcher');
-  if (langContainer) {
-    onPageReady(() => {
-      const switcher = createLanguageSwitcher();
-      const dropdown = switcher.querySelector('div[role="menu"]');
-      if (dropdown) {
-        dropdown.classList.remove('mt-2');
-        dropdown.classList.add('bottom-full', 'mb-2');
-      }
-      langContainer.appendChild(switcher);
-    });
-  }
 }

@@ -1,38 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary Meta Tags -->
-    <title>404 - Page Not Found | BentoPDF</title>
+    <title>404 - Không tìm thấy trang | Tiện ích PDF 0đ</title>
     <meta
       name="description"
-      content="Oops! The page you're looking for doesn't exist. Return to BentoPDF's homepage to access our free PDF tools."
+      content="Trang thầy/cô tìm không tồn tại. Quay lại trang chủ Tiện ích PDF 0đ để sử dụng bộ 10 công cụ xử lý PDF miễn phí trên trình duyệt."
     />
     <meta name="robots" content="noindex, nofollow" />
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://www.bentopdf.com/404" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.bentopdf.com/404" />
-    <meta property="og:title" content="404 - Page Not Found | BentoPDF" />
-    <meta
-      property="og:description"
-      content="The page you're looking for doesn't exist."
-    />
-    <meta property="og:site_name" content="BentoPDF" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="404 - Page Not Found" />
-    <meta
-      name="twitter:description"
-      content="The page you're looking for doesn't exist."
-    />
-    <meta name="twitter:site" content="@BentoPDF" />
 
     <link href="/src/css/styles.css" rel="stylesheet" />
 
@@ -61,42 +39,37 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
   </head>
 
-  <body class="antialiased bg-gray-900 text-gray-300">
+  <body class="antialiased bg-gray-900 text-gray-100">
     {{> navbar }}
 
-    <div id="app" class="min-h-screen container mx-auto p-4 md:p-8">
-      <section id="404-content" class="text-center py-20 md:py-32">
-        <!-- 404 Number -->
-        <div class="mb-8">
+    <main id="app" class="min-h-screen container mx-auto p-4 md:p-8">
+      <section id="404-content" class="text-center py-16 md:py-24">
+        <div class="mb-6">
           <h1
-            class="text-9xl md:text-[12rem] font-bold text-indigo-500 leading-none"
+            class="text-8xl md:text-[10rem] font-bold text-indigo-300 leading-none"
           >
             404
           </h1>
         </div>
 
-        <!-- Main heading -->
-        <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">
-          Page Not Found
+        <h2 class="text-2xl md:text-4xl font-bold text-white mb-4">
+          Không tìm thấy trang
         </h2>
 
-        <!-- Description -->
-        <p class="text-lg md:text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
-          Oops! The page you're looking for seems to have wandered off into the
-          digital void. Don't worry though, our PDF tools are still right where
-          you left them.
+        <p class="text-base md:text-lg text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+          Đường dẫn thầy/cô truy cập không tồn tại hoặc công cụ này không nằm trong
+          bộ 10 tiện ích PDF 0đ. Thầy/cô vui lòng quay lại trang chủ để chọn công cụ phù hợp.
         </p>
 
-        <!-- Action buttons -->
         <div
           class="flex flex-col sm:flex-row gap-4 justify-center items-center"
         >
           <a
-            href="index.html"
-            class="inline-flex items-center gap-3 pl-8 pr-2 py-2 rounded-full bg-gradient-to-b from-indigo-500 to-indigo-600 text-white font-semibold focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-indigo-400 hover:shadow-xl hover:shadow-indigo-500/30 transition-all duration-200 transform hover:-translate-y-1"
+            href="{{baseUrl}}"
+            class="inline-flex items-center justify-center gap-3 pl-7 pr-3 py-2.5 min-h-[48px] rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:ring-indigo-400 transition-colors"
           >
-            <span>Back to Home</span>
-            <span class="bg-white text-indigo-600 rounded-full p-2">
+            <span>Quay lại trang chủ</span>
+            <span class="bg-white text-indigo-700 rounded-full p-2" aria-hidden="true">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="16"
@@ -116,61 +89,49 @@
           </a>
 
           <a
-            href="/index.html#tools-header"
-            class="inline-block px-8 py-3 rounded-full bg-gray-800 text-white font-semibold border border-gray-700 hover:bg-gray-700 focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-gray-700 transition-all duration-200"
+            href="{{baseUrl}}#tools-header"
+            class="inline-flex items-center justify-center px-7 py-3 min-h-[48px] rounded-full bg-gray-800 text-white font-semibold border border-gray-600 hover:bg-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:ring-indigo-400 transition-colors"
           >
-            Browse All Tools
+            Xem danh sách 10 công cụ
           </a>
         </div>
 
-        <!-- Helpful links -->
-        <div class="mt-16">
-          <p class="text-gray-500 mb-4">Or try these popular tools:</p>
+        <div class="mt-14">
+          <p class="text-gray-300 text-sm mb-4">Hoặc mở nhanh các công cụ thầy/cô hay dùng:</p>
           <div class="flex flex-wrap justify-center gap-3">
             <a
-              href="/merge-pdf"
-              class="px-4 py-2 bg-gray-800 text-gray-300 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm"
+              href="{{baseUrl}}merge-pdf.html"
+              class="inline-flex items-center justify-center px-4 py-2.5 min-h-[44px] bg-gray-800 text-gray-200 border border-gray-700 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm font-medium"
             >
-              Merge PDF
+              Ghép PDF
             </a>
             <a
-              href="/split-pdf"
-              class="px-4 py-2 bg-gray-800 text-gray-300 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm"
+              href="{{baseUrl}}split-pdf.html"
+              class="inline-flex items-center justify-center px-4 py-2.5 min-h-[44px] bg-gray-800 text-gray-200 border border-gray-700 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm font-medium"
             >
-              Split PDF
+              Tách PDF
             </a>
             <a
-              href="/compress-pdf"
-              class="px-4 py-2 bg-gray-800 text-gray-300 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm"
+              href="{{baseUrl}}compress-pdf.html"
+              class="inline-flex items-center justify-center px-4 py-2.5 min-h-[44px] bg-gray-800 text-gray-200 border border-gray-700 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm font-medium"
             >
-              Compress PDF
+              Nén PDF
             </a>
             <a
-              href="/edit-pdf"
-              class="px-4 py-2 bg-gray-800 text-gray-300 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm"
+              href="{{baseUrl}}image-to-pdf.html"
+              class="inline-flex items-center justify-center px-4 py-2.5 min-h-[44px] bg-gray-800 text-gray-200 border border-gray-700 rounded-lg hover:bg-gray-700 hover:text-white transition-colors text-sm font-medium"
             >
-              Edit PDF
+              Ảnh sang PDF
             </a>
           </div>
         </div>
       </section>
-    </div>
+    </main>
 
     {{> footer }}
 
     <script type="module" src="src/js/utils/lucide-init.ts"></script>
+    <script type="module" src="src/js/utils/simple-mode-footer.ts"></script>
     <script type="module" src="src/js/main.ts"></script>
-    <script type="module" src="src/js/mobileMenu.ts"></script>
-
-    <!-- JSON-LD Schema -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "404 - Page Not Found",
-        "description": "The page you're looking for doesn't exist on BentoPDF.",
-        "url": "https://www.bentopdf.com/404"
-      }
-    </script>
   </body>
 </html>

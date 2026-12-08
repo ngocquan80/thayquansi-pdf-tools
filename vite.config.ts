@@ -713,6 +713,7 @@ export default defineConfig(({ command }) => {
           brandName: process.env.VITE_BRAND_NAME || '',
           brandLogo: process.env.VITE_BRAND_LOGO || '',
           footerText: process.env.VITE_FOOTER_TEXT || '',
+          sourceRepoUrl: (process.env.VITE_SOURCE_REPO_URL || '').trim(),
           appVersion: process.env.npm_package_version || 'Unknown',
           showAds,
         },
@@ -797,11 +798,42 @@ export default defineConfig(({ command }) => {
     },
     build: {
       rollupOptions: {
-        input: {
-          main:
-            process.env.SIMPLE_MODE === 'true'
-              ? resolve(__dirname, 'simple-index.html')
-              : resolve(__dirname, 'index.html'),
+        input:
+          process.env.THAYQUANSI_SLIM === 'true'
+            ? {
+                main: resolve(__dirname, 'simple-index.html'),
+                '404': resolve(__dirname, '404.html'),
+                'merge-pdf': resolve(__dirname, 'src/pages/merge-pdf.html'),
+                'split-pdf': resolve(__dirname, 'src/pages/split-pdf.html'),
+                'organize-pdf': resolve(
+                  __dirname,
+                  'src/pages/organize-pdf.html'
+                ),
+                'rotate-pdf': resolve(__dirname, 'src/pages/rotate-pdf.html'),
+                'image-to-pdf': resolve(
+                  __dirname,
+                  'src/pages/image-to-pdf.html'
+                ),
+                'pdf-to-jpg': resolve(__dirname, 'src/pages/pdf-to-jpg.html'),
+                'compress-pdf': resolve(
+                  __dirname,
+                  'src/pages/compress-pdf.html'
+                ),
+                'page-numbers': resolve(
+                  __dirname,
+                  'src/pages/page-numbers.html'
+                ),
+                'n-up-pdf': resolve(__dirname, 'src/pages/n-up-pdf.html'),
+                'add-watermark': resolve(
+                  __dirname,
+                  'src/pages/add-watermark.html'
+                ),
+              }
+            : {
+                main:
+                  process.env.SIMPLE_MODE === 'true'
+                    ? resolve(__dirname, 'simple-index.html')
+                    : resolve(__dirname, 'index.html'),
           about: resolve(__dirname, 'about.html'),
           contact: resolve(__dirname, 'contact.html'),
           faq: resolve(__dirname, 'faq.html'),

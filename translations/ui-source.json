@@ -1213,10 +1213,11 @@
   },
   "Canvas context failed": {
     "files": [
-      "utils/image-compress.ts",
-      "utils/image-input-utils.ts"
+      "logic/add-watermark-page.ts",
+      "logic/image-to-pdf-page.ts",
+      "logic/pdf-to-jpg-page.ts"
     ],
-    "fileCount": 2
+    "fileCount": 5
   },
   "Canvas context unavailable": {
     "files": [
@@ -1234,11 +1235,11 @@
   },
   "Canvas toBlob failed": {
     "files": [
-      "utils/image-compress.ts",
-      "utils/image-input-utils.ts",
-      "utils/images-to-pdf-lib.ts"
+      "logic/add-watermark-page.ts",
+      "logic/image-to-pdf-page.ts",
+      "logic/pdf-to-jpg-page.ts"
     ],
-    "fileCount": 4
+    "fileCount": 7
   },
   "Center": {
     "files": [
@@ -1309,9 +1310,10 @@
   },
   "Choose a valid page range.": {
     "files": [
+      "logic/add-watermark-page.ts",
       "logic/split-pdf-page.ts"
     ],
-    "fileCount": 1
+    "fileCount": 2
   },
   "Choose one of the bundled languages or rebuild the air-gapped bundle with the missing language added to --ocr-languages.": {
     "files": [
@@ -2058,6 +2060,12 @@
     ],
     "fileCount": 1
   },
+  "Could not decrypt this PDF file. Please verify the password and file integrity.": {
+    "files": [
+      "utils/password-prompt.ts"
+    ],
+    "fileCount": 1
+  },
   "Could not detect blank pages.": {
     "files": [
       "logic/remove-blank-pages-page.ts"
@@ -2474,6 +2482,12 @@
   "Delete layer": {
     "files": [
       "logic/pdf-layers-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "Delete page": {
+    "files": [
+      "ui.ts"
     ],
     "fileCount": 1
   },
@@ -2919,7 +2933,7 @@
       "logic/add-attachments-page.ts",
       "logic/add-blank-page-page.ts"
     ],
-    "fileCount": 90
+    "fileCount": 91
   },
   "Error during execution": {
     "files": [
@@ -3341,12 +3355,6 @@
     ],
     "fileCount": 1
   },
-  "Failed to decrypt. Try the Decrypt tool instead.": {
-    "files": [
-      "utils/password-prompt.ts"
-    ],
-    "fileCount": 1
-  },
   "Failed to delete layer": {
     "files": [
       "logic/pdf-layers-page.ts"
@@ -3513,6 +3521,12 @@
     ],
     "fileCount": 1
   },
+  "Failed to load image": {
+    "files": [
+      "utils/image-compress.ts"
+    ],
+    "fileCount": 1
+  },
   "Failed to load image.": {
     "files": [
       "logic/bmp-to-pdf-page.ts"
@@ -3522,6 +3536,12 @@
   "Failed to load image: {{filename}}": {
     "files": [
       "logic/cbz-to-pdf-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "Failed to load image: {{name}}": {
+    "files": [
+      "logic/image-to-pdf-page.ts"
     ],
     "fileCount": 1
   },
@@ -3571,12 +3591,6 @@
   "Failed to parse the certificate file.": {
     "files": [
       "logic/validate-signature-pdf-page.ts"
-    ],
-    "fileCount": 1
-  },
-  "Failed to process HEIC file: {{name}}": {
-    "files": [
-      "utils/image-input-utils.ts"
     ],
     "fileCount": 1
   },
@@ -4610,6 +4624,12 @@
     ],
     "fileCount": 1
   },
+  "Invalid page range \"{{range}}\". Please check the page numbers and try again.": {
+    "files": [
+      "logic/merge-pdf-page.ts"
+    ],
+    "fileCount": 1
+  },
   "Invalid page range specified.": {
     "files": [
       "logic/header-footer-page.ts",
@@ -4660,6 +4680,12 @@
     "fileCount": 1
   },
   "It is still above the {{targetBytes}} target because Preserve PDF/A limits how far it can be compressed.": {
+    "files": [
+      "logic/compress-pdf-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "It is still above the {{targetBytes}} target. This is the smallest these settings allow; for image-only scans, turn on Rasterize pages under Custom Settings.": {
     "files": [
       "logic/compress-pdf-page.ts"
     ],
@@ -5016,9 +5042,9 @@
     "files": [
       "logic/epub-to-pdf-page.ts",
       "logic/fb2-to-pdf-page.ts",
-      "logic/image-to-pdf-page.ts"
+      "logic/jpg-to-pdf-page.ts"
     ],
-    "fileCount": 20
+    "fileCount": 19
   },
   "Loading fonts...": {
     "files": [
@@ -5614,6 +5640,12 @@
     ],
     "fileCount": 1
   },
+  "No valid pages in range. This document has {{totalPages}} page(s) (enter integers from 1 to {{totalPages}}).": {
+    "files": [
+      "logic/split-pdf-page.ts"
+    ],
+    "fileCount": 1
+  },
   "No valid pages to save.": {
     "files": [
       "logic/duplicate-organize.ts",
@@ -5680,6 +5712,12 @@
   "Note: Without a separate owner password, the PDF has no usage restrictions.": {
     "files": [
       "logic/protect-pdf-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "Notice": {
+    "files": [
+      "ui.ts"
     ],
     "fileCount": 1
   },
@@ -6248,9 +6286,10 @@
   "Page {{pageNumber}}": {
     "files": [
       "logic/merge-pdf-page.ts",
+      "logic/organize-pdf-page.ts",
       "logic/remove-blank-pages-page.ts"
     ],
-    "fileCount": 2
+    "fileCount": 3
   },
   "Page {{pageNumber}} exists only in the first PDF.": {
     "files": [
@@ -6611,6 +6650,12 @@
   "Please select an image file for the watermark.": {
     "files": [
       "logic/add-watermark-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "Please select at least 2 PDF files to merge.": {
+    "files": [
+      "logic/merge-pdf-page.ts"
     ],
     "fileCount": 1
   },
@@ -7509,9 +7554,9 @@
     "files": [
       "logic/add-stamps.ts",
       "logic/form-filler-page.ts",
-      "logic/merge-pdf-page.ts"
+      "logic/remove-annotations-page.ts"
     ],
-    "fileCount": 5
+    "fileCount": 4
   },
   "Remove metadata, scripts, and hidden data": {
     "files": [
@@ -7545,9 +7590,11 @@
   },
   "Remove {{name}}": {
     "files": [
-      "logic/compress-pdf-page.ts"
+      "logic/add-watermark-page.ts",
+      "logic/compress-pdf-page.ts",
+      "logic/image-to-pdf-page.ts"
     ],
-    "fileCount": 1
+    "fileCount": 10
   },
   "Removed \"{{beforeText}}\"": {
     "files": [
@@ -7620,10 +7667,10 @@
   "Rendering page previews: {{current}}/{{total}}": {
     "files": [
       "logic/duplicate-organize.ts",
-      "logic/split-pdf-page.ts",
-      "ui.ts"
+      "logic/organize-pdf-page.ts",
+      "logic/split-pdf-page.ts"
     ],
-    "fileCount": 3
+    "fileCount": 4
   },
   "Rendering page {{n}} of {{length}}...": {
     "files": [
@@ -7776,6 +7823,18 @@
   "Rotate all pages": {
     "files": [
       "workflow/nodes/registry.ts"
+    ],
+    "fileCount": 1
+  },
+  "Rotate page {{pageNumber}} left 90°": {
+    "files": [
+      "logic/rotate-pdf-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "Rotate page {{pageNumber}} right 90°": {
+    "files": [
+      "logic/rotate-pdf-page.ts"
     ],
     "fileCount": 1
   },
@@ -8222,15 +8281,15 @@
     ],
     "fileCount": 1
   },
-  "Some files were skipped. Only supported image formats are allowed.": {
-    "files": [
-      "logic/image-to-pdf-page.ts"
-    ],
-    "fileCount": 1
-  },
   "Some files were skipped. Only text files are allowed.": {
     "files": [
       "logic/txt-to-pdf-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "Some files were skipped. Only {{formats}} images are supported.": {
+    "files": [
+      "logic/image-to-pdf-page.ts"
     ],
     "fileCount": 1
   },
@@ -8380,7 +8439,7 @@
       "logic/add-blank-page-page.ts",
       "logic/add-watermark-page.ts"
     ],
-    "fileCount": 63
+    "fileCount": 64
   },
   "Success!": {
     "files": [
@@ -8846,6 +8905,12 @@
   "This PDF has no layers (OCG).": {
     "files": [
       "logic/pdf-layers-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "This PDF has no pages.": {
+    "files": [
+      "logic/n-up-pdf-page.ts"
     ],
     "fileCount": 1
   },
@@ -9610,6 +9675,12 @@
     ],
     "fileCount": 1
   },
+  "Warning": {
+    "files": [
+      "ui.ts"
+    ],
+    "fileCount": 1
+  },
   "Watermark": {
     "files": [
       "workflow/nodes/registry.ts"
@@ -9934,7 +10005,13 @@
     ],
     "fileCount": 1
   },
-  "{{message}} It was password protected, so the compressed copy has no password. Use Protect PDF to add one again.": {
+  "{{message}} It was password protected, so the compressed copy has no password.": {
+    "files": [
+      "logic/compress-pdf-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "{{missedTargetCount}} could not get under the {{targetBytes}} target.": {
     "files": [
       "logic/compress-pdf-page.ts"
     ],
@@ -9986,6 +10063,18 @@
   "{{rotation}}°": {
     "files": [
       "logic/page-dimensions-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "{{signaturesRemovedCount}} had their digital signatures removed so they could be compressed.": {
+    "files": [
+      "logic/compress-pdf-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "{{signedCount}} digitally signed PDF(s) were left as they are to keep their signatures valid. Turn on Override content protection under Custom Settings to compress them anyway.": {
+    "files": [
+      "logic/compress-pdf-page.ts"
     ],
     "fileCount": 1
   },
@@ -10102,6 +10191,12 @@
     ],
     "fileCount": 1
   },
+  "{{unlockedCount}} password-protected PDF(s) were unlocked, so their compressed copies have no password.": {
+    "files": [
+      "logic/compress-pdf-page.ts"
+    ],
+    "fileCount": 1
+  },
   "{{validCount}} valid": {
     "files": [
       "logic/validate-signature-pdf-page.ts"
@@ -10133,6 +10228,12 @@
   "{{width}} x {{height}} {{unit}}": {
     "files": [
       "logic/page-dimensions-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "{{withdrawnPdfaCount}} no longer claim PDF/A conformance. Turn on Preserve PDF/A under Custom Settings to keep it.": {
+    "files": [
+      "logic/compress-pdf-page.ts"
     ],
     "fileCount": 1
   },

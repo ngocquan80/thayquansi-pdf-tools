@@ -1,5 +1,5 @@
 import {
-  supportedLanguages,
+  uiLanguages,
   languageNames,
   getLanguageFromUrl,
   changeLanguage,
@@ -27,13 +27,19 @@ export const createLanguageSwitcher = (): HTMLElement => {
   textSpan.className = 'font-medium';
   textSpan.textContent = languageNames[currentLang];
 
-  const chevron = document.createElement('svg');
-  chevron.className = 'w-4 h-4';
+  const svgNs = 'http://www.w3.org/2000/svg';
+  const chevron = document.createElementNS(svgNs, 'svg');
+  chevron.setAttribute('class', 'w-4 h-4');
   chevron.setAttribute('fill', 'none');
   chevron.setAttribute('stroke', 'currentColor');
   chevron.setAttribute('viewBox', '0 0 24 24');
-  chevron.innerHTML =
-    '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>';
+  chevron.setAttribute('aria-hidden', 'true');
+  const chevronPath = document.createElementNS(svgNs, 'path');
+  chevronPath.setAttribute('stroke-linecap', 'round');
+  chevronPath.setAttribute('stroke-linejoin', 'round');
+  chevronPath.setAttribute('stroke-width', '2');
+  chevronPath.setAttribute('d', 'M19 9l-7 7-7-7');
+  chevron.appendChild(chevronPath);
 
   button.appendChild(textSpan);
   button.appendChild(chevron);
@@ -86,7 +92,7 @@ export const createLanguageSwitcher = (): HTMLElement => {
   emptyState.textContent = emptyText;
 
   const options: HTMLButtonElement[] = [];
-  supportedLanguages.forEach((lang) => {
+  uiLanguages.forEach((lang) => {
     const option = document.createElement('button');
     option.type = 'button';
     option.className = `
@@ -167,6 +173,10 @@ export const createLanguageSwitcher = (): HTMLElement => {
 };
 
 export const injectLanguageSwitcher = (): void => {
+  if (typeof __SIMPLE_MODE__ !== 'undefined' && __SIMPLE_MODE__) {
+    return;
+  }
+
   const simpleModeContainer = document.getElementById(
     'simple-mode-language-switcher'
   );

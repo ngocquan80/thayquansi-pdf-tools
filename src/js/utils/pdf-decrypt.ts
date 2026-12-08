@@ -75,7 +75,6 @@ async function decryptWithCpdf(
     }
 
     const outputBytes = cpdf.toMemory(pdf, false, false);
-    pdf = null;
 
     if (!(outputBytes instanceof Uint8Array) || outputBytes.length === 0) {
       throw new Error(trText('CoherentPDF produced an empty decrypted file.'));
@@ -83,11 +82,12 @@ async function decryptWithCpdf(
 
     return copyBytes(outputBytes);
   } catch (error) {
+    throw new Error(normalizeErrorMessage(error), { cause: error });
+  } finally {
     if (pdf) {
       cleanupCpdfDocument(cpdf, pdf);
+      pdf = null;
     }
-
-    throw new Error(normalizeErrorMessage(error), { cause: error });
   }
 }
 

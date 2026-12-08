@@ -41,10 +41,11 @@ export async function rotatePdfUniform(
     const originalPage = srcDoc.getPage(i);
     const currentRotation = originalPage.getRotation().angle;
     const totalRotation = currentRotation + angle;
+    const normalizedRotation = ((totalRotation % 360) + 360) % 360;
 
-    if (totalRotation % 90 === 0) {
+    if (normalizedRotation % 90 === 0) {
       const [copiedPage] = await newPdfDoc.copyPages(srcDoc, [i]);
-      copiedPage.setRotation(degrees(totalRotation));
+      copiedPage.setRotation(degrees(normalizedRotation));
       newPdfDoc.addPage(copiedPage);
     } else {
       const embeddedPage = await newPdfDoc.embedPage(originalPage);
@@ -87,10 +88,11 @@ export async function rotatePdfPages(
     const originalPage = srcDoc.getPage(i);
     const currentRotation = originalPage.getRotation().angle;
     const totalRotation = currentRotation + rotation;
+    const normalizedRotation = ((totalRotation % 360) + 360) % 360;
 
-    if (totalRotation % 90 === 0) {
+    if (normalizedRotation % 90 === 0) {
       const [copiedPage] = await newPdfDoc.copyPages(srcDoc, [i]);
-      copiedPage.setRotation(degrees(totalRotation));
+      copiedPage.setRotation(degrees(normalizedRotation));
       newPdfDoc.addPage(copiedPage);
     } else {
       const embeddedPage = await newPdfDoc.embedPage(originalPage);
@@ -275,6 +277,60 @@ export interface TextWatermarkOptions {
   tileGapY?: number;
 }
 
+interface PageVisualGeometry {
+  ox: number;
+  oy: number;
+  bw: number;
+  bh: number;
+  rot: number;
+  visW: number;
+  visH: number;
+}
+
+function getPageVisualGeometry(
+  page: ReturnType<PDFDocument['getPages']>[number]
+): PageVisualGeometry {
+  const mediaBox = page.getMediaBox();
+  const cropBox = page.getCropBox() || mediaBox;
+  const left = Math.max(mediaBox.x, cropBox.x);
+  const bottom = Math.max(mediaBox.y, cropBox.y);
+  const right = Math.min(
+    mediaBox.x + mediaBox.width,
+    cropBox.x + cropBox.width
+  );
+  const top = Math.min(
+    mediaBox.y + mediaBox.height,
+    cropBox.y + cropBox.height
+  );
+  const valid = right > left && top > bottom;
+  const ox = valid ? left : mediaBox.x;
+  const oy = valid ? bottom : mediaBox.y;
+  const bw = valid ? right - left : mediaBox.width;
+  const bh = valid ? top - bottom : mediaBox.height;
+  const rot = ((page.getRotation().angle % 360) + 360) % 360;
+  const visW = rot === 90 || rot === 270 ? bh : bw;
+  const visH = rot === 90 || rot === 270 ? bw : bh;
+  return { ox, oy, bw, bh, rot, visW, visH };
+}
+
+function visualToPdfPoint(
+  vx: number,
+  vy: number,
+  geom: PageVisualGeometry
+): { x: number; y: number } {
+  const { ox, oy, bw, bh, rot } = geom;
+  if (rot === 90) {
+    return { x: ox + bw - vy, y: oy + vx };
+  }
+  if (rot === 180) {
+    return { x: ox + bw - vx, y: oy + bh - vy };
+  }
+  if (rot === 270) {
+    return { x: ox + vy, y: oy + bh - vx };
+  }
+  return { x: ox + vx, y: oy + vy };
+}
+
 export async function addTextWatermark(
   pdfBytes: Uint8Array,
   options: TextWatermarkOptions
@@ -285,31 +341,49 @@ export async function addTextWatermark(
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error(trText('Failed to create canvas context'));
 
+  let imageBytes: Uint8Array;
   const dpr = 2;
-  const colorR = Math.round(options.color.r * 255);
-  const colorG = Math.round(options.color.g * 255);
-  const colorB = Math.round(options.color.b * 255);
-  const fontStr = `bold ${options.fontSize * dpr}px "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", "Noto Sans Arabic", Arial, sans-serif`;
+  try {
+    const colorR = Math.round(options.color.r * 255);
+    const colorG = Math.round(options.color.g * 255);
+    const colorB = Math.round(options.color.b * 255);
+    const fontStr = `bold ${options.fontSize * dpr}px "DM Sans", "Segoe UI", "Noto Sans", Arial, sans-serif`;
 
-  ctx.font = fontStr;
-  const metrics = ctx.measureText(options.text);
+    const lines = options.text.split(/\r?\n/);
+    const lineHeight = Math.ceil(options.fontSize * dpr * 1.35);
 
-  canvas.width = Math.ceil(metrics.width) + 4;
-  canvas.height = Math.ceil(options.fontSize * dpr * 1.4);
+    ctx.font = fontStr;
+    let maxLineWidth = 0;
+    for (const line of lines) {
+      const m = ctx.measureText(line);
+      if (m.width > maxLineWidth) maxLineWidth = m.width;
+    }
 
-  ctx.font = fontStr;
-  ctx.fillStyle = `rgb(${colorR}, ${colorG}, ${colorB})`;
-  ctx.textBaseline = 'middle';
-  ctx.fillText(options.text, 2, canvas.height / 2);
+    canvas.width = Math.max(4, Math.ceil(maxLineWidth) + 8);
+    canvas.height = Math.max(4, Math.ceil(lineHeight * lines.length + options.fontSize * dpr * 0.25));
 
-  const blob = await new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob(
-      (b) =>
-        b ? resolve(b) : reject(new Error(trText('Canvas toBlob failed'))),
-      'image/png'
-    );
-  });
-  const imageBytes = new Uint8Array(await blob.arrayBuffer());
+    ctx.font = fontStr;
+    ctx.fillStyle = `rgb(${colorR}, ${colorG}, ${colorB})`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const startY =
+      (canvas.height - lineHeight * (lines.length - 1)) / 2;
+    lines.forEach((line, idx) => {
+      ctx.fillText(line, canvas.width / 2, startY + idx * lineHeight);
+    });
+
+    const blob = await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob(
+        (b) =>
+          b ? resolve(b) : reject(new Error(trText('Canvas toBlob failed'))),
+        'image/png'
+      );
+    });
+    imageBytes = new Uint8Array(await blob.arrayBuffer());
+  } finally {
+    canvas.width = 0;
+    canvas.height = 0;
+  }
 
   const image = await pdfDoc.embedPng(imageBytes);
   const pages = pdfDoc.getPages();
@@ -326,27 +400,30 @@ export async function addTextWatermark(
   for (const idx of targetIndices) {
     const page = pages[idx];
     if (!page) continue;
-    const { width, height } = page.getSize();
+    const geom = getPageVisualGeometry(page);
     const centers = options.tile
       ? computeTileCenters({
-          pageWidth: width,
-          pageHeight: height,
+          pageWidth: geom.visW,
+          pageHeight: geom.visH,
           itemWidth: imgWidth,
           itemHeight: imgHeight,
           angle: options.angle,
           gapX: options.tileGapX ?? DEFAULT_TILE_GAP_X,
           gapY: options.tileGapY ?? DEFAULT_TILE_GAP_Y,
         })
-      : [{ x: posX * width, y: posY * height }];
+      : [{ x: posX * geom.visW, y: posY * geom.visH }];
 
     for (const { x: cx, y: cy } of centers) {
+      const vblX = cx - Math.cos(rad) * halfW + Math.sin(rad) * halfH;
+      const vblY = cy - Math.sin(rad) * halfW - Math.cos(rad) * halfH;
+      const pdfPos = visualToPdfPoint(vblX, vblY, geom);
       page.drawImage(image, {
-        x: cx - Math.cos(rad) * halfW + Math.sin(rad) * halfH,
-        y: cy - Math.sin(rad) * halfW - Math.cos(rad) * halfH,
+        x: pdfPos.x,
+        y: pdfPos.y,
         width: imgWidth,
         height: imgHeight,
         opacity: options.opacity,
-        rotate: degrees(options.angle),
+        rotate: degrees(options.angle + geom.rot),
       });
     }
   }
@@ -391,27 +468,30 @@ export async function addImageWatermark(
   for (const idx of targetIndices) {
     const page = pages[idx];
     if (!page) continue;
-    const { width, height } = page.getSize();
+    const geom = getPageVisualGeometry(page);
     const centers = options.tile
       ? computeTileCenters({
-          pageWidth: width,
-          pageHeight: height,
+          pageWidth: geom.visW,
+          pageHeight: geom.visH,
           itemWidth: imgWidth,
           itemHeight: imgHeight,
           angle: options.angle,
           gapX: options.tileGapX ?? DEFAULT_TILE_GAP_X,
           gapY: options.tileGapY ?? DEFAULT_TILE_GAP_Y,
         })
-      : [{ x: posX * width, y: posY * height }];
+      : [{ x: posX * geom.visW, y: posY * geom.visH }];
 
     for (const { x: cx, y: cy } of centers) {
+      const vblX = cx - Math.cos(rad) * halfW + Math.sin(rad) * halfH;
+      const vblY = cy - Math.sin(rad) * halfW - Math.cos(rad) * halfH;
+      const pdfPos = visualToPdfPoint(vblX, vblY, geom);
       page.drawImage(image, {
-        x: cx - Math.cos(rad) * halfW + Math.sin(rad) * halfH,
-        y: cy - Math.sin(rad) * halfW - Math.cos(rad) * halfH,
+        x: pdfPos.x,
+        y: pdfPos.y,
         width: imgWidth,
         height: imgHeight,
         opacity: options.opacity,
-        rotate: degrees(options.angle),
+        rotate: degrees(options.angle + geom.rot),
       });
     }
   }
@@ -446,13 +526,9 @@ export async function addPageNumbers(
 
   for (let i = 0; i < totalPages; i++) {
     const page = pages[i];
-    const mediaBox = page.getMediaBox();
-    const cropBox = page.getCropBox();
-    const bounds = cropBox || mediaBox;
-    const width = bounds.width;
-    const height = bounds.height;
-    const xOffset = bounds.x || 0;
-    const yOffset = bounds.y || 0;
+    const geom = getPageVisualGeometry(page);
+    const width = geom.visW;
+    const height = geom.visH;
 
     const pageNumText =
       options.format === 'page_x_of_y'
@@ -481,67 +557,66 @@ export async function addPageNumbers(
     const safeHorizontalMargin = Math.max(horizontalMargin, textWidth / 2 + 3);
     const safeVerticalMargin = Math.max(verticalMargin, textHeight + 3);
 
-    let x = 0,
-      y = 0;
+    let vx = 0;
+    let vy = 0;
 
     switch (options.position) {
       case 'bottom-center':
-        x =
-          Math.max(
-            safeHorizontalMargin,
-            Math.min(
-              width - safeHorizontalMargin - textWidth,
-              (width - textWidth) / 2
-            )
-          ) + xOffset;
-        y = safeVerticalMargin + yOffset;
+        vx = Math.max(
+          safeHorizontalMargin,
+          Math.min(
+            width - safeHorizontalMargin - textWidth,
+            (width - textWidth) / 2
+          )
+        );
+        vy = safeVerticalMargin;
         break;
       case 'bottom-left':
-        x = safeHorizontalMargin + xOffset;
-        y = safeVerticalMargin + yOffset;
+        vx = safeHorizontalMargin;
+        vy = safeVerticalMargin;
         break;
       case 'bottom-right':
-        x =
-          Math.max(
-            safeHorizontalMargin,
-            width - safeHorizontalMargin - textWidth
-          ) + xOffset;
-        y = safeVerticalMargin + yOffset;
+        vx = Math.max(
+          safeHorizontalMargin,
+          width - safeHorizontalMargin - textWidth
+        );
+        vy = safeVerticalMargin;
         break;
       case 'top-center':
-        x =
-          Math.max(
-            safeHorizontalMargin,
-            Math.min(
-              width - safeHorizontalMargin - textWidth,
-              (width - textWidth) / 2
-            )
-          ) + xOffset;
-        y = height - safeVerticalMargin - textHeight + yOffset;
+        vx = Math.max(
+          safeHorizontalMargin,
+          Math.min(
+            width - safeHorizontalMargin - textWidth,
+            (width - textWidth) / 2
+          )
+        );
+        vy = height - safeVerticalMargin - textHeight;
         break;
       case 'top-left':
-        x = safeHorizontalMargin + xOffset;
-        y = height - safeVerticalMargin - textHeight + yOffset;
+        vx = safeHorizontalMargin;
+        vy = height - safeVerticalMargin - textHeight;
         break;
       case 'top-right':
-        x =
-          Math.max(
-            safeHorizontalMargin,
-            width - safeHorizontalMargin - textWidth
-          ) + xOffset;
-        y = height - safeVerticalMargin - textHeight + yOffset;
+        vx = Math.max(
+          safeHorizontalMargin,
+          width - safeHorizontalMargin - textWidth
+        );
+        vy = height - safeVerticalMargin - textHeight;
         break;
     }
 
-    x = Math.max(xOffset + 3, Math.min(xOffset + width - textWidth - 3, x));
-    y = Math.max(yOffset + 3, Math.min(yOffset + height - textHeight - 3, y));
+    vx = Math.max(3, Math.min(width - textWidth - 3, vx));
+    vy = Math.max(3, Math.min(height - textHeight - 3, vy));
+
+    const pdfPos = visualToPdfPoint(vx, vy, geom);
 
     page.drawText(pageNumText, {
-      x,
-      y,
+      x: pdfPos.x,
+      y: pdfPos.y,
       font: helveticaFont,
       size: options.fontSize,
       color: rgb(options.color.r, options.color.g, options.color.b),
+      ...(geom.rot !== 0 ? { rotate: degrees(geom.rot) } : {}),
     });
   }
 

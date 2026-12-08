@@ -30,9 +30,16 @@ const pageState: RotateState = {
 
 function resetState() {
   cleanupLazyRendering();
+  if (pageState.pdfJsDoc) {
+    try {
+      pageState.pdfJsDoc.destroy();
+    } catch {
+      // Ignore destroy errors
+    }
+    pageState.pdfJsDoc = null;
+  }
   pageState.file = null;
   pageState.pdfDoc = null;
-  pageState.pdfJsDoc = null;
   pageState.rotations = [];
 
   const fileDisplayArea = document.getElementById('file-display-area');
@@ -97,9 +104,16 @@ function createPageWrapper(
   controls.className = 'flex items-center justify-center gap-2 p-2 bg-gray-800';
 
   const rotateLeftBtn = document.createElement('button');
+  rotateLeftBtn.type = 'button';
   rotateLeftBtn.className =
-    'flex items-center gap-1 px-3 py-1.5 bg-gray-700 hover:bg-gray-600 text-white rounded border border-gray-600 text-xs cursor-pointer';
-  rotateLeftBtn.innerHTML = '<i data-lucide="rotate-ccw" class="w-3 h-3"></i>';
+    'flex items-center justify-center gap-1 min-w-[44px] min-h-[44px] px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded border border-gray-600 text-xs cursor-pointer';
+  const leftLabel = trText('Rotate page {{pageNumber}} left 90°', {
+    pageNumber,
+  });
+  rotateLeftBtn.title = leftLabel;
+  rotateLeftBtn.setAttribute('aria-label', leftLabel);
+  rotateLeftBtn.innerHTML =
+    '<i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>';
   rotateLeftBtn.addEventListener('click', function (e) {
     e.stopPropagation();
     e.preventDefault();
@@ -112,9 +126,16 @@ function createPageWrapper(
   });
 
   const rotateRightBtn = document.createElement('button');
+  rotateRightBtn.type = 'button';
   rotateRightBtn.className =
-    'flex items-center gap-1 px-3 py-1.5 bg-gray-700 hover:bg-gray-600 text-white rounded border border-gray-600 text-xs cursor-pointer';
-  rotateRightBtn.innerHTML = '<i data-lucide="rotate-cw" class="w-3 h-3"></i>';
+    'flex items-center justify-center gap-1 min-w-[44px] min-h-[44px] px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded border border-gray-600 text-xs cursor-pointer';
+  const rightLabel = trText('Rotate page {{pageNumber}} right 90°', {
+    pageNumber,
+  });
+  rotateRightBtn.title = rightLabel;
+  rotateRightBtn.setAttribute('aria-label', rightLabel);
+  rotateRightBtn.innerHTML =
+    '<i data-lucide="rotate-cw" class="w-4 h-4" aria-hidden="true"></i>';
   rotateRightBtn.addEventListener('click', function (e) {
     e.stopPropagation();
     e.preventDefault();
@@ -190,8 +211,16 @@ async function updateUI() {
     infoContainer.append(nameSpan, metaSpan);
 
     const removeBtn = document.createElement('button');
-    removeBtn.className = 'ml-4 text-red-400 hover:text-red-300 flex-shrink-0';
-    removeBtn.innerHTML = '<i data-lucide="trash-2" class="w-4 h-4"></i>';
+    removeBtn.type = 'button';
+    removeBtn.className =
+      'ml-4 text-red-400 hover:text-red-300 hover:bg-gray-600/50 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0';
+    const removeLabel = trText('Remove {{name}}', {
+      name: pageState.file.name,
+    });
+    removeBtn.title = removeLabel;
+    removeBtn.setAttribute('aria-label', removeLabel);
+    removeBtn.innerHTML =
+      '<i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>';
     removeBtn.onclick = function () {
       resetState();
     };
@@ -207,6 +236,15 @@ async function updateUI() {
         return;
       }
       showLoader('Loading PDF...');
+
+      if (pageState.pdfJsDoc) {
+        try {
+          pageState.pdfJsDoc.destroy();
+        } catch {
+          // Ignore destroy errors
+        }
+        pageState.pdfJsDoc = null;
+      }
 
       pageState.pdfDoc = await loadPdfDocument(result.bytes);
 

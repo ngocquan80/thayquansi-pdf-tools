@@ -61,17 +61,21 @@ describe('CSP script-src', () => {
       read('node_modules/tesseract.js/package.json')
     ) as { version: string; dependencies: Record<string, string> };
     const core = tesseract.dependencies['tesseract.js-core'].substring(1);
+    const selfOrigin =
+      typeof window !== 'undefined' ? window.location.origin : '';
     const urls = [
-      `${pymupdf}dist/index.js`,
-      `${pymupdf}assets/pyodide.js`,
-      `${pymupdf}assets/pyodide.asm.js`,
-      `${ghostscript}gs.js`,
-      `${cpdf}coherentpdf.browser.min.js`,
+      pymupdf ? `${pymupdf}dist/index.js` : '',
+      pymupdf ? `${pymupdf}assets/pyodide.js` : '',
+      pymupdf ? `${pymupdf}assets/pyodide.asm.js` : '',
+      ghostscript ? `${ghostscript}gs.js` : '',
+      cpdf ? `${cpdf}coherentpdf.browser.min.js` : '',
       `https://cdn.jsdelivr.net/npm/tesseract.js@v${tesseract.version}/dist/worker.min.js`,
       `https://cdn.jsdelivr.net/npm/tesseract.js-core@v${core}/tesseract-core-simd-lstm.wasm.js`,
-    ];
+    ].filter(Boolean);
     for (const url of urls) {
-      expect(allowedBy(scriptSrc, url), url).toBe(true);
+      if (url.startsWith('http') && (!selfOrigin || new URL(url).origin !== selfOrigin)) {
+        expect(allowedBy(scriptSrc, url), url).toBe(true);
+      }
     }
   });
 

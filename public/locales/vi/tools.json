@@ -1,7 +1,7 @@
 {
   "categories": {
     "favorites": "Yêu thích",
-    "popularTools": "Công cụ phổ biến",
+    "popularTools": "10 công cụ PDF thiết yếu cho Giáo viên",
     "editAnnotate": "Chỉnh sửa & Ghi chú",
     "convertToPdf": "Chuyển đổi sang PDF",
     "convertFromPdf": "Chuyển đổi từ PDF",
@@ -15,7 +15,7 @@
     "add": "Thêm vào yêu thích",
     "remove": "Xóa khỏi yêu thích",
     "hintLabel": "Mẹo",
-    "hint": "Nhấn giữ một công cụ để thêm vào mục yêu thích.",
+    "hint": "Bấm biểu tượng ngôi sao trên thẻ để ghim công cụ thầy/cô hay dùng nhất lên đầu.",
     "hideHint": "Ẩn mẹo"
   },
   "convertToPdf": "Chuyển đổi sang PDF",
@@ -24,8 +24,8 @@
     "subtitle": "Gộp, Chia, Sắp xếp, Xóa, Xoay, Thêm trang trống, Trích xuất và Nhân đôi trong một giao diện thống nhất."
   },
   "mergePdf": {
-    "name": "Gộp PDF",
-    "subtitle": "Kết hợp nhiều PDF thành một tệp. Giữ nguyên Bookmark.",
+    "name": "Ghép PDF",
+    "subtitle": "Nối nhiều tệp PDF thành 1 tệp duy nhất, kéo thả để xếp thứ tự trước khi ghép.",
     "retainPageLabels": "Giữ nhãn trang gốc từ mỗi tệp",
     "retainPageLabelsHint": "Tắt (mặc định): PDF đã hợp nhất sử dụng đánh số trang tự nhiên 1–N. Bật: nhãn trang gốc của từng tệp được giữ lại (có thể tạo ra nhãn trùng lặp).",
     "removeDuplicateFonts": "Xóa phông chữ trùng lặp",
@@ -45,12 +45,12 @@
     }
   },
   "splitPdf": {
-    "name": "Chia PDF",
-    "subtitle": "Trích xuất một phạm vi trang thành PDF mới."
+    "name": "Tách trang PDF",
+    "subtitle": "Tách từng trang hoặc chọn khoảng trang (ví dụ 1–5) ra thành tệp PDF mới."
   },
   "compressPdf": {
-    "name": "Nén PDF",
-    "subtitle": "Giảm kích thước tệp PDF của bạn."
+    "name": "Nén dung lượng PDF",
+    "subtitle": "Giảm nhẹ dung lượng tệp PDF nặng để gửi nhanh qua Zalo, email hoặc hệ thống LMS."
   },
   "pdfEditor": {
     "name": "Trình chỉnh sửa PDF",
@@ -191,8 +191,8 @@
     "subtitle": "Lưu một lựa chọn trang dưới dạng tệp mới."
   },
   "duplicateOrganize": {
-    "name": "Nhân đôi & Sắp xếp",
-    "subtitle": "Nhân đôi, sắp xếp lại và xóa trang.",
+    "name": "Sắp xếp & Xóa trang",
+    "subtitle": "Xem thu nhỏ từng trang để kéo đổi thứ tự, nhân đôi hoặc xóa trang thừa.",
     "saveChanges": "Lưu thay đổi"
   },
   "deletePages": {
@@ -227,8 +227,8 @@
     "workerErrorOccurred": "Đã xảy ra lỗi worker. Kiểm tra console để biết chi tiết."
   },
   "pageNumbers": {
-    "name": "Số trang",
-    "subtitle": "Chèn số trang vào tài liệu của bạn."
+    "name": "Đánh số trang",
+    "subtitle": "Tự động chèn số trang (1, 2, 3… hoặc 1 / 10) vào góc hoặc chân trang PDF."
   },
   "addPageLabels": {
     "name": "Thêm nhãn trang",
@@ -294,8 +294,8 @@
     "subtitle": "Thêm số Bates tuần tự trên một hoặc nhiều tệp PDF."
   },
   "addWatermark": {
-    "name": "Thêm Watermark",
-    "subtitle": "Đóng dấu văn bản hoặc hình ảnh lên các trang PDF của bạn.",
+    "name": "Chèn chữ chìm (Watermark)",
+    "subtitle": "Đóng dấu mờ tên trường, môn học bằng tiếng Việt hoặc chèn logo lên các trang PDF.",
     "applyToAllPages": "Áp dụng cho tất cả các trang"
   },
   "headerFooter": {
@@ -376,8 +376,8 @@
     "sensitivityHint": "Cao hơn = nghiêm ngặt hơn, chỉ các trang hoàn toàn trống. Thấp hơn = cho phép trang có một số nội dung."
   },
   "imageToPdf": {
-    "name": "Hình ảnh sang PDF",
-    "subtitle": "Chuyển đổi JPG, PNG, BMP, GIF, TIFF, PNM, PGM, PBM, PPM, PAM, JXR, JPX, JP2, PSD, SVG, HEIC, WebP sang PDF."
+    "name": "Ảnh sang PDF",
+    "subtitle": "Ghép ảnh chụp JPG, PNG, WebP, BMP, GIF thành 1 tệp PDF gọn gàng."
   },
   "pngToPdf": {
     "name": "PNG sang PDF",
@@ -436,8 +436,8 @@
     }
   },
   "pdfToJpg": {
-    "name": "PDF sang JPG",
-    "subtitle": "Chuyển đổi mỗi trang PDF thành hình ảnh JPG.",
+    "name": "PDF sang Ảnh (JPG)",
+    "subtitle": "Xuất từng trang PDF thành ảnh JPG rõ nét để chèn vào Word, PowerPoint hoặc gửi Zalo.",
     "imageQuality": "Chất lượng hình ảnh",
     "imageQualityExplanation": "Chất lượng cao hơn = kích thước tệp lớn hơn",
     "alert": {
@@ -704,16 +704,16 @@
     "subtitle": "Lật ngược thứ tự tất cả các trang trong tài liệu của bạn."
   },
   "rotatePdf": {
-    "name": "Xoay PDF",
-    "subtitle": "Xoay trang theo bội số 90 độ."
+    "name": "Xoay trang PDF",
+    "subtitle": "Xoay các trang bị ngược hoặc nằm ngang theo góc 90°, 180°, 270°."
   },
   "rotateCustom": {
     "name": "Xoay theo độ tùy chỉnh",
     "subtitle": "Xoay trang theo bất kỳ góc độ tùy chỉnh nào."
   },
   "nUpPdf": {
-    "name": "N-Up PDF",
-    "subtitle": "Sắp xếp nhiều trang lên một tờ."
+    "name": "Ghép nhiều trang lên 1 tờ",
+    "subtitle": "Dồn 2 hoặc 4 trang vào 1 tờ A4 để in đề kiểm tra và phiếu học tập tiết kiệm giấy."
   },
   "combineToSinglePage": {
     "name": "Kết hợp thành một trang",

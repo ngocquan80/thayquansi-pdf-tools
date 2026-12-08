@@ -50,9 +50,14 @@ const updateUI = () => {
       infoContainer.append(nameSpan, metaSpan);
 
       const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
       removeBtn.className =
-        'ml-4 text-red-400 hover:text-red-300 flex-shrink-0';
-      removeBtn.innerHTML = '<i data-lucide="trash-2" class="w-4 h-4"></i>';
+        'ml-4 text-red-400 hover:text-red-300 hover:bg-gray-600/50 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0';
+      const removeLabel = trText('Remove {{name}}', { name: file.name });
+      removeBtn.title = removeLabel;
+      removeBtn.setAttribute('aria-label', removeLabel);
+      removeBtn.innerHTML =
+        '<i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>';
       removeBtn.onclick = () => {
         files = [];
         updateUI();
@@ -72,6 +77,7 @@ const updateUI = () => {
             numPages: pdf.numPages,
             value: pdf.numPages !== 1 ? t('common.pages') : t('common.page'),
           });
+          return pdf.destroy();
         })
         .catch((e) => {
           console.warn('Error loading PDF page count:', e);
@@ -107,11 +113,13 @@ async function convert() {
     );
     return;
   }
+  let pdfDoc: pdfjsLib.PDFDocumentProxy | null = null;
   try {
     const result = await loadPdfWithPasswordPrompt(files[0], files, 0);
     if (!result) return;
     showLoader(t('tools:pdfToJpg.loader.converting'));
     const { pdf } = result;
+    pdfDoc = pdf;
 
     const qualityInput = document.getElementById(
       'jpg-quality'
@@ -127,9 +135,7 @@ async function convert() {
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
         const blob = await renderPage(page, quality);
-        if (blob) {
-          zip.file(`page_${i}.jpg`, blob);
-        }
+        zip.file(`page_${i}.jpg`, blob);
       }
 
       const zipBlob = await zip.generateAsync({ type: 'blob' });
@@ -148,6 +154,13 @@ async function convert() {
     console.error(e);
     showAlert(t('common.error'), t('tools:pdfToJpg.alert.conversionError'));
   } finally {
+    if (pdfDoc) {
+      try {
+        await pdfDoc.destroy();
+      } catch {
+        // Ignore destroy errors
+      }
+    }
     hideLoader();
   }
 }
@@ -155,23 +168,49 @@ async function convert() {
 async function renderPage(
   page: PDFPageProxy,
   quality: number
-): Promise<Blob | null> {
+): Promise<Blob> {
   const viewport = page.getViewport({ scale: 2.0 });
   const canvas = document.createElement('canvas');
-  const context = canvas.getContext('2d');
-  canvas.height = viewport.height;
-  canvas.width = viewport.width;
+  try {
+    const context = canvas.getContext('2d');
+    if (!context) {
+      throw new Error(trText('Canvas context failed'));
+    }
+    canvas.height = viewport.height;
+    canvas.width = viewport.width;
 
-  await page.render({
-    canvasContext: context!,
-    viewport: viewport,
-    canvas,
-  }).promise;
+    context.fillStyle = '#ffffff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
 
-  const blob = await new Promise<Blob | null>((resolve) =>
-    canvas.toBlob(resolve, 'image/jpeg', quality)
-  );
-  return blob;
+    await page.render({
+      canvasContext: context,
+      viewport: viewport,
+      canvas,
+    }).promise;
+
+    const blob = await new Promise<Blob>((resolve, reject) =>
+      canvas.toBlob(
+        (result) => {
+          if (result) {
+            resolve(result);
+          } else {
+            reject(new Error(trText('Canvas toBlob failed')));
+          }
+        },
+        'image/jpeg',
+        quality
+      )
+    );
+    return blob;
+  } finally {
+    canvas.width = 0;
+    canvas.height = 0;
+    try {
+      page.cleanup();
+    } catch {
+      // Ignore cleanup errors
+    }
+  }
 }
 
 onPageReady(() => {
@@ -201,7 +240,9 @@ onPageReady(() => {
   const handleFileSelect = (newFiles: FileList | null) => {
     if (!newFiles || newFiles.length === 0) return;
     const validFiles = Array.from(newFiles).filter(
-      (file) => file.type === 'application/pdf'
+      (file) =>
+        file.type === 'application/pdf' ||
+        file.name.toLowerCase().endsWith('.pdf')
     );
 
     if (validFiles.length === 0) {

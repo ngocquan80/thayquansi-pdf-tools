@@ -57,7 +57,9 @@ if (
 const init = async () => {
   await initI18n();
   await loadRuntimeConfig();
-  injectLanguageSwitcher();
+  if (!__SIMPLE_MODE__) {
+    injectLanguageSwitcher();
+  }
   applyTranslations();
 
   if (isCurrentPageDisabled()) {
@@ -73,10 +75,10 @@ const init = async () => {
     const backHome = t('disabledTool.backHome') || trText('Back to Home');
     main.innerHTML = `
       <div class="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
-        <i class="ph ph-prohibit text-6xl text-gray-500 mb-4"></i>
+        <i class="ph ph-prohibit text-6xl text-gray-300 mb-4" aria-hidden="true"></i>
         <h1 class="text-2xl font-bold text-white mb-2">${sanitizeTranslationHtml(heading)}</h1>
-        <p class="text-gray-400 mb-6">${sanitizeTranslationHtml(message)}</p>
-        <a href="${import.meta.env.BASE_URL}" class="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition">${sanitizeTranslationHtml(backHome)}</a>
+        <p class="text-gray-300 mb-6">${sanitizeTranslationHtml(message)}</p>
+        <a href="${import.meta.env.BASE_URL}" class="inline-flex items-center min-h-[44px] px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition">${sanitizeTranslationHtml(backHome)}</a>
       </div>
     `;
     return;
@@ -87,13 +89,6 @@ const init = async () => {
       const heroSection = document.getElementById('hero-section');
       if (heroSection) {
         heroSection.style.display = 'none';
-      }
-
-      const githubLink = document.querySelector(
-        'a[href*="github.com/alam00000/bentopdf"]'
-      );
-      if (githubLink) {
-        (githubLink as HTMLElement).style.display = 'none';
       }
 
       const featuresSection = document.getElementById('features-section');
@@ -138,11 +133,14 @@ const init = async () => {
         (divider as HTMLElement).style.display = 'none';
       });
 
-      const brandName = __BRAND_NAME__ || 'BentoPDF';
-      document.title = trText('{{brandName}} - {{title}}', {
-        brandName,
-        title: t('simpleMode.title'),
-      });
+      // Only update document.title on the homepage; preserve unique tool/404 page titles (WCAG 2.4.2)
+      if (dom.toolGrid) {
+        const brandName = __BRAND_NAME__ || 'Tiện ích PDF 0đ';
+        document.title = trText('{{brandName}} - {{title}}', {
+          brandName,
+          title: t('simpleMode.title'),
+        });
+      }
 
       const toolsHeader = document.getElementById('tools-header');
       if (toolsHeader) {
@@ -154,7 +152,7 @@ const init = async () => {
         }
         if (subtitle) {
           subtitle.textContent = t('simpleMode.subtitle');
-          subtitle.className = 'text-lg text-gray-400';
+          subtitle.className = 'text-lg text-gray-300';
         }
       }
 
@@ -603,7 +601,7 @@ const init = async () => {
 
       if (tool.subtitle) {
         const toolSubtitle = document.createElement('p');
-        toolSubtitle.className = 'text-xs text-gray-400 mt-1 px-2';
+        toolSubtitle.className = 'text-xs text-gray-300 mt-1 px-2';
         toolSubtitle.textContent = toolKey
           ? t(`${toolKey}.subtitle`)
           : tool.subtitle;
@@ -703,6 +701,16 @@ const init = async () => {
     dom.toolGrid.insertBefore(searchResultsContainer, dom.toolGrid.firstChild);
     renderFavorites();
     updateFavoritesHint();
+
+    if (window.location.hash) {
+      const hashId = decodeURIComponent(window.location.hash.slice(1));
+      const targetEl = hashId ? document.getElementById(hashId) : null;
+      if (targetEl) {
+        requestAnimationFrame(() => {
+          targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+        });
+      }
+    }
 
     searchBar.addEventListener('input', () => {
       // @ts-expect-error TS(2339) FIXME: Property 'value' does not exist on type 'HTMLEleme... Remove this comment to see the full error message

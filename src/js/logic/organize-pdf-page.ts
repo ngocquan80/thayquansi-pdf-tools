@@ -1,6 +1,10 @@
 import { createIcons, icons } from 'lucide';
 import { showAlert, showLoader, hideLoader } from '../ui.js';
 import { formatBytes, downloadFile } from '../utils/helpers.js';
+import {
+  renderPagesProgressively,
+  cleanupLazyRendering,
+} from '../utils/render-utils.js';
 import { initPagePreview } from '../utils/page-preview.js';
 import { PDFDocument } from 'pdf-lib';
 import { loadPdfWithPasswordPrompt } from '../utils/password-prompt.js';
@@ -34,7 +38,13 @@ function initializePage() {
 
   const fileInput = document.getElementById('file-input') as HTMLInputElement;
   const dropZone = document.getElementById('drop-zone');
-  const processBtn = document.getElementById('process-btn');
+  const processBtn = document.getElementById(
+    'process-btn'
+  ) as HTMLButtonElement | null;
+  if (processBtn) {
+    processBtn.disabled = true;
+    processBtn.classList.add('hidden');
+  }
 
   if (fileInput) fileInput.addEventListener('change', handleFileUpload);
 
@@ -76,17 +86,21 @@ function applyCustomOrder() {
 
   if (!orderInput || !grid) return;
 
-  const orderString = orderInput.value;
+  const orderString = orderInput.value.trim();
   if (!orderString) {
     showAlert('Invalid Order', 'Please enter a page order.');
     return;
   }
 
-  const newOrder = orderString.split(',').map((s) => parseInt(s.trim(), 10));
+  const rawParts = orderString.split(',').map((s) => s.trim());
+  const allIntegers = rawParts.every((p) => /^\d+$/.test(p));
+  const newOrder = allIntegers ? rawParts.map((p) => Number(p)) : [];
 
-  // Validation
   const currentGridCount = grid.children.length;
-  const validNumbers = newOrder.every((n) => !isNaN(n) && n > 0); // Basic check, will validate against available thumbnails
+  const validNumbers =
+    allIntegers &&
+    newOrder.length > 0 &&
+    newOrder.every((n) => Number.isInteger(n) && n >= 1 && n <= currentGridCount);
   if (!validNumbers) {
     showAlert('Invalid Page Numbers', `Please enter positive numbers.`);
     return;
@@ -113,30 +127,11 @@ function applyCustomOrder() {
   }
 
   const currentThumbnails = Array.from(grid.children) as HTMLElement[];
-  const reorderedThumbnails: HTMLElement[] = [];
-  const foundIndices = new Set();
-
-  for (const pageNum of newOrder) {
-    const originalIndexToFind = pageNum - 1; // pageNum is 1-based, originalPageIndex is 0-based
-    const foundThumbnail = currentThumbnails.find(
-      (thumb) =>
-        thumb.dataset.originalPageIndex === originalIndexToFind.toString()
-    );
-
-    if (foundThumbnail) {
-      reorderedThumbnails.push(foundThumbnail);
-      foundIndices.add(originalIndexToFind.toString());
-    }
-  }
-
-  const allOriginalIndicesPresent = currentThumbnails.every((thumb) =>
-    foundIndices.has(thumb.dataset.originalPageIndex)
+  const reorderedThumbnails: HTMLElement[] = newOrder.map(
+    (pos) => currentThumbnails[pos - 1]
   );
 
-  if (
-    reorderedThumbnails.length !== currentGridCount ||
-    !allOriginalIndicesPresent
-  ) {
+  if (reorderedThumbnails.some((t) => !t)) {
     showAlert(
       'Invalid Page Order',
       'The specified page order is incomplete or contains invalid page numbers. Please ensure you provide a new position for every original page.'
@@ -147,6 +142,7 @@ function applyCustomOrder() {
   // Clear the grid and append the reordered thumbnails
   grid.innerHTML = '';
   reorderedThumbnails.forEach((thumb) => grid.appendChild(thumb));
+  renumberPages();
 
   initializeSortable(); // Re-initialize sortable on the new order
 
@@ -173,6 +169,15 @@ async function handleFile(file: File) {
     const result = await loadPdfWithPasswordPrompt(file);
     if (!result) return;
     showLoader('Loading PDF...');
+
+    if (organizeState.pdfJsDoc) {
+      try {
+        organizeState.pdfJsDoc.destroy();
+      } catch {
+        // Ignore destroy errors
+      }
+      organizeState.pdfJsDoc = null;
+    }
 
     organizeState.pdfDoc = await loadPdfDocument(result.bytes);
     organizeState.pdfJsDoc = result.pdf;
@@ -215,8 +220,16 @@ function updateFileDisplay() {
   infoContainer.append(nameSpan, metaSpan);
 
   const removeBtn = document.createElement('button');
-  removeBtn.className = 'ml-4 text-red-400 hover:text-red-300 flex-shrink-0';
-  removeBtn.innerHTML = '<i data-lucide="trash-2" class="w-4 h-4"></i>';
+  removeBtn.type = 'button';
+  removeBtn.className =
+    'ml-4 text-red-400 hover:text-red-300 hover:bg-gray-600/50 rounded-lg min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0';
+  const removeLabel = trText('Remove {{name}}', {
+    name: organizeState.file.name,
+  });
+  removeBtn.title = removeLabel;
+  removeBtn.setAttribute('aria-label', removeLabel);
+  removeBtn.innerHTML =
+    '<i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>';
   removeBtn.onclick = () => resetState();
 
   fileDiv.append(infoContainer, removeBtn);
@@ -265,70 +278,98 @@ function attachEventListeners(element: HTMLElement) {
 
 async function renderThumbnails() {
   const grid = document.getElementById('page-grid');
-  const processBtn = document.getElementById('process-btn');
+  const processBtn = document.getElementById(
+    'process-btn'
+  ) as HTMLButtonElement | null;
   const advancedSettings = document.getElementById('advanced-settings');
-  if (!grid || !processBtn || !advancedSettings) return;
+  if (!grid || !processBtn || !advancedSettings || !organizeState.pdfJsDoc)
+    return;
 
+  cleanupLazyRendering();
   grid.innerHTML = '';
   grid.classList.remove('hidden');
+  processBtn.disabled = false;
   processBtn.classList.remove('hidden');
   advancedSettings.classList.remove('hidden');
 
-  for (let i = 1; i <= organizeState.totalPages; i++) {
-    const page = await organizeState.pdfJsDoc.getPage(i);
-    const viewport = page.getViewport({ scale: 1 });
-
-    const canvas = document.createElement('canvas');
-    canvas.width = viewport.width;
-    canvas.height = viewport.height;
-    const ctx = canvas.getContext('2d');
-    await page.render({ canvas: null, canvasContext: ctx, viewport }).promise;
-
+  const createWrapper = (canvas: HTMLCanvasElement, pageNumber: number) => {
     const wrapper = document.createElement('div');
     wrapper.className =
       'page-thumbnail relative cursor-move flex flex-col items-center gap-1 p-2 border-2 border-gray-600 hover:border-indigo-500 rounded-lg bg-gray-700 transition-colors group';
-    wrapper.dataset.originalPageIndex = (i - 1).toString();
-    wrapper.dataset.pageNumber = i.toString();
+    wrapper.dataset.originalPageIndex = (pageNumber - 1).toString();
+    wrapper.dataset.pageNumber = pageNumber.toString();
 
     const imgContainer = document.createElement('div');
     imgContainer.className = 'relative';
 
     const img = document.createElement('img');
     img.src = canvas.toDataURL();
+    img.alt = trText('Page {{pageNumber}}', { pageNumber });
     img.className = 'rounded-md shadow-md max-w-full h-auto';
     imgContainer.appendChild(img);
 
     const pageLabel = document.createElement('div');
     pageLabel.className =
       'page-number absolute top-1 left-1 bg-indigo-600 text-white text-xs px-2 py-1 rounded-md font-semibold shadow-lg z-10 pointer-events-none';
-    pageLabel.textContent = i.toString();
+    pageLabel.textContent = pageNumber.toString();
     imgContainer.appendChild(pageLabel);
 
     const controlsDiv = document.createElement('div');
-    controlsDiv.className = 'flex items-center justify-center gap-4';
+    controlsDiv.className =
+      'flex items-center justify-center gap-2 mt-1.5 relative z-20';
 
     const duplicateBtn = document.createElement('button');
+    duplicateBtn.type = 'button';
     duplicateBtn.className =
-      'duplicate-btn bg-green-600 hover:bg-green-700 text-white rounded-full w-8 h-8 flex items-center justify-center';
-    duplicateBtn.title = trText('Duplicate Page');
-    duplicateBtn.innerHTML = '<i data-lucide="copy-plus" class="w-5 h-5"></i>';
+      'duplicate-btn bg-green-700 hover:bg-green-600 text-white rounded-full w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center';
+    const dupLabel = trText('Duplicate Page');
+    duplicateBtn.title = dupLabel;
+    duplicateBtn.setAttribute('aria-label', dupLabel);
+    duplicateBtn.innerHTML =
+      '<i data-lucide="copy-plus" class="w-5 h-5" aria-hidden="true"></i>';
 
     const deleteBtn = document.createElement('button');
+    deleteBtn.type = 'button';
     deleteBtn.className =
-      'delete-btn bg-red-600 hover:bg-red-700 text-white rounded-full w-8 h-8 flex items-center justify-center';
-    deleteBtn.title = trText('Delete Page');
-    deleteBtn.innerHTML = '<i data-lucide="x-circle" class="w-5 h-5"></i>';
+      'delete-btn bg-red-700 hover:bg-red-600 text-white rounded-full w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center';
+    const delLabel = trText('Delete Page');
+    deleteBtn.title = delLabel;
+    deleteBtn.setAttribute('aria-label', delLabel);
+    deleteBtn.innerHTML =
+      '<i data-lucide="x-circle" class="w-5 h-5" aria-hidden="true"></i>';
 
     controlsDiv.append(duplicateBtn, deleteBtn);
     wrapper.append(imgContainer, controlsDiv);
-    grid.appendChild(wrapper);
-
     attachEventListeners(wrapper);
-  }
+    return wrapper;
+  };
+
+  await renderPagesProgressively(organizeState.pdfJsDoc, grid, createWrapper, {
+    batchSize: 8,
+    useLazyLoading: true,
+    lazyLoadMargin: '300px',
+    scale: 0.6,
+    onProgress: (current, total) => {
+      showLoader(
+        trText('Rendering page previews: {{current}}/{{total}}', {
+          current,
+          total,
+        })
+      );
+    },
+    onBatchComplete: () => {
+      createIcons({ icons });
+      if (organizeState.pdfJsDoc) {
+        initPagePreview(grid, organizeState.pdfJsDoc);
+      }
+      renumberPages();
+    },
+  });
 
   createIcons({ icons });
   initializeSortable();
   initPagePreview(grid, organizeState.pdfJsDoc);
+  renumberPages();
 }
 
 function initializeSortable() {
@@ -397,14 +438,23 @@ async function saveChanges() {
 }
 
 function resetState() {
+  cleanupLazyRendering();
   if (organizeState.sortableInstance) {
     organizeState.sortableInstance.destroy();
     organizeState.sortableInstance = null;
   }
 
+  if (organizeState.pdfJsDoc) {
+    try {
+      organizeState.pdfJsDoc.destroy();
+    } catch {
+      // Ignore destroy errors
+    }
+    organizeState.pdfJsDoc = null;
+  }
+
   organizeState.file = null;
   organizeState.pdfDoc = null;
-  organizeState.pdfJsDoc = null;
   organizeState.totalPages = 0;
 
   const grid = document.getElementById('page-grid');
@@ -412,7 +462,13 @@ function resetState() {
     grid.innerHTML = '';
     grid.classList.add('hidden');
   }
-  document.getElementById('process-btn')?.classList.add('hidden');
+  const processBtn = document.getElementById(
+    'process-btn'
+  ) as HTMLButtonElement | null;
+  if (processBtn) {
+    processBtn.disabled = true;
+    processBtn.classList.add('hidden');
+  }
   document.getElementById('advanced-settings')?.classList.add('hidden');
   const fileDisplayArea = document.getElementById('file-display-area');
   if (fileDisplayArea) fileDisplayArea.innerHTML = '';
