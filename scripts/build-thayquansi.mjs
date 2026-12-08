@@ -3,9 +3,13 @@
  * Build script for pdf.thayquansi.id.vn (BentoPDF v2.8.12 slim air-gapped teacher edition)
  * - Compiles ONLY the 10 curated teacher tools + simple-index.html + 404.html
  * - Keeps dist/pdfjs-viewer/wasm/ (openjpeg.wasm, qcms_bg.wasm) while pruning heavy unused assets
- * - Strips upstream SEO/Related/FAQ sections statically so dist/ has 0 dead internal links
+ * - Replaces upstream SEO/Related/FAQ sections with bespoke Vietnamese teacher guides & cross-links
+ * - Pre-renders 10 static tool cards on / with clean extensionless URLs (/<slug>)
+ * - Supports ALLOW_INDEXING=true|false (default false: fail-closed 3-layer noindex for Gate 3 pilot)
+ * - Auto-detects public/images/og-pdf-tools.png (clean summary fallback when absent; zero orphan width/height)
  * - Copies full AGPL-3.0 LICENSE to dist/LICENSE.txt and enforces STRICT_DEPLOY source repo URL
- * - Fail-closed verification: <= 25 MiB per file, 0 CDN leaks, 0 dead internal links, required WASM/headers
+ * - Fail-closed SEO & security audit: <= 25 MiB per file, 0 CDN leaks, 0 dead/.html internal links,
+ *   unique titles/descriptions, valid canonical & WebApplication JSON-LD (0 HowTo), mode-matched indexing gates
  */
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -21,6 +25,7 @@ const distDir = path.join(repoRoot, 'dist');
 
 const MAX_CLOUDFLARE_FILE_BYTES = 25 * 1024 * 1024; // 25 MiB
 const STRICT_DEPLOY = process.env.STRICT_DEPLOY === 'true';
+const ALLOW_INDEXING = process.env.ALLOW_INDEXING === 'true';
 const rawSourceRepoUrl = (process.env.VITE_SOURCE_REPO_URL || '').trim();
 
 if (rawSourceRepoUrl && !/^https:\/\/[^\s]+$/i.test(rawSourceRepoUrl)) {
@@ -37,30 +42,42 @@ if (STRICT_DEPLOY && !rawSourceRepoUrl) {
   process.exit(1);
 }
 
+const guidesPath = path.join(
+  repoRoot,
+  'src',
+  'data',
+  'teacher-tool-guides.vi.json'
+);
+const guidesData = JSON.parse(fs.readFileSync(guidesPath, 'utf8'));
+const SITE_URL = guidesData.site.url.replace(/\/+$/, '');
+const toolsBySlug = new Map(guidesData.tools.map((tool) => [tool.slug, tool]));
+
 const env = {
   ...process.env,
   SIMPLE_MODE: 'true',
   THAYQUANSI_SLIM: 'true',
   DISABLE_GITHUB_STARS: 'true',
   VITE_DEFAULT_LANGUAGE: 'vi',
-  VITE_BRAND_NAME: 'Tiện ích PDF 0đ',
+  VITE_BRAND_NAME: guidesData.site.brandName,
   VITE_FOOTER_TEXT:
     'Phục vụ cộng đồng giáo viên Việt Nam hoàn toàn miễn phí 0đ. Không lưu trữ hay thu thập tệp tài liệu.',
   VITE_SOURCE_REPO_URL: rawSourceRepoUrl,
-  SITE_URL: 'https://pdf.thayquansi.id.vn',
+  SITE_URL,
   VITE_WASM_CPDF_URL: '/',
   VITE_WASM_PYMUPDF_URL: '',
   VITE_WASM_GS_URL: '',
 };
 
-console.log('[build-thayquansi] 1/5 Running Vite slim production build...');
+console.log(
+  `[build-thayquansi] 1/5 Running Vite slim production build (ALLOW_INDEXING=${ALLOW_INDEXING})...`
+);
 execSync('node ./node_modules/vite/bin/vite.js build', {
   cwd: repoRoot,
   env,
   stdio: 'inherit',
 });
 
-console.log('[build-thayquansi] 2/5 Pruning unused public/ assets from dist/...');
+console.log('[build-thayquansi] 2/5 Pruning unused public/ & legacy font assets from dist/...');
 const removePaths = [
   'libreoffice-wasm',
   'pdfjs-annotation-viewer',
@@ -112,7 +129,7 @@ if (fs.existsSync(workersDir)) {
   console.log('  pruned dist/workers/ to [merge.worker.js] only');
 }
 
-// Keep only required favicons in dist/images/ (remove BentoPDF OG/partner/author assets)
+// Keep required favicons + optional Drafting Paper OG image in dist/images/
 const KEEP_IMAGES = new Set([
   'apple-touch-icon.png',
   'favicon-192x192.png',
@@ -120,6 +137,7 @@ const KEEP_IMAGES = new Set([
   'favicon-no-bg.svg',
   'favicon.png',
   'favicon.svg',
+  guidesData.site.ogImageFile,
 ]);
 const imagesDir = path.join(distDir, 'images');
 if (fs.existsSync(imagesDir)) {
@@ -130,46 +148,131 @@ if (fs.existsSync(imagesDir)) {
       removedImages++;
     }
   }
-  console.log(`  pruned dist/images/ (${removedImages} unused BentoPDF image(s) removed)`);
+  console.log(
+    `  pruned dist/images/ (${removedImages} unused BentoPDF image(s) removed)`
+  );
 }
 
-// Remove legacy IE SVG font (~2.99 MiB) from Phosphor Icons; modern browsers use Phosphor-*.woff2
+// Remove legacy IE SVG/WOFF/TTF fonts from Phosphor Icons; modern browsers use Phosphor-*.woff2
 const assetsDir = path.join(distDir, 'assets');
 if (fs.existsSync(assetsDir)) {
   for (const entry of fs.readdirSync(assetsDir)) {
-    if (/^Phosphor-.*\.svg$/i.test(entry)) {
+    if (/^Phosphor-.*\.(svg|woff|ttf)$/i.test(entry)) {
       fs.rmSync(path.join(assetsDir, entry), { force: true });
-      console.log(`  removed legacy SVG font dist/assets/${entry}`);
+      console.log(`  removed legacy Phosphor font dist/assets/${entry}`);
     }
   }
   for (const entry of fs.readdirSync(assetsDir)) {
     if (!entry.endsWith('.css')) continue;
     const cssPath = path.join(assetsDir, entry);
     const originalCss = fs.readFileSync(cssPath, 'utf8');
-    const cleanedCss = originalCss.replace(
-      /,?\s*url\([^)]*Phosphor-[^)]*\.svg#Phosphor\)\s*format\(["']svg["']\)/gi,
-      ''
-    );
+    const cleanedCss = originalCss
+      .replace(
+        /,?\s*url\([^)]*Phosphor-[^)]*\.(svg#Phosphor|woff|ttf)\)\s*format\(["'][^"']+["']\)/gi,
+        ''
+      )
+      .replace(/src:\s*,/gi, 'src:');
     if (cleanedCss !== originalCss) {
       fs.writeFileSync(cssPath, cleanedCss, 'utf8');
-      console.log(`  stripped legacy Phosphor SVG font reference from dist/assets/${entry}`);
+      console.log(
+        `  stripped legacy Phosphor font references from dist/assets/${entry}`
+      );
     }
   }
 }
 
+const hasOgImage = fs.existsSync(
+  path.join(distDir, 'images', guidesData.site.ogImageFile)
+);
+const ogImageUrl = `${SITE_URL}/images/${guidesData.site.ogImageFile}`;
+
 console.log(
-  '[build-thayquansi] 3/5 Writing LICENSE.txt, robots.txt, site.webmanifest & cleaning HTML...'
+  `[build-thayquansi] 3/5 Writing LICENSE.txt, _headers, robots.txt, sitemap, manifest & enriching HTML (OG image=${hasOgImage})...`
 );
 fs.copyFileSync(
   path.join(repoRoot, 'LICENSE'),
   path.join(distDir, 'LICENSE.txt')
 );
 
+const headerLines = [
+  '/*',
+  "  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; frame-src 'self' blob:; frame-ancestors 'none'; form-action 'none'",
+  '  X-Frame-Options: DENY',
+  '  X-Content-Type-Options: nosniff',
+  '  Referrer-Policy: strict-origin-when-cross-origin',
+  '  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=(), usb=(), interest-cohort=()',
+  '  Cross-Origin-Resource-Policy: same-origin',
+];
+if (!ALLOW_INDEXING) {
+  headerLines.push('  X-Robots-Tag: noindex, nofollow');
+}
+headerLines.push(
+  '',
+  '/assets/*',
+  '  Cache-Control: public, max-age=31536000, immutable',
+  '',
+  '/pdfjs-viewer/wasm/*',
+  '  Cache-Control: public, max-age=86400',
+  '',
+  '/*.wasm',
+  '  Cache-Control: public, max-age=86400',
+  '',
+  '/coherentpdf.browser.min.js',
+  '  Cache-Control: public, max-age=86400'
+);
+if (ALLOW_INDEXING) {
+  headerLines.push(
+    '',
+    '/404',
+    '  X-Robots-Tag: noindex, nofollow',
+    '',
+    '/404.html',
+    '  X-Robots-Tag: noindex, nofollow',
+    '',
+    '/LICENSE.txt',
+    '  X-Robots-Tag: noindex, nofollow'
+  );
+}
 fs.writeFileSync(
-  path.join(distDir, 'robots.txt'),
-  '# Tiện ích PDF 0đ — giai đoạn thí điểm nội bộ (không lập chỉ mục)\nUser-agent: *\nDisallow: /\n',
+  path.join(distDir, '_headers'),
+  headerLines.join('\n') + '\n',
   'utf8'
 );
+
+const sitemapPath = path.join(distDir, 'sitemap.xml');
+if (ALLOW_INDEXING) {
+  fs.writeFileSync(
+    path.join(distDir, 'robots.txt'),
+    `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+    'utf8'
+  );
+
+  const lastmod = new Date().toISOString().slice(0, 10);
+  const sitemapUrls = [
+    `${SITE_URL}/`,
+    ...guidesData.tools.map((tool) => `${SITE_URL}/${tool.slug}`),
+  ];
+  const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...sitemapUrls.map(
+      (loc) =>
+        `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`
+    ),
+    '</urlset>',
+    '',
+  ].join('\n');
+  fs.writeFileSync(sitemapPath, sitemapXml, 'utf8');
+} else {
+  fs.writeFileSync(
+    path.join(distDir, 'robots.txt'),
+    '# Tiện ích PDF 0đ — giai đoạn thí điểm nội bộ (không lập chỉ mục)\nUser-agent: *\nDisallow: /\n',
+    'utf8'
+  );
+  if (fs.existsSync(sitemapPath)) {
+    fs.rmSync(sitemapPath, { force: true });
+  }
+}
 
 fs.writeFileSync(
   path.join(distDir, 'site.webmanifest'),
@@ -246,16 +349,261 @@ function walkFiles(dir) {
   return results;
 }
 
-function replaceBrandSuffix(text) {
-  if (!text) return text;
-  return text
-    .replace(/\s*[|\-—–]\s*BentoPDF\b/gi, ' | Tiện ích PDF 0đ')
-    .replace(/\bBentoPDF\b/gi, 'Tiện ích PDF 0đ')
-    .trim();
+function escapeHtmlText(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
-const IMAGE_TO_PDF_DESCRIPTION =
-  'Chuyển đổi ảnh JPG, PNG, WebP, BMP, GIF sang PDF trực tiếp trên trình duyệt, hoàn toàn miễn phí 0đ và bảo mật cho giáo viên.';
+function serializeJsonLd(obj) {
+  return JSON.stringify(obj, null, 2).replace(/</g, '\\u003c');
+}
+
+function setOrCreateMeta(document, attrName, attrVal, content) {
+  let el = document.querySelector(`meta[${attrName}="${attrVal}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrVal);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+function setOrCreateLink(document, rel, href) {
+  let el = document.querySelector(`link[rel="${rel}"]`);
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', rel);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
+function buildAuthorNode() {
+  const a = guidesData.site.author;
+  return {
+    '@type': 'Person',
+    '@id': a.id,
+    name: a.name,
+    jobTitle: a.jobTitle,
+    url: a.url,
+    worksFor: {
+      '@type': 'EducationalOrganization',
+      name: a.worksForName,
+    },
+    sameAs: a.sameAs,
+  };
+}
+
+function buildHomeJsonLd() {
+  const home = guidesData.home;
+  const authorNode = buildAuthorNode();
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      authorNode,
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        name: guidesData.site.brandName,
+        url: `${SITE_URL}/`,
+        inLanguage: 'vi',
+        publisher: { '@id': authorNode['@id'] },
+      },
+      {
+        '@type': 'CollectionPage',
+        '@id': `${SITE_URL}/#webpage`,
+        url: `${SITE_URL}/`,
+        name: home.title,
+        description: home.description,
+        inLanguage: 'vi',
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        author: { '@id': authorNode['@id'] },
+      },
+      {
+        '@type': 'WebApplication',
+        '@id': `${SITE_URL}/#app`,
+        name: home.appName,
+        url: `${SITE_URL}/`,
+        description: home.appDescription,
+        applicationCategory: 'EducationalApplication',
+        operatingSystem: 'All',
+        browserRequirements:
+          'Trình duyệt hiện đại hỗ trợ JavaScript và WebAssembly',
+        inLanguage: 'vi',
+        isAccessibleForFree: true,
+        license: `${SITE_URL}/LICENSE.txt`,
+        author: { '@id': authorNode['@id'] },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'VND',
+        },
+      },
+    ],
+  };
+}
+
+function buildToolJsonLd(tool) {
+  const authorNode = buildAuthorNode();
+  const toolUrl = `${SITE_URL}/${tool.slug}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      authorNode,
+      {
+        '@type': 'WebApplication',
+        '@id': `${toolUrl}#app`,
+        name: tool.appName,
+        url: toolUrl,
+        description: tool.description,
+        applicationCategory: 'EducationalApplication',
+        operatingSystem: 'All',
+        browserRequirements:
+          'Trình duyệt hiện đại hỗ trợ JavaScript và WebAssembly',
+        inLanguage: 'vi',
+        isAccessibleForFree: true,
+        license: `${SITE_URL}/LICENSE.txt`,
+        author: { '@id': authorNode['@id'] },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'VND',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: guidesData.site.brandName,
+            item: `${SITE_URL}/`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: tool.breadcrumbName,
+            item: toolUrl,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+function buildPrerenderedToolGridHtml() {
+  const cards = guidesData.tools
+    .map(
+      (tool) => `
+          <div class="tool-tile">
+            <a href="/${tool.slug}" class="tool-card block bg-gray-800 rounded-xl p-4 cursor-pointer flex flex-col items-center justify-center text-center no-underline hover:shadow-lg transition duration-200">
+              <i class="ph ${tool.icon} text-4xl mb-3 text-indigo-400" aria-hidden="true"></i>
+              <h3 class="font-semibold text-white">${escapeHtmlText(tool.cardName)}</h3>
+              <p class="text-xs text-gray-300 mt-1 px-2">${escapeHtmlText(tool.cardSubtitle)}</p>
+            </a>
+          </div>`
+    )
+    .join('');
+
+  return `
+      <div class="category-group col-span-full is-cat-popular-tools" data-prerendered="true">
+        <h2 class="category-heading m-0">
+          <button class="category-header" type="button">
+            <span>${escapeHtmlText(guidesData.home.categoryHeading)}</span>
+            <i data-lucide="chevron-down" class="category-chevron w-5 h-5 text-gray-400 transition-transform duration-300" aria-hidden="true"></i>
+          </button>
+        </h2>
+        <div class="category-tools grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+          ${cards}
+        </div>
+      </div>`;
+}
+
+function buildTeacherGuideSectionHtml(tool) {
+  const scenariosHtml = tool.scenarios
+    .map((item) => `<li>${escapeHtmlText(item)}</li>`)
+    .join('');
+  const stepsHtml = tool.steps
+    .map((item) => `<li>${escapeHtmlText(item)}</li>`)
+    .join('');
+  const faqsHtml = tool.faqs
+    .map(
+      (faq) => `
+        <details class="rounded-lg border border-gray-700 bg-gray-900/70 p-4">
+          <summary class="cursor-pointer font-semibold text-white text-sm leading-relaxed">
+            ${escapeHtmlText(faq.q)}
+          </summary>
+          <p class="mt-2.5 text-sm text-gray-300 leading-relaxed">
+            ${escapeHtmlText(faq.a)}
+          </p>
+        </details>`
+    )
+    .join('');
+  const relatedHtml = tool.related
+    .map((slug) => toolsBySlug.get(slug))
+    .filter(Boolean)
+    .map(
+      (rel) => `
+        <a
+          href="/${rel.slug}"
+          class="block rounded-xl border border-gray-700 bg-gray-900/80 p-4 hover:border-indigo-400 hover:bg-gray-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+        >
+          <span class="block font-semibold text-white text-sm mb-1">${escapeHtmlText(rel.cardName)}</span>
+          <span class="block text-xs text-gray-300 leading-relaxed">${escapeHtmlText(rel.cardSubtitle)}</span>
+        </a>`
+    )
+    .join('');
+
+  return `
+      <section
+        id="huong-dan-cong-cu"
+        data-teacher-guide="true"
+        aria-labelledby="tool-guide-heading"
+        class="mt-10 max-w-2xl w-full bg-gray-800/90 border border-gray-700 rounded-xl p-6 md:p-8 text-gray-200 space-y-6"
+      >
+        <div>
+          <h2 id="tool-guide-heading" class="text-lg font-bold text-white mb-3">
+            Khi nào thầy/cô hay dùng ${escapeHtmlText(tool.cardName)}?
+          </h2>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-gray-300 leading-relaxed">
+            ${scenariosHtml}
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-bold text-white mb-3">
+            3 bước thực hiện &amp; lưu ý kỹ thuật
+          </h2>
+          <ol class="list-decimal pl-5 space-y-1.5 text-sm text-gray-300 leading-relaxed">
+            ${stepsHtml}
+          </ol>
+          <p class="mt-3 rounded-lg border border-emerald-800/80 bg-emerald-950/60 px-4 py-3 text-xs sm:text-sm text-emerald-100 leading-relaxed">
+            <strong>Kỹ thuật cục bộ:</strong> ${escapeHtmlText(tool.techNote)}
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-bold text-white mb-3">
+            Câu hỏi thường gặp
+          </h2>
+          <div class="space-y-2.5">
+            ${faqsHtml}
+          </div>
+        </div>
+
+        <nav aria-label="Công cụ PDF liên quan" class="pt-4 border-t border-gray-700">
+          <h2 class="text-base font-bold text-white mb-3">
+            Công cụ PDF liên quan
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${relatedHtml}
+          </div>
+        </nav>
+      </section>`;
+}
 
 const allFiles = walkFiles(distDir);
 for (const file of allFiles) {
@@ -267,107 +615,148 @@ for (const file of allFiles) {
 
   document.documentElement.lang = 'vi';
 
-  if (pageName !== 'index' && pageName !== '404') {
+  // Ensure manifest is linked on every page
+  setOrCreateLink(document, 'manifest', '/site.webmanifest');
+
+  // Remove ALL upstream canonical, keywords, OG, Twitter, and JSON-LD tags cleanly
+  document.querySelectorAll('link[rel="canonical"]').forEach((el) => el.remove());
+  document.querySelectorAll('meta[name="keywords"]').forEach((el) => el.remove());
+  document
+    .querySelectorAll('script[type="application/ld+json"]')
+    .forEach((el) => el.remove());
+  document
+    .querySelectorAll('meta[property^="og:"], meta[name^="twitter:"]')
+    .forEach((el) => el.remove());
+
+  if (pageName === '404') {
+    setOrCreateMeta(document, 'name', 'robots', 'noindex, nofollow');
+    setOrCreateMeta(document, 'name', 'author', guidesData.site.authorMeta);
+    fs.writeFileSync(file, dom.serialize(), 'utf8');
+    continue;
+  }
+
+  const isHome = pageName === 'index';
+  const toolMeta = isHome ? null : toolsBySlug.get(pageName);
+  if (!isHome && !toolMeta) {
+    console.error(
+      `[build-thayquansi] FAIL: Missing SEO metadata entry for "${pageName}" in teacher-tool-guides.vi.json.`
+    );
+    process.exit(1);
+  }
+
+  if (isHome) {
+    const toolGrid = document.getElementById('tool-grid');
+    if (toolGrid) {
+      toolGrid.innerHTML = buildPrerenderedToolGridHtml();
+    }
+  } else {
     applyServerTranslations(document, viResources);
     processPage(document, pageName, {
       translate: (id) =>
         typeof viContent[id] === 'string' ? viContent[id] : null,
     });
 
-    // Remove all upstream SEO/marketing/Related/FAQ/Specific-Size sections statically
+    // Remove ALL upstream marketing/Related/FAQ/Specific-Size sections statically
     document.querySelectorAll('section').forEach((section) => {
       section.remove();
     });
-  }
 
-  // Enforce <meta name="robots" content="noindex, nofollow" />
-  let robotsMeta = document.querySelector('meta[name="robots"]');
-  if (!robotsMeta) {
-    robotsMeta = document.createElement('meta');
-    robotsMeta.setAttribute('name', 'robots');
-    document.head.appendChild(robotsMeta);
-  }
-  robotsMeta.setAttribute('content', 'noindex, nofollow');
-
-  // Strip upstream bentopdf.com canonical, OG, Twitter, and JSON-LD metadata
-  document.querySelectorAll('link[rel="canonical"]').forEach((link) => {
-    const href = link.getAttribute('href') || '';
-    if (/bentopdf\.com/i.test(href)) {
-      link.remove();
-    }
-  });
-
-  document
-    .querySelectorAll('script[type="application/ld+json"]')
-    .forEach((script) => {
-      const txt = script.textContent || '';
-      if (/bentopdf/i.test(txt)) {
-        script.remove();
+    // Convert #back-to-tools <button> into semantic <a href="/"> while keeping id & classes
+    const backBtn = document.getElementById('back-to-tools');
+    if (backBtn && backBtn.tagName === 'BUTTON') {
+      const backLink = document.createElement('a');
+      backLink.id = 'back-to-tools';
+      backLink.setAttribute('href', '/');
+      if (backBtn.className) {
+        backLink.className = `${backBtn.className} inline-flex no-underline`;
       }
-    });
-
-  document.querySelectorAll('meta').forEach((meta) => {
-    const prop = (meta.getAttribute('property') || '').toLowerCase();
-    const name = (meta.getAttribute('name') || '').toLowerCase();
-    const content = meta.getAttribute('content') || '';
-
-    if (
-      /bentopdf\.com/i.test(content) ||
-      /@bentopdf/i.test(content) ||
-      prop === 'og:image' ||
-      name === 'twitter:image' ||
-      name === 'twitter:site' ||
-      name === 'twitter:creator'
-    ) {
-      meta.remove();
-      return;
+      backLink.innerHTML = backBtn.innerHTML;
+      backBtn.replaceWith(backLink);
     }
 
-    if (prop === 'og:site_name') {
-      meta.setAttribute('content', 'Tiện ích PDF 0đ');
-      return;
+    // Append bespoke Vietnamese teacher guide + cross-links inside <main>
+    const mainEl = document.querySelector('main');
+    if (mainEl) {
+      mainEl.insertAdjacentHTML('beforeend', buildTeacherGuideSectionHtml(toolMeta));
     }
-    if (name === 'author') {
-      meta.setAttribute('content', 'Tiện ích PDF 0đ — thayquansi.id.vn');
-      return;
-    }
-    if (
-      name === 'title' ||
-      prop === 'og:title' ||
-      name === 'twitter:title' ||
-      name === 'description' ||
-      prop === 'og:description' ||
-      name === 'twitter:description'
-    ) {
-      if (
-        pageName === 'image-to-pdf' &&
-        (name === 'description' ||
-          prop === 'og:description' ||
-          name === 'twitter:description')
-      ) {
-        meta.setAttribute('content', IMAGE_TO_PDF_DESCRIPTION);
-      } else {
-        meta.setAttribute('content', replaceBrandSuffix(content));
-      }
-    }
-  });
-
-  if (document.title) {
-    document.title = replaceBrandSuffix(document.title);
   }
+
+  const pageTitle = isHome ? guidesData.home.title : toolMeta.title;
+  const pageDesc = isHome ? guidesData.home.description : toolMeta.description;
+  const appleTitle = isHome ? guidesData.home.appleTitle : toolMeta.appleTitle;
+  const canonicalUrl = isHome ? `${SITE_URL}/` : `${SITE_URL}/${toolMeta.slug}`;
+
+  document.title = pageTitle;
+  setOrCreateMeta(document, 'name', 'title', pageTitle);
+  setOrCreateMeta(document, 'name', 'description', pageDesc);
+  setOrCreateMeta(document, 'name', 'author', guidesData.site.authorMeta);
+  setOrCreateMeta(document, 'name', 'apple-mobile-web-app-title', appleTitle);
+  setOrCreateMeta(
+    document,
+    'name',
+    'robots',
+    ALLOW_INDEXING ? 'index, follow' : 'noindex, nofollow'
+  );
+  setOrCreateLink(document, 'canonical', canonicalUrl);
+
+  // Open Graph & Twitter metadata (auto-enables image card only when og-pdf-tools.png exists)
+  setOrCreateMeta(document, 'property', 'og:type', 'website');
+  setOrCreateMeta(document, 'property', 'og:locale', 'vi_VN');
+  setOrCreateMeta(
+    document,
+    'property',
+    'og:site_name',
+    guidesData.site.brandName
+  );
+  setOrCreateMeta(document, 'property', 'og:url', canonicalUrl);
+  setOrCreateMeta(document, 'property', 'og:title', pageTitle);
+  setOrCreateMeta(document, 'property', 'og:description', pageDesc);
+
+  setOrCreateMeta(
+    document,
+    'name',
+    'twitter:card',
+    hasOgImage ? 'summary_large_image' : 'summary'
+  );
+  setOrCreateMeta(document, 'name', 'twitter:title', pageTitle);
+  setOrCreateMeta(document, 'name', 'twitter:description', pageDesc);
+
+  if (hasOgImage) {
+    setOrCreateMeta(document, 'property', 'og:image', ogImageUrl);
+    setOrCreateMeta(document, 'property', 'og:image:width', '1200');
+    setOrCreateMeta(document, 'property', 'og:image:height', '630');
+    setOrCreateMeta(
+      document,
+      'property',
+      'og:image:alt',
+      guidesData.site.ogImageAlt
+    );
+    setOrCreateMeta(document, 'name', 'twitter:image', ogImageUrl);
+  }
+
+  // Inject clean structured data (WebApplication + Person [+ BreadcrumbList])
+  const jsonLdScript = document.createElement('script');
+  jsonLdScript.setAttribute('type', 'application/ld+json');
+  jsonLdScript.textContent = serializeJsonLd(
+    isHome ? buildHomeJsonLd() : buildToolJsonLd(toolMeta)
+  );
+  document.head.appendChild(jsonLdScript);
 
   fs.writeFileSync(file, dom.serialize(), 'utf8');
 }
 
 console.log(
-  '[build-thayquansi] 4/5 Auditing sizes, WASM, external CDN leaks & dead internal links...'
+  '[build-thayquansi] 4/5 Auditing sizes, WASM, CDN leaks, clean URLs & SEO gates...'
 );
 let totalBytes = 0;
 const oversized = [];
 const largest = [];
 const forbiddenMatches = [];
 const deadInternalLinks = [];
+const htmlExtInternalLinks = [];
+const seoViolations = [];
 const pageTitles = new Map();
+const pageDescriptions = new Map();
 
 const FORBIDDEN_PATTERNS = [
   /cdn\.jsdelivr\.net/i,
@@ -389,7 +778,7 @@ for (const file of finalFiles) {
   if (stat.size > MAX_CLOUDFLARE_FILE_BYTES) {
     oversized.push({ rel, mb: (stat.size / 1048576).toFixed(2) });
   }
-  if (/\.(html|js|mjs|css|json|svg|txt|webmanifest)$/i.test(file)) {
+  if (/\.(html|js|mjs|css|json|svg|txt|webmanifest|xml)$/i.test(file)) {
     const content = fs.readFileSync(file, 'utf8');
     for (const pat of FORBIDDEN_PATTERNS) {
       if (pat.test(content)) {
@@ -401,9 +790,96 @@ for (const file of finalFiles) {
     const html = fs.readFileSync(file, 'utf8');
     const dom = new JSDOM(html);
     const { document } = dom.window;
+    const is404 = rel === '404.html';
     const title = (document.title || '').trim();
     if (!pageTitles.has(title)) pageTitles.set(title, []);
     pageTitles.get(title).push(rel);
+
+    const desc = (
+      document
+        .querySelector('meta[name="description"]')
+        ?.getAttribute('content') || ''
+    ).trim();
+    if (!desc) {
+      seoViolations.push(`${rel}: missing meta description`);
+    } else {
+      if (!pageDescriptions.has(desc)) pageDescriptions.set(desc, []);
+      pageDescriptions.get(desc).push(rel);
+    }
+
+    if (!document.querySelector('link[rel="manifest"]')) {
+      seoViolations.push(`${rel}: missing <link rel="manifest">`);
+    }
+    if (document.querySelector('meta[name="keywords"]')) {
+      seoViolations.push(`${rel}: leftover <meta name="keywords">`);
+    }
+    if (document.querySelector('script[data-language-redirect]')) {
+      seoViolations.push(`${rel}: render-blocking language-redirect script present`);
+    }
+
+    const ogImg = document.querySelector('meta[property="og:image"]');
+    const ogImgW = document.querySelector('meta[property="og:image:width"]');
+    if (!ogImg && ogImgW) {
+      seoViolations.push(`${rel}: orphaned og:image:width without og:image`);
+    }
+
+    const robotsContent = (
+      document.querySelector('meta[name="robots"]')?.getAttribute('content') ||
+      ''
+    ).trim();
+    const expectedRobots =
+      is404 || !ALLOW_INDEXING ? 'noindex, nofollow' : 'index, follow';
+    if (robotsContent !== expectedRobots) {
+      seoViolations.push(
+        `${rel}: meta robots="${robotsContent}" expected "${expectedRobots}"`
+      );
+    }
+
+    const canon = document
+      .querySelector('link[rel="canonical"]')
+      ?.getAttribute('href');
+    const ldScripts = [
+      ...document.querySelectorAll('script[type="application/ld+json"]'),
+    ];
+    if (is404) {
+      if (canon) seoViolations.push(`${rel}: 404 must not have canonical`);
+      if (ldScripts.length > 0)
+        seoViolations.push(`${rel}: 404 must not have JSON-LD`);
+    } else {
+      if (!canon || !canon.startsWith(SITE_URL) || /\.html$/i.test(canon)) {
+        seoViolations.push(`${rel}: invalid canonical "${canon || ''}"`);
+      }
+      if (ldScripts.length !== 1) {
+        seoViolations.push(
+          `${rel}: expected 1 JSON-LD script, found ${ldScripts.length}`
+        );
+      } else {
+        const rawLd = ldScripts[0].textContent || '';
+        if (/"HowTo"|bentopdf\.com/i.test(rawLd)) {
+          seoViolations.push(`${rel}: forbidden HowTo or bentopdf.com in JSON-LD`);
+        }
+        try {
+          JSON.parse(rawLd);
+        } catch (err) {
+          seoViolations.push(`${rel}: invalid JSON-LD (${err.message})`);
+        }
+      }
+    }
+
+    if (rel === 'index.html') {
+      const gridLinks = new Set(
+        [...document.querySelectorAll('#tool-grid a[href]')].map((a) =>
+          a.getAttribute('href')
+        )
+      );
+      for (const tool of guidesData.tools) {
+        if (!gridLinks.has(`/${tool.slug}`)) {
+          seoViolations.push(
+            `index.html: missing static tool link "/${tool.slug}" in #tool-grid`
+          );
+        }
+      }
+    }
 
     document.querySelectorAll('a[href]').forEach((a) => {
       const href = (a.getAttribute('href') || '').trim();
@@ -415,6 +891,9 @@ for (const file of finalFiles) {
         return;
       }
       const cleanPath = href.split('#')[0].split('?')[0];
+      if (/\.html$/i.test(cleanPath)) {
+        htmlExtInternalLinks.push({ from: rel, href });
+      }
       if (!cleanPath || cleanPath === '/') {
         if (!fs.existsSync(path.join(distDir, 'index.html'))) {
           deadInternalLinks.push({ from: rel, href });
@@ -422,16 +901,58 @@ for (const file of finalFiles) {
         return;
       }
       const targetRel = cleanPath.replace(/^\/+/, '');
-      const targetFull = path.join(distDir, targetRel);
-      if (!fs.existsSync(targetFull)) {
+      const directFull = path.join(distDir, targetRel);
+      const htmlFull = path.join(distDir, `${targetRel}.html`);
+      if (!fs.existsSync(directFull) && !fs.existsSync(htmlFull)) {
         deadInternalLinks.push({ from: rel, href });
       }
     });
   }
 }
 
+// Verify indexing gate consistency across robots.txt, sitemap.xml & _headers
+const builtRobots = fs.readFileSync(path.join(distDir, 'robots.txt'), 'utf8');
+const builtHeaders = fs.readFileSync(path.join(distDir, '_headers'), 'utf8');
+const hasSitemap = fs.existsSync(sitemapPath);
+if (ALLOW_INDEXING) {
+  if (!builtRobots.includes('Allow: /') || !builtRobots.includes('Sitemap:')) {
+    seoViolations.push('ALLOW_INDEXING=true: robots.txt missing Allow/Sitemap');
+  }
+  if (!hasSitemap) {
+    seoViolations.push('ALLOW_INDEXING=true: dist/sitemap.xml is missing');
+  } else {
+    const sm = fs.readFileSync(sitemapPath, 'utf8');
+    const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    if (locs.length !== 11) {
+      seoViolations.push(
+        `ALLOW_INDEXING=true: sitemap.xml expected 11 URLs, found ${locs.length}`
+      );
+    }
+    if (locs.some((u) => /\.html$|\/404|LICENSE/i.test(u))) {
+      seoViolations.push('ALLOW_INDEXING=true: sitemap.xml contains invalid URL');
+    }
+  }
+  const rootHeaderBlock = builtHeaders.split('\n\n')[0];
+  if (/X-Robots-Tag:\s*noindex/i.test(rootHeaderBlock)) {
+    seoViolations.push('ALLOW_INDEXING=true: root /* still sets X-Robots-Tag noindex');
+  }
+} else {
+  if (!builtRobots.includes('Disallow: /')) {
+    seoViolations.push('ALLOW_INDEXING=false: robots.txt must Disallow: /');
+  }
+  if (hasSitemap) {
+    seoViolations.push('ALLOW_INDEXING=false: dist/sitemap.xml must not exist');
+  }
+  const rootHeaderBlock = builtHeaders.split('\n\n')[0];
+  if (!/X-Robots-Tag:\s*noindex,\s*nofollow/i.test(rootHeaderBlock)) {
+    seoViolations.push('ALLOW_INDEXING=false: root /* missing X-Robots-Tag noindex, nofollow');
+  }
+}
+
 largest.sort((a, b) => b.bytes - a.bytes);
 console.log('[build-thayquansi] 5/5 Audit summary:');
+console.log(`  ALLOW_INDEXING: ${ALLOW_INDEXING}`);
+console.log(`  OG image bundled: ${hasOgImage}`);
 console.log(`  Total files in dist/: ${finalFiles.length}`);
 console.log(`  Total dist/ size: ${(totalBytes / 1048576).toFixed(2)} MiB`);
 console.log('  Top 8 largest files:');
@@ -479,6 +1000,14 @@ if (deadInternalLinks.length > 0) {
   failed = true;
 }
 
+if (htmlExtInternalLinks.length > 0) {
+  console.error(
+    'FAIL: Internal links using .html extension found (use extensionless clean URLs):',
+    htmlExtInternalLinks
+  );
+  failed = true;
+}
+
 const duplicateTitles = [...pageTitles.entries()].filter(
   ([, files]) => files.length > 1
 );
@@ -487,9 +1016,25 @@ if (duplicateTitles.length > 0) {
   failed = true;
 }
 
+const duplicateDescs = [...pageDescriptions.entries()].filter(
+  ([, files]) => files.length > 1
+);
+if (duplicateDescs.length > 0) {
+  console.error(
+    'FAIL: Duplicate <meta name="description"> across dist/*.html:',
+    duplicateDescs
+  );
+  failed = true;
+}
+
+if (seoViolations.length > 0) {
+  console.error('FAIL: SEO/Indexing gate violations:', seoViolations);
+  failed = true;
+}
+
 if (failed) {
   process.exit(1);
 }
 console.log(
-  '[build-thayquansi] SUCCESS: Slim air-gapped build passed all size, WASM, CDN, link & title checks.'
+  `[build-thayquansi] SUCCESS: Slim air-gapped build passed all size, WASM, CDN, clean-URL & SEO checks (ALLOW_INDEXING=${ALLOW_INDEXING}).`
 );

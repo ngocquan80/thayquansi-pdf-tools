@@ -1,6 +1,6 @@
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { t, trText, onPageReady } from '../i18n/i18n';
-import { createIcons, icons } from 'lucide';
+import { createIcons, icons } from '../utils/lucide-icons.js';
 import * as pdfjsLib from 'pdfjs-dist';
 import {
   downloadFile,

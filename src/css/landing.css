@@ -1216,7 +1216,12 @@ body.lp ::selection {
   margin-top: 0;
 }
 
+.lp .category-heading {
+  margin: 0;
+}
+
 .lp .category-header {
+  width: 100%;
   justify-content: flex-start;
   gap: 14px;
   margin: 0 0 22px;
@@ -1277,6 +1282,13 @@ body.lp ::selection {
   .lp #tool-grid:not(.compact-mode) .category-tools,
   .lp #tool-grid:not(.compact-mode) #search-results {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .lp #tool-grid:not(.compact-mode) .category-tools,
+  .lp #tool-grid:not(.compact-mode) #search-results {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 

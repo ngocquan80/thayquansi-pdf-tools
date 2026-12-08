@@ -18,7 +18,7 @@ import {
 } from '../utils/wasm-provider.js';
 import { t, trText, onPageReady } from '../i18n/i18n';
 
-import { createIcons, icons } from 'lucide';
+import { createIcons, icons } from '../utils/lucide-icons.js';
 import * as pdfjsLib from 'pdfjs-dist';
 import Sortable from 'sortablejs';
 import type { MergeJob, MergeFile, MergeMessage, MergeResponse } from '@/types';
@@ -49,9 +49,15 @@ const mergeState: MergeState = {
   mergeSuccess: false,
 };
 
-const mergeWorker = new Worker(
-  import.meta.env.BASE_URL + 'workers/merge.worker.js'
-);
+let mergeWorker: Worker | null = null;
+function getMergeWorker(): Worker {
+  if (!mergeWorker) {
+    mergeWorker = new Worker(
+      import.meta.env.BASE_URL + 'workers/merge.worker.js'
+    );
+  }
+  return mergeWorker;
+}
 
 function initializeFileListSortable() {
   const fileList = document.getElementById('file-list');
@@ -427,12 +433,13 @@ export async function merge() {
       removeDuplicateFonts: removeDuplicateFontsCheckbox?.checked ?? false,
     };
 
-    mergeWorker.postMessage(
+    const worker = getMergeWorker();
+    worker.postMessage(
       message,
       filesToMerge.map((f) => f.data)
     );
 
-    mergeWorker.onmessage = (e: MessageEvent<MergeResponse>) => {
+    worker.onmessage = (e: MessageEvent<MergeResponse>) => {
       hideLoader();
       if (e.data.status === 'success') {
         const blob = new Blob([e.data.pdfBytes], { type: 'application/pdf' });
@@ -466,7 +473,7 @@ export async function merge() {
       }
     };
 
-    mergeWorker.onerror = (e) => {
+    worker.onerror = (e) => {
       hideLoader();
       console.error('Worker error:', e);
       showAlert(t('common.error'), t('tools:mergePdf.alert.workerError'));

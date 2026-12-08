@@ -2,7 +2,7 @@ import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { downloadFile, formatBytes } from '../utils/helpers.js';
 import { deduplicateFileName } from '../utils/deduplicate-filename.js';
 import { state } from '../state.js';
-import { createIcons, icons } from 'lucide';
+import { createIcons, icons } from '../utils/lucide-icons.js';
 import {
   HYPER_PRESETS,
   HyperError,

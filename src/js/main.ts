@@ -1,17 +1,15 @@
 import './utils/map-upsert-polyfill.js';
-import './utils/setup-pdf-worker.js';
 import { categories } from './config/tools.js';
-import { dom, switchView, hideAlert } from './ui.js';
+import { dom, switchView, hideAlert } from './home-dom.js';
 import { ShortcutsManager } from './logic/shortcuts.js';
-import { createIcons, icons } from 'lucide';
+import { createIcons, icons } from './utils/lucide-icons.js';
 import '@phosphor-icons/web/regular';
-import * as pdfjsLib from 'pdfjs-dist';
 import '../css/styles.css';
 import {
   escapeHtml,
   formatShortcutDisplay,
   formatStars,
-} from './utils/helpers.js';
+} from './utils/format-helpers.js';
 import {
   initI18n,
   applyTranslations,
@@ -133,14 +131,7 @@ const init = async () => {
         (divider as HTMLElement).style.display = 'none';
       });
 
-      // Only update document.title on the homepage; preserve unique tool/404 page titles (WCAG 2.4.2)
-      if (dom.toolGrid) {
-        const brandName = __BRAND_NAME__ || 'Tiện ích PDF 0đ';
-        document.title = trText('{{brandName}} - {{title}}', {
-          brandName,
-          title: t('simpleMode.title'),
-        });
-      }
+      // Preserve static SEO <title> across homepage, tool pages, and 404 (WCAG 2.4.2)
 
       const toolsHeader = document.getElementById('tools-header');
       if (toolsHeader) {
@@ -620,6 +611,9 @@ const init = async () => {
         .replace(/^-|-$/g, '');
       categoryGroup.className = `category-group col-span-full is-cat-${categorySlug}`;
 
+      const heading = document.createElement('h2');
+      heading.className = 'category-heading m-0';
+
       const header = document.createElement('button');
       header.className = 'category-header';
       header.type = 'button';
@@ -634,6 +628,7 @@ const init = async () => {
         'category-chevron w-5 h-5 text-gray-400 transition-transform duration-300';
 
       header.append(title, chevron);
+      heading.appendChild(header);
 
       const toolsContainer = document.createElement('div');
       toolsContainer.className =
@@ -678,7 +673,7 @@ const init = async () => {
         toolsContainer.appendChild(createToolTile(tool));
       });
 
-      categoryGroup.append(header, toolsContainer);
+      categoryGroup.append(heading, toolsContainer);
 
       if (!isCollapsed) {
         toolsContainer.style.maxHeight = 'none';

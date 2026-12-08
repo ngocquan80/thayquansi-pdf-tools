@@ -1,5 +1,43 @@
 <footer class="mt-16 border-t border-gray-700 bg-gray-900/80 py-8" data-simple-footer="true">
-  <div class="container mx-auto px-4">
+  <div class="container mx-auto px-4 space-y-6">
+    <nav aria-label="Danh mục 10 tiện ích PDF 0đ" class="pb-5 border-b border-gray-800">
+      <p class="text-xs font-semibold uppercase tracking-wider text-gray-300 mb-3">
+        10 tiện ích PDF 0đ chạy cục bộ
+      </p>
+      <ul class="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+        <li>
+          <a href="{{baseUrl}}merge-pdf" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">Ghép PDF</a>
+        </li>
+        <li>
+          <a href="{{baseUrl}}split-pdf" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">Tách trang PDF</a>
+        </li>
+        <li>
+          <a href="{{baseUrl}}organize-pdf" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">Sắp xếp &amp; Xóa trang</a>
+        </li>
+        <li>
+          <a href="{{baseUrl}}rotate-pdf" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">Xoay trang PDF</a>
+        </li>
+        <li>
+          <a href="{{baseUrl}}image-to-pdf" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">Ảnh sang PDF</a>
+        </li>
+        <li>
+          <a href="{{baseUrl}}pdf-to-jpg" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">PDF sang Ảnh (JPG)</a>
+        </li>
+        <li>
+          <a href="{{baseUrl}}compress-pdf" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">Nén dung lượng PDF</a>
+        </li>
+        <li>
+          <a href="{{baseUrl}}page-numbers" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">Đánh số trang</a>
+        </li>
+        <li>
+          <a href="{{baseUrl}}n-up-pdf" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">In 2–4 trang lên 1 tờ A4</a>
+        </li>
+        <li>
+          <a href="{{baseUrl}}add-watermark" class="inline-flex items-center min-h-[44px] py-2 text-gray-200 hover:text-indigo-300 underline-offset-2 hover:underline">Chèn chữ chìm (Watermark)</a>
+        </li>
+      </ul>
+    </nav>
+
     <div class="flex items-start justify-between flex-wrap gap-6">
       <div class="max-w-3xl space-y-2">
         <div class="flex items-center gap-2.5">
@@ -15,6 +53,9 @@
         </div>
         <p id="footer-copyright" class="text-gray-300 text-sm leading-relaxed">
           {{#if footerText}}{{footerText}}{{else}}Phục vụ cộng đồng giáo viên Việt Nam hoàn toàn miễn phí 0đ. Không lưu trữ hay thu thập tệp tài liệu.{{/if}}
+        </p>
+        <p class="text-gray-300 text-xs leading-relaxed">
+          Biên tập &amp; Việt hóa bởi <strong>Thầy Nguyễn Ngọc Quân — Giáo viên Vật lí</strong> (Trường THPT Phước Kiển, TP.HCM).
         </p>
         <p class="text-gray-300 text-xs leading-relaxed">
           Xây dựng trên dự án mã nguồn mở <strong>BentoPDF</strong> (phiên bản
@@ -61,6 +102,20 @@
             class="inline-flex items-center min-h-[44px] py-2 text-indigo-300 hover:text-indigo-200 underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded"
           >
             Trang chủ thayquansi.id.vn
+          </a>
+          <a
+            href="https://thayquansi.id.vn/gioi-thieu/"
+            rel="noopener noreferrer"
+            class="inline-flex items-center min-h-[44px] py-2 text-indigo-300 hover:text-indigo-200 underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded"
+          >
+            Giới thiệu tác giả
+          </a>
+          <a
+            href="https://thayquansi.id.vn/contact/"
+            rel="noopener noreferrer"
+            class="inline-flex items-center min-h-[44px] py-2 text-indigo-300 hover:text-indigo-200 underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded"
+          >
+            Góp ý &amp; báo lỗi
           </a>
         </div>
       </div>

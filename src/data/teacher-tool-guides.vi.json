@@ -1,0 +1,362 @@
+{
+  "site": {
+    "url": "https://pdf.thayquansi.id.vn",
+    "brandName": "Tiện ích PDF 0đ",
+    "ogImageFile": "og-pdf-tools.png",
+    "ogImageAlt": "Tiện ích PDF 0đ cho Giáo viên — Xử lý 100% trên trình duyệt tại pdf.thayquansi.id.vn",
+    "authorMeta": "Thầy Nguyễn Ngọc Quân — Giáo viên Vật lí (thayquansi.id.vn)",
+    "author": {
+      "id": "https://thayquansi.id.vn/#author",
+      "name": "Nguyễn Ngọc Quân",
+      "jobTitle": "Giáo viên Vật lí",
+      "url": "https://thayquansi.id.vn/gioi-thieu/",
+      "worksForName": "Trường THPT Phước Kiển",
+      "sameAs": [
+        "https://www.youtube.com/@thayquansi",
+        "https://www.facebook.com/anhemannam",
+        "https://github.com/ngocquan80"
+      ]
+    }
+  },
+  "home": {
+    "path": "/",
+    "title": "Tiện ích PDF 0đ cho Giáo viên | thayquansi.id.vn",
+    "description": "Bộ 10 công cụ ghép, tách, nén, xoay, in 2 trang/A4 và chèn chữ chìm PDF miễn phí 0đ cho giáo viên. Xử lý 100% trên trình duyệt, không gửi đề lên mạng.",
+    "appleTitle": "Tiện ích PDF 0đ",
+    "appName": "Tiện ích PDF 0đ cho Giáo viên",
+    "appDescription": "Bộ 10 tiện ích xử lý PDF miễn phí 0đ dành cho giáo viên Việt Nam, chạy hoàn toàn cục bộ trên trình duyệt bằng WebAssembly và JavaScript, không tải tệp lên máy chủ.",
+    "categoryHeading": "10 công cụ PDF thiết yếu cho Giáo viên"
+  },
+  "tools": [
+    {
+      "slug": "merge-pdf",
+      "icon": "ph-browsers",
+      "cardName": "Ghép PDF",
+      "cardSubtitle": "Nối nhiều tệp PDF thành 1 tệp duy nhất, kéo thả để xếp thứ tự trước khi ghép.",
+      "title": "Ghép file PDF miễn phí, giữ mục lục | PDF 0đ",
+      "description": "Nối nhiều đề thi, giáo án PDF thành một tệp duy nhất theo chế độ tệp hoặc từng trang, hỗ trợ kéo thả thứ tự và giữ bookmark ngay trong trình duyệt.",
+      "appleTitle": "Ghép PDF",
+      "breadcrumbName": "Ghép PDF",
+      "appName": "Ghép PDF miễn phí 0đ — Tiện ích PDF 0đ",
+      "scenarios": [
+        "Gộp đề kiểm tra, hướng dẫn chấm và ma trận đặc tả thành một tệp PDF hoàn chỉnh để gửi tổ chuyên môn.",
+        "Nối nhiều kế hoạch bài dạy (KHBD) theo chương thành một bộ hồ sơ học kỳ có sẵn mục lục bookmark.",
+        "Chọn lẻ từng trang từ nhiều đề tham khảo khác nhau để ghép thành phiếu ôn tập cho học sinh."
+      ],
+      "steps": [
+        "Bấm Chọn tệp từ máy hoặc kéo thả từ 2 tệp PDF trở lên vào khung làm việc.",
+        "Chọn Chế độ Tệp để kéo đổi thứ tự nguyên tệp (hoặc Chế độ Trang để chọn, sắp xếp từng trang lẻ).",
+        "Bấm Ghép PDF và lưu tệp kết quả trực tiếp về máy tính hoặc điện thoại."
+      ],
+      "techNote": "Công cụ xử lý ghép ngay trong trình duyệt bằng Web Worker và CoherentPDF WASM, hỗ trợ giữ mục lục bookmark, tùy chọn giữ nhãn trang gốc và xóa phông chữ trùng lặp để tệp đầu ra gọn nhẹ hơn.",
+      "faqs": [
+        {
+          "q": "Làm sao kiểm chứng đề thi không bị gửi lên máy chủ khi ghép?",
+          "a": "Thầy/cô nhấn F12 trên Chrome hoặc Edge, mở thẻ Network (Mạng) rồi mới chọn tệp PDF để ghép. Mọi bước đọc trang và xuất tệp đều diễn ra trong bộ nhớ máy, không phát sinh yêu cầu tải tệp ra mạng ngoài."
+        },
+        {
+          "q": "Có bị giới hạn số tệp hay số trang khi ghép không?",
+          "a": "Không có giới hạn nhân tạo hay gói trả phí. Tốc độ chỉ phụ thuộc RAM máy của thầy/cô; với tệp hàng trăm trang, Chế độ Tệp sẽ chạy nhanh và tiết kiệm bộ nhớ hơn Chế độ Trang."
+        }
+      ],
+      "related": ["split-pdf", "organize-pdf", "page-numbers", "compress-pdf"]
+    },
+    {
+      "slug": "split-pdf",
+      "icon": "ph-scissors",
+      "cardName": "Tách trang PDF",
+      "cardSubtitle": "Tách từng trang hoặc chọn khoảng trang (ví dụ 1–5) ra thành tệp PDF mới.",
+      "title": "Tách trang PDF theo khoảng & mục lục | PDF 0đ",
+      "description": "Cắt tách tệp PDF lớn theo khoảng trang, chẵn/lẻ, bookmark hoặc chia đều N trang mỗi tệp. Phù hợp tách đề kiểm tra ngay trên máy, không gửi tệp ra ngoài.",
+      "appleTitle": "Tách PDF",
+      "breadcrumbName": "Tách trang PDF",
+      "appName": "Tách trang PDF miễn phí 0đ — Tiện ích PDF 0đ",
+      "scenarios": [
+        "Tách riêng phần đề thi khỏi phần đáp án trong cùng một tệp tổng trước khi phát cho học sinh.",
+        "Cắt đúng 1 chương hoặc 1 bài học từ sách giáo khoa, đề cương ôn tập dày hàng trăm trang.",
+        "Chia đều bộ đề thi gồm nhiều mã đề (mỗi mã 4 trang) thành các tệp PDF riêng biệt trong một lần bấm."
+      ],
+      "steps": [
+        "Bấm Chọn tệp từ máy hoặc kéo thả 1 tệp PDF cần cắt trang vào khung.",
+        "Chọn chế độ tách phù hợp: nhập khoảng trang (ví dụ 1-4, 7), chọn trực quan, trang chẵn/lẻ, theo bookmark hoặc chia N trang mỗi tệp.",
+        "Bấm Tách PDF để tải về tệp PDF mới hoặc gói ZIP nếu xuất nhiều tệp."
+      ],
+      "techNote": "Hỗ trợ đủ 6 kiểu tách ngay trên trình duyệt, kiểm tra chặt cú pháp khoảng trang và xử lý đúng ranh giới trang khi tách theo mục lục (Bookmark).",
+      "faqs": [
+        {
+          "q": "Tôi muốn tách nhiều khoảng không liền nhau trong cùng một lần được không?",
+          "a": "Được. Thầy/cô nhập dạng 1-3, 6, 9-12 trong chế độ khoảng trang, công cụ sẽ trích xuất chính xác các trang đó theo đúng thứ tự yêu cầu."
+        },
+        {
+          "q": "Tách tệp PDF bằng điện thoại có bị mất nét chữ hay công thức toán không?",
+          "a": "Không. Công cụ cắt trực tiếp cấu trúc trang gốc của PDF nên văn bản, bảng biểu và công thức toán giữ nguyên độ sắc nét như tệp ban đầu."
+        }
+      ],
+      "related": ["merge-pdf", "organize-pdf", "pdf-to-jpg", "compress-pdf"]
+    },
+    {
+      "slug": "organize-pdf",
+      "icon": "ph-files",
+      "cardName": "Sắp xếp & Xóa trang",
+      "cardSubtitle": "Xem thu nhỏ từng trang để kéo đổi thứ tự, nhân đôi hoặc xóa trang thừa.",
+      "title": "Sắp xếp, nhân bản & xóa trang PDF 0đ | PDF 0đ",
+      "description": "Xem thu nhỏ từng trang PDF để kéo thả đổi thứ tự, nhập nhanh dãy trang, nhân bản phiếu bài tập hoặc xóa trang thừa trực tiếp trên trình duyệt.",
+      "appleTitle": "Sắp xếp PDF",
+      "breadcrumbName": "Sắp xếp & Xóa trang",
+      "appName": "Sắp xếp & Xóa trang PDF 0đ — Tiện ích PDF 0đ",
+      "scenarios": [
+        "Xóa nhanh các trang trắng hoặc trang bìa thừa phát sinh khi xuất PDF từ Word, PowerPoint hay máy scan.",
+        "Kéo thả sắp lại đúng thứ tự trang của bộ hồ sơ sổ sách, học bạ hoặc bài kiểm tra bị đảo lộn.",
+        "Nhân bản 1 trang phiếu học tập thành 2 hoặc 4 bản liên tiếp trước khi chuyển sang công cụ dồn trang lên tờ A4."
+      ],
+      "steps": [
+        "Bấm Chọn tệp từ máy để mở tài liệu PDF dưới dạng lưới ảnh thu nhỏ từng trang.",
+        "Kéo thả để đổi vị trí, bấm nút nhân bản hoặc xóa trên từng trang, hay nhập trực tiếp dãy số thứ tự mới.",
+        "Bấm Lưu thay đổi để tải tệp PDF đã sắp xếp hoàn chỉnh về máy."
+      ],
+      "techNote": "Chế độ nhập nhanh dãy trang cho phép vừa đảo thứ tự vừa nhân bản hoặc lược trang chỉ bằng một dòng số, hữu ích khi xử lý tài liệu dài trên cả máy tính và điện thoại.",
+      "faqs": [
+        {
+          "q": "Nếu tôi lỡ xóa nhầm một trang trong lúc sắp xếp thì tệp gốc có bị sửa không?",
+          "a": "Tệp gốc trên máy thầy/cô luôn được giữ nguyên vẹn. Công cụ chỉ tạo ra một bản PDF mới khi thầy/cô bấm lưu tải về."
+        },
+        {
+          "q": "Cần xoay trang bị ngược thì dùng công cụ này hay công cụ Xoay PDF?",
+          "a": "Công cụ này tập trung vào đổi thứ tự, nhân bản và xóa trang. Nếu có trang scan bị lật ngược hoặc nằm ngang, thầy/cô mở công cụ Xoay trang PDF ở danh sách liên quan bên dưới."
+        }
+      ],
+      "related": ["rotate-pdf", "merge-pdf", "n-up-pdf", "page-numbers"]
+    },
+    {
+      "slug": "rotate-pdf",
+      "icon": "ph-arrow-clockwise",
+      "cardName": "Xoay trang PDF",
+      "cardSubtitle": "Xoay các trang bị ngược hoặc nằm ngang theo góc 90°, 180°, 270°.",
+      "title": "Xoay trang PDF bị ngược 90°, 180° | PDF 0đ",
+      "description": "Chỉnh nhanh trang PDF scan bị ngược hoặc nằm ngang theo bước 90°, xoay từng trang lẻ hoặc hàng loạt ngay trên máy tính và điện thoại, miễn phí 0đ.",
+      "appleTitle": "Xoay PDF",
+      "breadcrumbName": "Xoay trang PDF",
+      "appName": "Xoay trang PDF miễn phí 0đ — Tiện ích PDF 0đ",
+      "scenarios": [
+        "Sửa nhanh các trang bài làm học sinh hoặc công văn scan bị đặt ngược đầu 180°.",
+        "Xoay riêng 1–2 trang bảng điểm, biểu đồ khổ ngang về đúng chiều dọc mà không ảnh hưởng các trang còn lại.",
+        "Xoay hàng loạt toàn bộ tài liệu chụp nghiêng 90° trước khi gửi nhóm lớp hoặc in ấn."
+      ],
+      "steps": [
+        "Bấm Chọn tệp từ máy hoặc kéo thả tệp PDF có trang bị lệch hướng.",
+        "Chọn xoay trái/phải 90° trên từng trang lẻ hoặc dùng nhóm nút xoay hàng loạt cho toàn bộ tệp.",
+        "Bấm áp dụng để lưu tệp PDF đã chỉnh đúng chiều hiển thị."
+      ],
+      "techNote": "Thuộc tính /Rotate của từng trang được chuẩn hóa đúng chuẩn modulo 360°, giúp tệp mở đúng chiều trên mọi phần mềm đọc PDF và máy in mà không làm giảm chất lượng chữ.",
+      "faqs": [
+        {
+          "q": "Xoay trang PDF có làm mờ chữ hoặc tăng dung lượng tệp không?",
+          "a": "Không. Thao tác xoay chỉ cập nhật góc hiển thị trong dữ liệu trang PDF, không nén lại ảnh hay làm vỡ nét văn bản."
+        },
+        {
+          "q": "Có thể xoay chỉ các trang bị ngược thay vì xoay cả tệp không?",
+          "a": "Có. Mỗi trang đều hiển thị bản xem trước kèm nút xoay riêng để thầy/cô chỉnh đúng những trang bị lệch."
+        }
+      ],
+      "related": ["organize-pdf", "image-to-pdf", "merge-pdf"]
+    },
+    {
+      "slug": "image-to-pdf",
+      "icon": "ph-images",
+      "cardName": "Ảnh sang PDF",
+      "cardSubtitle": "Ghép ảnh chụp JPG, PNG, WebP, BMP, GIF thành 1 tệp PDF gọn gàng.",
+      "title": "Ghép ảnh chụp JPG, PNG sang PDF 0đ | PDF 0đ",
+      "description": "Chuyển ảnh chụp bài làm, giáo án (JPG, PNG, WebP, BMP, GIF) thành tệp PDF gọn gàng, tự chỉnh hướng EXIF và nền trắng sạch. Xử lý 100% cục bộ.",
+      "appleTitle": "Ảnh sang PDF",
+      "breadcrumbName": "Ảnh sang PDF",
+      "appName": "Ghép ảnh sang PDF miễn phí 0đ — Tiện ích PDF 0đ",
+      "scenarios": [
+        "Gom nhiều ảnh chụp vở ghi, bài kiểm tra tự luận của học sinh thành 1 tệp PDF theo đúng thứ tự trang để chấm điểm.",
+        "Đóng gói ảnh chụp minh chứng hồ sơ chuyên môn, biên bản sinh hoạt tổ hoặc phiếu khảo sát để nộp trên hệ thống trường.",
+        "Chuyển các sơ đồ PNG, hình vẽ bài giảng từ điện thoại sang PDF khổ đồng đều để in phát trên lớp."
+      ],
+      "steps": [
+        "Bấm Chọn tệp từ máy và chọn một hoặc nhiều ảnh định dạng JPG, PNG, WebP, BMP hoặc GIF.",
+        "Kéo thả để sắp lại thứ tự các ảnh và chọn mức chất lượng đầu ra phù hợp nhu cầu xem hay in.",
+        "Bấm tạo PDF để xuất tệp hoàn chỉnh ngay trong trình duyệt."
+      ],
+      "techNote": "Công cụ kiểm tra định dạng ảnh thực bằng magic bytes, tự động chỉnh hướng xoay EXIF của ảnh chụp từ điện thoại và tô nền trắng #FFFFFF cho ảnh PNG/WebP trong suốt để không bị nền đen khi in.",
+      "faqs": [
+        {
+          "q": "Ảnh chụp dọc trên điện thoại có bị xoay ngang khi chuyển sang PDF không?",
+          "a": "Công cụ tự đọc và chuẩn hóa thông số hướng EXIF của ảnh chụp trước khi đóng gói vào PDF, kể cả khi chọn mức chất lượng cao."
+        },
+        {
+          "q": "Nếu tệp PDF tạo từ ảnh chụp hơi nặng để gửi Zalo thì làm thế nào?",
+          "a": "Thầy/cô có thể chọn mức nén ảnh vừa phải ngay trong bước tạo, hoặc đưa tệp vừa xuất qua công cụ Nén dung lượng PDF ở danh sách liên quan."
+        }
+      ],
+      "related": ["compress-pdf", "rotate-pdf", "organize-pdf", "merge-pdf"]
+    },
+    {
+      "slug": "pdf-to-jpg",
+      "icon": "ph-file-image",
+      "cardName": "PDF sang Ảnh (JPG)",
+      "cardSubtitle": "Xuất từng trang PDF thành ảnh JPG rõ nét để chèn vào Word, PowerPoint hoặc gửi Zalo.",
+      "title": "Chuyển PDF sang ảnh JPG rõ nét 0đ | PDF 0đ",
+      "description": "Xuất từng trang đề thi, tài liệu PDF thành ảnh JPG tùy chọn độ nét để chèn vào Word, PowerPoint hoặc gửi nhóm Zalo lớp. Không cần tải tệp lên máy chủ.",
+      "appleTitle": "PDF sang JPG",
+      "breadcrumbName": "PDF sang Ảnh (JPG)",
+      "appName": "Chuyển PDF sang ảnh JPG miễn phí 0đ — Tiện ích PDF 0đ",
+      "scenarios": [
+        "Xuất nhanh hình vẽ, đồ thị hoặc bảng biểu từ trang đề PDF sang ảnh JPG để dán trực tiếp vào slide PowerPoint hay bài Word.",
+        "Chuyển thông báo, thời khóa biểu PDF thành ảnh để gửi nhóm Zalo phụ huynh xem ngay không cần mở ứng dụng đọc PDF.",
+        "Lưu từng trang phiếu ôn tập thành ảnh riêng để đăng lên nhóm học tập của lớp."
+      ],
+      "steps": [
+        "Bấm Chọn tệp từ máy hoặc kéo thả 1 tệp PDF vào khung chuyển đổi.",
+        "Điều chỉnh thanh chất lượng hình ảnh JPG tùy theo mục đích trình chiếu hay gửi tin nhắn nhanh.",
+        "Bấm Chuyển sang JPG để tải ảnh từng trang (hoặc tệp ZIP nếu PDF có nhiều trang)."
+      ],
+      "techNote": "Mọi trang PDF được kết xuất trực tiếp trên canvas của trình duyệt qua PDF.js cục bộ (có sẵn bộ giải mã openjpeg.wasm cho PDF chứa ảnh JPEG2000), không cần internet sau khi đã mở trang.",
+      "faqs": [
+        {
+          "q": "Tệp PDF nhiều trang xuất ra sẽ tải từng ảnh lẻ hay gộp chung?",
+          "a": "Với tệp có nhiều trang, công cụ tự đóng gói toàn bộ ảnh JPG đánh số thứ tự vào một tệp ZIP để thầy/cô tải gọn một lần."
+        },
+        {
+          "q": "Chỉ cần chuyển 1–2 trang trong tệp PDF dày 50 trang thành ảnh thì nên làm thế nào?",
+          "a": "Thầy/cô dùng công cụ Tách trang PDF lấy riêng 1–2 trang đó trước, sau đó chuyển sang JPG sẽ nhanh hơn rất nhiều."
+        }
+      ],
+      "related": ["split-pdf", "image-to-pdf", "compress-pdf"]
+    },
+    {
+      "slug": "compress-pdf",
+      "icon": "ph-lightning",
+      "cardName": "Nén dung lượng PDF",
+      "cardSubtitle": "Giảm nhẹ dung lượng tệp PDF nặng để gửi nhanh qua Zalo, email hoặc hệ thống LMS.",
+      "title": "Nén PDF miễn phí không gửi lên mạng | PDF 0đ",
+      "description": "Giảm nhẹ dung lượng giáo án, đề thi và hồ sơ PDF để gửi nhanh qua Zalo, email hoặc LMS bằng WASM cục bộ. Không giới hạn lượt, giữ nguyên quyền riêng tư.",
+      "appleTitle": "Nén PDF",
+      "breadcrumbName": "Nén dung lượng PDF",
+      "appName": "Nén dung lượng PDF miễn phí 0đ — Tiện ích PDF 0đ",
+      "scenarios": [
+        "Giảm dung lượng giáo án, sáng kiến kinh nghiệm hoặc báo cáo có nhiều ảnh minh họa trước khi nộp lên cổng trực tuyến có giới hạn MB.",
+        "Làm gọn bộ đề cương ôn tập PDF để học sinh tải nhanh bằng 4G trên điện thoại qua Zalo hoặc LMS.",
+        "Nén hàng loạt nhiều tệp PDF hồ sơ lớp cùng lúc mà không sợ lộ thông tin học sinh lên máy chủ bên thứ ba."
+      ],
+      "steps": [
+        "Bấm Chọn tệp từ máy hoặc kéo thả một hay nhiều tệp PDF cần giảm dung lượng.",
+        "Chọn chế độ nén phù hợp giữa giữ sắc nét tối đa cho chữ/công thức hoặc ưu tiên dung lượng nhỏ nhất cho tài liệu scan.",
+        "Bấm Nén PDF, xem tỷ lệ giảm dung lượng thực tế rồi lưu tệp về máy."
+      ],
+      "techNote": "Toàn bộ quá trình nén chạy ngoại tuyến trong trình duyệt bằng bộ máy hyper-compress-wasm cục bộ. Tỷ lệ giảm dung lượng thực tế phụ thuộc lượng ảnh nhúng bên trong tệp gốc.",
+      "faqs": [
+        {
+          "q": "Vì sao có tệp PDF nén giảm mạnh còn có tệp chỉ giảm ít?",
+          "a": "PDF chứa nhiều ảnh chụp hoặc bản scan độ phân giải cao thường giảm dung lượng rất rõ; ngược lại, tệp thuần văn bản đã được nén sẵn từ Word sẽ ít dư địa giảm hơn."
+        },
+        {
+          "q": "Nén trên máy có bị giới hạn số lần mỗi ngày như một số trang web khác không?",
+          "a": "Không. Vì công cụ dùng trực tiếp CPU/RAM máy thầy/cô thay vì máy chủ đám mây nên hoàn toàn miễn phí 0đ và không giới hạn số lượt dùng."
+        }
+      ],
+      "related": ["merge-pdf", "image-to-pdf", "add-watermark", "n-up-pdf"]
+    },
+    {
+      "slug": "page-numbers",
+      "icon": "ph-list-numbers",
+      "cardName": "Đánh số trang",
+      "cardSubtitle": "Tự động chèn số trang (1, 2, 3… hoặc 1 / 10) vào góc hoặc chân trang PDF.",
+      "title": "Đánh số trang PDF tự động miễn phí | PDF 0đ",
+      "description": "Chèn số trang (1, 2, 3… hoặc 1 / 10) vào góc hay chân trang giáo án, KHBD, SKKN dạng PDF; tùy chỉnh cỡ chữ, vị trí và màu sắc ngay trên trình duyệt.",
+      "appleTitle": "Đánh số trang",
+      "breadcrumbName": "Đánh số trang",
+      "appName": "Đánh số trang PDF miễn phí 0đ — Tiện ích PDF 0đ",
+      "scenarios": [
+        "Đánh lại số trang thống nhất sau khi vừa ghép nhiều giáo án hoặc phụ lục từ các tệp Word/PDF khác nhau.",
+        "Chèn định dạng Trang 1 / 4 ở chân đề kiểm tra để học sinh dễ kiểm tra đủ số trang trước khi làm bài.",
+        "Đánh số trang gọn gàng cho hồ sơ dự thi, sáng kiến kinh nghiệm (SKKN) hoặc đề cương ôn thi cuối kỳ."
+      ],
+      "steps": [
+        "Bấm Chọn tệp từ máy để nạp tệp PDF cần đánh số trang.",
+        "Chọn vị trí đặt số (đầu trang hoặc chân trang; trái, giữa hoặc phải), kiểu hiển thị, cỡ chữ và màu mực.",
+        "Bấm chèn số trang và tải tệp PDF hoàn chỉnh về máy."
+      ],
+      "techNote": "Tọa độ vẽ số trang được chuẩn hóa theo kích thước thực (CropBox) và góc xoay /Rotate của từng trang, tránh tình trạng số trang bị nhảy lệch góc trên trang khổ ngang hoặc trang đã xoay.",
+      "faqs": [
+        {
+          "q": "Tôi có thể bỏ qua trang bìa hoặc bắt đầu đếm từ số khác 1 không?",
+          "a": "Thầy/cô có thể nhập phạm vi trang cần đánh số và số bắt đầu ngay trong bảng tùy chọn trước khi xuất tệp."
+        },
+        {
+          "q": "Định dạng 1 / N có giúp ích gì khi in đề thi không?",
+          "a": "Định dạng kèm tổng số trang (ví dụ Trang 1 / 4) giúp giám thị và học sinh nhận ra ngay nếu bản photo bị thiếu trang cuối."
+        }
+      ],
+      "related": ["merge-pdf", "add-watermark", "n-up-pdf", "organize-pdf"]
+    },
+    {
+      "slug": "n-up-pdf",
+      "icon": "ph-squares-four",
+      "cardName": "Ghép nhiều trang lên 1 tờ",
+      "cardSubtitle": "Dồn 2 hoặc 4 trang vào 1 tờ A4 để in đề kiểm tra và phiếu học tập tiết kiệm giấy.",
+      "title": "In 2, 4 trang PDF trên 1 tờ A4 miễn phí | PDF 0đ",
+      "description": "Dồn 2, 4, 9 hoặc 16 trang PDF lên 1 tờ A4 để in đề kiểm tra và phiếu học tập tiết kiệm giấy. Tự chọn hướng ngang/dọc, chạy cục bộ không gửi tệp lên mạng.",
+      "appleTitle": "In 2–4 trang A4",
+      "breadcrumbName": "Ghép nhiều trang lên 1 tờ",
+      "appName": "In nhiều trang PDF lên 1 tờ A4 (N-Up PDF) — Tiện ích PDF 0đ",
+      "scenarios": [
+        "Dồn 2 trang đề kiểm tra 15 phút hoặc phiếu học tập A5 lên chung 1 mặt giấy A4 ngang để cắt đôi phát cho học sinh, giảm một nửa chi phí photo.",
+        "Gộp 4 trang slide bài giảng hoặc sơ đồ ôn tập lên 1 tờ A4 làm tài liệu phát tay (handout) gọn gàng.",
+        "Chuẩn bị sẵn tệp PDF 2-up/4-up cố định bố cục trước khi gửi tiệm photo để tránh lỗi nhảy lề ở máy in ngoài."
+      ],
+      "steps": [
+        "Bấm Chọn tệp từ máy hoặc kéo thả tệp PDF đề thi, phiếu học tập cần dồn trang.",
+        "Chọn số trang trên mỗi tờ (2, 4, 9 hoặc 16), giữ khổ giấy A4 mặc định và chọn thêm viền phân cách nếu cần cắt giấy.",
+        "Bấm xử lý để xuất tệp PDF đã dàn trang sẵn sàng mang đi in."
+      ],
+      "techNote": "Công cụ đặt sẵn khổ A4 chuẩn in ấn Việt Nam, bảo toàn góc xoay /Rotate và vùng hiển thị CropBox. Ở chế độ hướng tự động, khi ghép 2 trang A4 dọc lên 1 tờ sẽ tự chuyển sang A4 ngang để chữ to và rõ nhất.",
+      "faqs": [
+        {
+          "q": "Muốn in 2 bản giống hệt nhau của đề 1 trang trên cùng 1 tờ A4 để cắt đôi thì làm sao?",
+          "a": "Thầy/cô mở công cụ Sắp xếp & Xóa trang để nhân bản trang đề thành 2 trang giống nhau trước, rồi nạp vào công cụ này chọn 2 trang/tờ A4."
+        },
+        {
+          "q": "Dùng công cụ này khác gì bấm Ctrl+P chọn 2 trang/tờ trên trình duyệt?",
+          "a": "Tệp PDF xuất ra có khổ A4 và đường viền cắt cố định, giữ nguyên bố cục khi gửi qua Zalo ra tiệm photo hoặc in trên máy tính khác không lo sai thiết lập máy in."
+        }
+      ],
+      "related": ["organize-pdf", "merge-pdf", "page-numbers", "add-watermark"]
+    },
+    {
+      "slug": "add-watermark",
+      "icon": "ph-drop",
+      "cardName": "Chèn chữ chìm (Watermark)",
+      "cardSubtitle": "Đóng dấu mờ tên trường, môn học bằng tiếng Việt hoặc chèn logo lên các trang PDF.",
+      "title": "Chèn chữ chìm PDF tiếng Việt có dấu 0đ | PDF 0đ",
+      "description": "Đóng dấu mờ tên trường, môn học nhiều dòng bằng tiếng Việt có dấu hoặc logo lên PDF, có tùy chọn khóa thành ảnh. Miễn phí 0đ, xử lý ngay trên máy thầy/cô.",
+      "appleTitle": "Chữ chìm PDF",
+      "breadcrumbName": "Chèn chữ chìm (Watermark)",
+      "appName": "Chèn chữ chìm PDF tiếng Việt có dấu 0đ — Tiện ích PDF 0đ",
+      "scenarios": [
+        "Đóng dấu mờ tên giáo viên, tổ bộ môn hoặc tên trường lên bộ đề cương ôn tập tự biên soạn trước khi chia sẻ cộng đồng.",
+        "Chèn dòng chữ Bản nháp hoặc Tài liệu lưu hành nội bộ xoay chéo qua từng trang để tránh nhầm bản chính thức.",
+        "Gắn logo trường học vào góc hoặc giữa trang tài liệu PDF mà không làm che chữ nội dung chính."
+      ],
+      "steps": [
+        "Bấm Chọn tệp từ máy để mở tệp PDF cần đóng dấu bản quyền hoặc dấu mờ.",
+        "Chọn chèn Văn bản (gõ tiếng Việt có dấu, có thể xuống nhiều dòng) hoặc Hình ảnh logo, chỉnh độ mờ, góc xoay và kiểu đặt đơn/lặp kín trang.",
+        "Bấm Áp dụng để xuất tệp PDF đã đóng dấu về máy."
+      ],
+      "techNote": "Hỗ trợ đầy đủ tiếng Việt có dấu nhiều dòng không lỗi phông chữ, đặt đơn giữa trang hoặc lặp kín (tile), đồng thời có tùy chọn khóa trang thành ảnh giúp hạn chế bóc tách chữ chìm hoặc sao chép đề.",
+      "faqs": [
+        {
+          "q": "Nên chỉnh độ mờ (Opacity) bao nhiêu để vừa rõ chữ chìm vừa dễ đọc khi in đen trắng?",
+          "a": "Mức độ mờ khoảng 15%–30% với màu xám trung tính hoặc xanh đậm giúp dấu mờ hiện rõ trên màn hình lẫn bản photo đen trắng mà không đè mất công thức."
+        },
+        {
+          "q": "Gõ tiếng Việt có dấu như Trường THPT Phước Kiển có bị lỗi mất dấu không?",
+          "a": "Không. Bản chỉnh sửa cho giáo viên Việt Nam đã xử lý riêng việc kết xuất văn bản tiếng Việt có dấu nhiều dòng và chuẩn hóa góc vẽ trên mọi chiều trang."
+        }
+      ],
+      "related": ["page-numbers", "compress-pdf", "n-up-pdf", "merge-pdf"]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import { decryptPdfBytes } from './pdf-decrypt.js';
 import { readFileAsArrayBuffer, getPDFDocument } from './helpers.js';
-import { createIcons, icons } from 'lucide';
+import { createIcons, icons } from './lucide-icons.js';
 import { PasswordResponses } from 'pdfjs-dist';
 import type { LoadedPdf } from '@/types';
 

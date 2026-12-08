@@ -12,9 +12,10 @@ export class ShortcutsManager {
   private static getToolId(tool: ToolEntry): string {
     if (tool.id) return tool.id;
     if (tool.href) {
-      // Extract filename without extension from href
-      const match = tool.href.match(/\/([^/]+)\.html$/);
-      return match ? match[1] : tool.href;
+      // Extract filename without extension from href (supports clean URLs and .html)
+      const clean = tool.href.replace(/\/+$/, '');
+      const segment = clean.split('/').pop() ?? clean;
+      return segment.replace(/\.html$/i, '') || tool.href;
     }
     return 'unknown';
   }

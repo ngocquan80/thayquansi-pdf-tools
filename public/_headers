@@ -2,7 +2,19 @@
   Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; frame-src 'self' blob:; frame-ancestors 'none'; form-action 'none'
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
-  Referrer-Policy: no-referrer
+  Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=(), usb=(), interest-cohort=()
   Cross-Origin-Resource-Policy: same-origin
   X-Robots-Tag: noindex, nofollow
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/pdfjs-viewer/wasm/*
+  Cache-Control: public, max-age=86400
+
+/*.wasm
+  Cache-Control: public, max-age=86400
+
+/coherentpdf.browser.min.js
+  Cache-Control: public, max-age=86400

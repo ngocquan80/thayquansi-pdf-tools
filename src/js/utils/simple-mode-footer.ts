@@ -19,6 +19,9 @@ if (__SIMPLE_MODE__) {
   ];
 
   document.querySelectorAll('section').forEach((section) => {
+    if (section.hasAttribute('data-teacher-guide')) {
+      return;
+    }
     const h2 = section.querySelector('h2');
     if (h2) {
       const heading = h2.textContent?.trim() || '';

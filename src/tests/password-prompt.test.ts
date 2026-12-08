@@ -20,6 +20,11 @@ vi.mock('lucide', () => ({
   icons: {},
 }));
 
+vi.mock('@/js/utils/lucide-icons.js', () => ({
+  createIcons: vi.fn(),
+  icons: {},
+}));
+
 vi.mock('pdfjs-dist', () => ({
   PasswordResponses: {
     NEED_PASSWORD: 1,

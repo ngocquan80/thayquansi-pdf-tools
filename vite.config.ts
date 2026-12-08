@@ -214,6 +214,31 @@ function createLanguageMiddleware(isDev: boolean): Connect.NextHandleFunction {
       }
     }
 
+    if (
+      pathname !== '/' &&
+      !pathname.includes('.') &&
+      !pathname.startsWith('/src/') &&
+      !pathname.startsWith('/assets/')
+    ) {
+      const cleanName = pathname.replace(/^\/+|\/+$/g, '');
+      if (cleanName && !cleanName.includes('/') && PAGES.has(cleanName)) {
+        if (isDev) {
+          const srcPath = resolve(__dirname, 'src/pages', `${cleanName}.html`);
+          req.url =
+            (fs.existsSync(srcPath)
+              ? `/src/pages/${cleanName}.html`
+              : `/${cleanName}.html`) + (queryString ? `?${queryString}` : '');
+        } else {
+          const distHtml = resolve(__dirname, 'dist', `${cleanName}.html`);
+          if (fs.existsSync(distHtml)) {
+            req.url =
+              `/${cleanName}.html` + (queryString ? `?${queryString}` : '');
+          }
+        }
+        return next();
+      }
+    }
+
     if (pathname === '/blog' || pathname === '/blog/') {
       req.url = '/blog/index.html' + (queryString ? `?${queryString}` : '');
       return next();
@@ -720,7 +745,9 @@ export default defineConfig(({ command }) => {
       }),
       languageRouterPlugin(),
       devPageTranslationsPlugin(),
-      languageRedirectPlugin(),
+      ...(process.env.THAYQUANSI_SLIM === 'true'
+        ? []
+        : [languageRedirectPlugin()]),
       flattenPagesPlugin(),
       rewriteHtmlPathsPlugin(),
       swPrecachePlugin(),

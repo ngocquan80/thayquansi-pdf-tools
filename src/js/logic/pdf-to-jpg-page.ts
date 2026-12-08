@@ -6,7 +6,7 @@ import {
   getPDFDocument,
   getCleanPdfFilename,
 } from '../utils/helpers.js';
-import { createIcons, icons } from 'lucide';
+import { createIcons, icons } from '../utils/lucide-icons.js';
 import JSZip from 'jszip';
 import * as pdfjsLib from 'pdfjs-dist';
 import { PDFPageProxy } from 'pdfjs-dist';

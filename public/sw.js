@@ -1,10 +1,10 @@
 /**
  * Tiện ích PDF 0đ (based on BentoPDF) Service Worker
  * Air-gapped same-origin offline caching for WASM files and static assets.
- * Version: 1.2.0
+ * Version: 1.3.0
  */
 
-const CACHE_VERSION = 'thayquansi-pdf-v2';
+const CACHE_VERSION = 'thayquansi-pdf-v3';
 const CACHE_NAME = `${CACHE_VERSION}-static`;
 
 const getBasePath = () => {
@@ -85,7 +85,14 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(networkFirstStrategy(event.request));
   } else if (shouldCache(url.pathname)) {
     event.respondWith(cacheFirstStrategy(event.request));
-  } else if (url.pathname.endsWith('.html') || url.pathname === '/') {
+  } else if (
+    (event.request.mode === 'navigate' &&
+      url.pathname !== '/LICENSE.txt' &&
+      url.pathname !== '/robots.txt' &&
+      url.pathname !== '/sitemap.xml') ||
+    url.pathname.endsWith('.html') ||
+    url.pathname === '/'
+  ) {
     event.respondWith(networkFirstStrategy(event.request));
   }
 });
