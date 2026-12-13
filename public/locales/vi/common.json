@@ -59,7 +59,7 @@
   "tools": {
     "title": "Bắt đầu với",
     "toolsLabel": "Công cụ",
-    "subtitle": "Nhấp vào một công cụ để mở trình tải tệp lên",
+    "subtitle": "Nhấp vào một công cụ để mở khung chọn tệp từ máy",
     "searchPlaceholder": "Tìm công cụ (ghép, tách, xoay, nén...)",
     "backToTools": "Quay lại danh sách công cụ",
     "firstLoadNotice": "Lần tải đầu tiên sẽ mất một chút thời gian vì chúng tôi đang tải xuống công cụ chuyển đổi. Sau đó, mọi lần tải sẽ ngay lập tức."
@@ -101,7 +101,7 @@
   },
   "howItWorks": {
     "title": "Cách thức hoạt động",
-    "step1Title": "Tải tệp lên",
+    "step1Title": "Chọn tệp từ máy",
     "step1": "Nhấp hoặc kéo tệp của bạn vào đây",
     "step2Title": "Xử lý",
     "step2": "Nhấp vào nút xử lý để bắt đầu",
@@ -260,7 +260,7 @@
       "Để trống hộp \"Trang\" để bao gồm tất cả các trang từ tệp đó."
     ],
     "pageModeInstructions": [
-      "Tất cả các trang từ PDF đã tải lên của bạn được hiển thị bên dưới.",
+      "Tất cả các trang từ các tệp PDF bạn đã chọn từ máy được hiển thị bên dưới.",
       "Chỉ cần kéo và thả các hình thu nhỏ trang riêng lẻ để tạo thứ tự chính xác bạn muốn cho tệp mới của mình."
     ],
     "mergePdfs": "Gộp PDF"
@@ -337,8 +337,8 @@
     "subtitle": "Chọn giấy phép phù hợp với nhu cầu của bạn."
   },
   "multiTool": {
-    "uploadPdfs": "Tải lên PDF",
-    "upload": "Tải lên",
+    "uploadPdfs": "Chọn tệp PDF từ máy",
+    "upload": "Chọn tệp từ máy",
     "addBlankPage": "Thêm trang trống",
     "edit": "Chỉnh sửa:",
     "undo": "Hoàn tác",

@@ -7,7 +7,7 @@
  * - Pre-renders 10 static tool cards on / with clean extensionless URLs (/<slug>)
  * - Supports ALLOW_INDEXING=true|false (default false: fail-closed 3-layer noindex for Gate 3 pilot)
  * - Auto-detects public/images/og-pdf-tools.png (clean summary fallback when absent; zero orphan width/height)
- * - Copies full AGPL-3.0 LICENSE to dist/LICENSE.txt and enforces STRICT_DEPLOY source repo URL
+ * - Copies full AGPL-3.0 LICENSE to dist/LICENSE.txt and CHANGES_THAYQUANSI.md to dist/CHANGES_THAYQUANSI.md, and enforces STRICT_DEPLOY source repo URL
  * - Fail-closed SEO & security audit: <= 25 MiB per file, 0 CDN leaks, 0 dead/.html internal links,
  *   unique titles/descriptions, valid canonical & WebApplication JSON-LD (0 HowTo), mode-matched indexing gates
  */
@@ -187,11 +187,15 @@ const hasOgImage = fs.existsSync(
 const ogImageUrl = `${SITE_URL}/images/${guidesData.site.ogImageFile}`;
 
 console.log(
-  `[build-thayquansi] 3/5 Writing LICENSE.txt, _headers, robots.txt, sitemap, manifest & enriching HTML (OG image=${hasOgImage})...`
+  `[build-thayquansi] 3/5 Writing LICENSE.txt, CHANGES_THAYQUANSI.md, _headers, robots.txt, sitemap, manifest & enriching HTML (OG image=${hasOgImage})...`
 );
 fs.copyFileSync(
   path.join(repoRoot, 'LICENSE'),
   path.join(distDir, 'LICENSE.txt')
+);
+fs.copyFileSync(
+  path.join(repoRoot, 'CHANGES_THAYQUANSI.md'),
+  path.join(distDir, 'CHANGES_THAYQUANSI.md')
 );
 
 const headerLines = [
@@ -230,6 +234,9 @@ if (ALLOW_INDEXING) {
     '  X-Robots-Tag: noindex, nofollow',
     '',
     '/LICENSE.txt',
+    '  X-Robots-Tag: noindex, nofollow',
+    '',
+    '/CHANGES_THAYQUANSI.md',
     '  X-Robots-Tag: noindex, nofollow'
   );
 }
@@ -931,13 +938,18 @@ if (ALLOW_INDEXING) {
         `ALLOW_INDEXING=true: sitemap.xml expected 11 URLs, found ${locs.length}`
       );
     }
-    if (locs.some((u) => /\.html$|\/404|LICENSE/i.test(u))) {
+    if (locs.some((u) => /\.html$|\/404|LICENSE|CHANGES_THAYQUANSI/i.test(u))) {
       seoViolations.push('ALLOW_INDEXING=true: sitemap.xml contains invalid URL');
     }
   }
   const rootHeaderBlock = builtHeaders.split('\n\n')[0];
   if (/X-Robots-Tag:\s*noindex/i.test(rootHeaderBlock)) {
     seoViolations.push('ALLOW_INDEXING=true: root /* still sets X-Robots-Tag noindex');
+  }
+  if (!/\/CHANGES_THAYQUANSI\.md\n  X-Robots-Tag: noindex, nofollow/.test(builtHeaders)) {
+    seoViolations.push(
+      'ALLOW_INDEXING=true: _headers missing X-Robots-Tag noindex, nofollow for /CHANGES_THAYQUANSI.md'
+    );
   }
 } else {
   if (!builtRobots.includes('Disallow: /')) {
@@ -999,6 +1011,7 @@ if (oversized.length > 0) {
 const requiredDistFiles = [
   '_headers',
   'LICENSE.txt',
+  'CHANGES_THAYQUANSI.md',
   'robots.txt',
   'site.webmanifest',
   'pdfjs-viewer/wasm/openjpeg.wasm',

@@ -18,3 +18,6 @@
 
 /coherentpdf.browser.min.js
   Cache-Control: public, max-age=86400
+
+/CHANGES_THAYQUANSI.md
+  X-Robots-Tag: noindex, nofollow

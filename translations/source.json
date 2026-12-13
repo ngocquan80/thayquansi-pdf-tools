@@ -587,16 +587,6 @@
     ],
     "pageCount": 1
   },
-  "03297bedf1fb": {
-    "text": "All pages from your uploaded PDFs are shown below.",
-    "tags": [
-      "li"
-    ],
-    "pages": [
-      "merge-pdf"
-    ],
-    "pageCount": 1
-  },
   "03488fc8a85c": {
     "text": "No. The file is opened and rewritten by a PDF library in your browser, which is the point when the goal is anonymity: the document never touches a server, and no server log records what you cleaned.",
     "tags": [
@@ -43448,6 +43438,16 @@
     ],
     "pages": [
       "divide-pages"
+    ],
+    "pageCount": 1
+  },
+  "fe9f283b70b2": {
+    "text": "All pages from your selected PDFs are shown below.",
+    "tags": [
+      "li"
+    ],
+    "pages": [
+      "merge-pdf"
     ],
     "pageCount": 1
   },
