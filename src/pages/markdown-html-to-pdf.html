@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta Tags -->
+    <meta
+      name="title"
+      content="Markdown / HTML sang PDF chuẩn A4 miễn phí 0đ | PDF 0đ"
+    />
+    <meta
+      name="description"
+      content="Chuyển tệp hoặc văn bản Markdown (.md có công thức Toán/Vật lí KaTeX) và HTML sang PDF chuẩn A4 sắc nét ngay trên trình duyệt, 100% cục bộ không gửi tệp lên mạng."
+    />
+    <meta name="author" content="Thầy Nguyễn Ngọc Quân — Giáo viên Vật lí (thayquansi.id.vn)" />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Mobile Web App -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Markdown / HTML → PDF" />
+
+    <title>Markdown / HTML sang PDF chuẩn A4 | PDF 0đ</title>
+
+    <link href="/src/css/styles.css" rel="stylesheet" />
+
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/images/favicon-192x192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="/images/favicon-512x512.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/images/apple-touch-icon.png"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  </head>
+
+  <body class="antialiased bg-[var(--ds-color-ground)] text-[var(--ds-color-on-surface)]">
+    {{> navbar }}
+
+    <main
+      id="uploader"
+      class="min-h-dvh flex flex-col items-center justify-start py-6 md:py-9 px-4 bg-[var(--ds-color-ground)]"
+    >
+      <div
+        id="tool-uploader"
+        class="dp-tool-card !max-w-[1160px] px-4 py-6 sm:p-8"
+      >
+        <button
+          id="back-to-tools"
+          type="button"
+          class="flex items-center gap-2 text-[var(--ds-color-primary)] hover:text-[var(--ds-color-primary-hover)] mb-4 font-semibold min-h-[44px] py-2"
+        >
+          <i data-lucide="arrow-left" class="cursor-pointer" aria-hidden="true"></i>
+          <span class="cursor-pointer" data-i18n="tools.backToTools">
+            Quay lại danh sách công cụ
+          </span>
+        </button>
+
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+          <div class="max-w-3xl">
+            <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-[var(--ds-color-heading)] mb-1.5">
+              Markdown / HTML sang PDF chuẩn A4
+            </h1>
+            <p class="text-[var(--ds-color-secondary)] text-sm sm:text-base leading-relaxed">
+              Dán văn bản hoặc tải tệp <code class="font-mono text-xs bg-[var(--ds-color-surface-muted)] px-1.5 py-0.5 rounded">.md</code> (hỗ trợ công thức Toán/Vật lí KaTeX, bảng biểu) hay <code class="font-mono text-xs bg-[var(--ds-color-surface-muted)] px-1.5 py-0.5 rounded">.html</code> để xem trước tờ A4 và lưu thành PDF vector sắc nét ngay trên máy.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--ds-color-success-surface)] text-[var(--ds-color-success)] border border-[var(--ds-color-success)]/25 text-xs font-semibold shrink-0">
+            <i data-lucide="shield-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>100% cục bộ · Không gửi tệp lên mạng</span>
+          </div>
+        </div>
+
+        <!-- Mode Tabs & Quick File Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[var(--ds-color-border)]">
+          <div
+            role="tablist"
+            aria-label="Chọn định dạng đầu vào"
+            class="inline-flex p-1 rounded-[var(--ds-rounded-md)] bg-[var(--ds-color-surface-muted)] border border-[var(--ds-color-border)]"
+          >
+            <button
+              id="mode-markdown-btn"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="source-editor"
+              class="min-h-[44px] px-4 py-2 rounded-[var(--ds-rounded-sm)] text-sm font-semibold transition-colors bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)]"
+            >
+              Markdown (.md + KaTeX)
+            </button>
+            <button
+              id="mode-html-btn"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="source-editor"
+              class="min-h-[44px] px-4 py-2 rounded-[var(--ds-rounded-sm)] text-sm font-semibold transition-colors text-[var(--ds-color-on-surface)] hover:text-[var(--ds-color-primary)]"
+            >
+              HTML (.html)
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <input
+              type="file"
+              id="file-input"
+              aria-label="Chọn tệp Markdown hoặc HTML từ máy"
+              accept=".md,.markdown,.txt,.html,.htm,text/markdown,text/html,text/plain"
+              class="sr-only"
+            />
+            <button
+              id="upload-file-btn"
+              type="button"
+              class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-[var(--ds-rounded-sm)] border border-[var(--ds-color-border-strong)] bg-[var(--ds-color-surface)] hover:bg-[var(--ds-color-surface-tint)] hover:border-[var(--ds-color-primary)] text-[var(--ds-color-heading)] text-sm font-semibold transition-colors"
+            >
+              <i data-lucide="upload" class="w-4 h-4 text-[var(--ds-color-primary)]" aria-hidden="true"></i>
+              <span>Chọn tệp .md / .html</span>
+            </button>
+            <button
+              id="load-sample-btn"
+              type="button"
+              class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-[var(--ds-rounded-sm)] border border-[var(--ds-color-border)] bg-[var(--ds-color-ground)] hover:bg-[var(--ds-color-surface-tint)] text-[var(--ds-color-primary)] text-sm font-semibold transition-colors"
+            >
+              <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Nạp mẫu phiếu học tập</span>
+            </button>
+            <button
+              id="clear-source-btn"
+              type="button"
+              class="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-[var(--ds-rounded-sm)] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface)] hover:bg-[var(--ds-color-danger-surface)] text-[var(--ds-color-danger)] text-sm font-semibold transition-colors"
+              aria-label="Xóa toàn bộ nội dung đang nhập"
+            >
+              <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Xóa</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Print Layout Settings -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 mb-5 p-4 rounded-[var(--ds-rounded-md)] bg-[var(--ds-color-ground)] border border-[var(--ds-color-border)]">
+          <div class="sm:col-span-2 lg:col-span-2">
+            <label for="doc-title-input" class="block text-xs font-semibold text-[var(--ds-color-heading)] mb-1">
+              Tên tệp PDF khi lưu
+            </label>
+            <input
+              id="doc-title-input"
+              type="text"
+              value="phieu-hoc-tap-vat-li-10"
+              maxlength="120"
+              placeholder="Ví dụ: phieu-on-tap-chuong-3"
+              class="dp-input w-full min-h-[44px] px-3 py-2 rounded-[var(--ds-rounded-sm)] text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="paper-size-select" class="block text-xs font-semibold text-[var(--ds-color-heading)] mb-1">
+              Khổ giấy
+            </label>
+            <select
+              id="paper-size-select"
+              class="dp-input w-full min-h-[44px] px-2.5 py-2 rounded-[var(--ds-rounded-sm)] text-sm"
+            >
+              <option value="A4" selected>A4 (210×297 mm)</option>
+              <option value="A5">A5 (148×210 mm)</option>
+              <option value="Letter">Letter</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="orientation-select" class="block text-xs font-semibold text-[var(--ds-color-heading)] mb-1">
+              Hướng trang
+            </label>
+            <select
+              id="orientation-select"
+              class="dp-input w-full min-h-[44px] px-2.5 py-2 rounded-[var(--ds-rounded-sm)] text-sm"
+            >
+              <option value="portrait" selected>Khổ dọc</option>
+              <option value="landscape">Khổ ngang</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="margin-select" class="block text-xs font-semibold text-[var(--ds-color-heading)] mb-1">
+              Lề trang in
+            </label>
+            <select
+              id="margin-select"
+              class="dp-input w-full min-h-[44px] px-2.5 py-2 rounded-[var(--ds-rounded-sm)] text-sm"
+            >
+              <option value="narrow">Hẹp (10 mm)</option>
+              <option value="normal" selected>Chuẩn (18 mm)</option>
+              <option value="wide">Rộng (25 mm)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="theme-select" class="block text-xs font-semibold text-[var(--ds-color-heading)] mb-1">
+              Kiểu trình bày
+            </label>
+            <select
+              id="theme-select"
+              class="dp-input w-full min-h-[44px] px-2.5 py-2 rounded-[var(--ds-rounded-sm)] text-sm"
+            >
+              <option value="drafting" selected>Drafting Paper</option>
+              <option value="exam">Đề thi đen trắng (Times)</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-6 flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--ds-color-border)]">
+            <div class="flex flex-wrap items-center gap-4">
+              <div class="flex items-center gap-2">
+                <label for="font-size-select" class="text-xs font-semibold text-[var(--ds-color-heading)]">
+                  Cỡ chữ in:
+                </label>
+                <select
+                  id="font-size-select"
+                  class="dp-input min-h-[40px] px-2.5 py-1 rounded-[var(--ds-rounded-sm)] text-xs font-medium"
+                >
+                  <option value="11">11 pt (Gọn)</option>
+                  <option value="12" selected>12 pt (Chuẩn)</option>
+                  <option value="13">13 pt (Rõ chữ)</option>
+                </select>
+              </div>
+
+              <label class="inline-flex items-center gap-2 min-h-[40px] text-xs sm:text-sm text-[var(--ds-color-on-surface)] cursor-pointer select-none">
+                <input
+                  id="print-header-footer"
+                  type="checkbox"
+                  checked
+                  class="w-4 h-4 rounded border-[var(--ds-color-border-strong)] accent-[var(--ds-color-primary)]"
+                />
+                <span>Tự đánh số trang cuối giấy (Trang X / Y)</span>
+              </label>
+            </div>
+
+            <div id="doc-stats-pill" class="text-xs text-[var(--ds-color-secondary)] tabular-nums">
+              0 từ · A4 · Khổ dọc
+            </div>
+          </div>
+        </div>
+
+        <!-- Split Workspace: Source Input + Live A4 Preview -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+          <!-- Left Pane: Editor -->
+          <div class="flex flex-col rounded-[var(--ds-rounded-md)] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface)] overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-[var(--ds-color-surface-muted)] border-b border-[var(--ds-color-border)]">
+              <span id="editor-pane-label" class="text-xs font-semibold uppercase tracking-wider text-[var(--ds-color-heading)]">
+                Nội dung Markdown (.md)
+              </span>
+              <div id="markdown-snippets-bar" class="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  data-insert-snippet="math"
+                  class="min-h-[34px] px-2.5 py-1 rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-surface)] hover:bg-[var(--ds-color-surface-tint)] border border-[var(--ds-color-border)] text-xs font-medium text-[var(--ds-color-primary)]"
+                  title="Chèn khung công thức KaTeX"
+                >
+                  + Công thức
+                </button>
+                <button
+                  type="button"
+                  data-insert-snippet="table"
+                  class="min-h-[34px] px-2.5 py-1 rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-surface)] hover:bg-[var(--ds-color-surface-tint)] border border-[var(--ds-color-border)] text-xs font-medium text-[var(--ds-color-primary)]"
+                  title="Chèn bảng biểu mẫu"
+                >
+                  + Bảng
+                </button>
+                <button
+                  type="button"
+                  data-insert-snippet="pagebreak"
+                  class="min-h-[34px] px-2.5 py-1 rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-surface)] hover:bg-[var(--ds-color-surface-tint)] border border-[var(--ds-color-border)] text-xs font-medium text-[var(--ds-color-craft)]"
+                  title="Chèn dấu ngắt sang trang mới khi in PDF"
+                >
+                  + Ngắt trang
+                </button>
+              </div>
+            </div>
+
+            <div id="editor-drop-target" class="relative flex-1 flex flex-col">
+              <label for="source-editor" class="sr-only">
+                Nhập hoặc dán nội dung Markdown hoặc HTML cần chuyển sang PDF
+              </label>
+              <textarea
+                id="source-editor"
+                spellcheck="false"
+                class="w-full flex-1 min-h-[440px] lg:min-h-[560px] p-4 font-mono text-sm leading-relaxed text-[var(--ds-color-heading)] bg-[var(--ds-color-surface)] border-0 resize-y focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[var(--ds-color-focus-ring)]"
+                placeholder="Dán nội dung Markdown hoặc kéo thả tệp .md / .html trực tiếp vào khung này..."
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Right Pane: Live A4 Preview -->
+          <div class="flex flex-col rounded-[var(--ds-rounded-md)] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface-muted)] overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-[var(--ds-color-surface-muted)] border-b border-[var(--ds-color-border)]">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--ds-color-heading)]">
+                <i data-lucide="eye" class="w-4 h-4 text-[var(--ds-color-primary)]" aria-hidden="true"></i>
+                <span>Xem trước trang in A4</span>
+              </span>
+              <span
+                id="external-stripped-badge"
+                class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full bg-[var(--ds-color-warning-surface)] text-[var(--ds-color-warning)] text-xs font-semibold"
+              ></span>
+            </div>
+
+            <div class="relative flex-1 min-h-[440px] lg:min-h-[560px] bg-[var(--ds-color-surface-muted)]">
+              <iframe
+                id="a4-preview-frame"
+                title="Xem trước tài liệu định dạng A4 trước khi lưu thành PDF"
+                class="w-full h-full min-h-[440px] lg:min-h-[560px] border-0 bg-[var(--ds-color-surface-muted)]"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Print / Export Actions -->
+        <div class="mt-6 pt-5 border-t border-[var(--ds-color-border)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <p class="text-xs sm:text-sm text-[var(--ds-color-secondary)] leading-relaxed max-w-xl">
+            <strong class="text-[var(--ds-color-heading)]">Mẹo lưu PDF sạch đẹp:</strong> Khi hộp thoại in mở ra, chọn đích <strong class="text-[var(--ds-color-heading)]">Lưu dưới dạng PDF (Save as PDF)</strong>, giữ mục <em>Đồ họa nền (Background graphics)</em> và tắt <em>Đầu trang/Chân trang</em> mặc định của trình duyệt.
+          </p>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              id="download-html-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 rounded-[var(--ds-rounded-sm)] border border-[var(--ds-color-border-strong)] bg-[var(--ds-color-surface)] hover:bg-[var(--ds-color-surface-tint)] text-[var(--ds-color-heading)] text-sm font-semibold transition-colors"
+            >
+              <i data-lucide="download" class="w-4 h-4 text-[var(--ds-color-primary)]" aria-hidden="true"></i>
+              <span>Tải tệp HTML A4</span>
+            </button>
+            <button
+              id="print-pdf-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] hover:bg-[var(--ds-color-primary-hover)] text-[var(--ds-color-on-primary)] text-sm sm:text-base font-semibold shadow-xs transition-colors"
+            >
+              <i data-lucide="printer" class="w-5 h-5" aria-hidden="true"></i>
+              <span>Xuất / Lưu thành PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Loader Modal -->
+    <div
+      id="loader-modal"
+      class="fixed inset-0 bg-[#162238]/60 flex items-center justify-center z-50 hidden p-4"
+    >
+      <div
+        data-loader-card="true"
+        class="bg-[var(--ds-color-surface)] rounded-[var(--ds-rounded-lg)] shadow-xl p-6 max-w-xs w-full border border-[var(--ds-color-border)] flex flex-col items-center text-center"
+      >
+        <div
+          class="w-10 h-10 border-4 border-[var(--ds-color-border)] border-t-[var(--ds-color-primary)] rounded-full animate-spin mb-4"
+          aria-hidden="true"
+        ></div>
+        <p id="loader-text" class="text-sm font-semibold text-[var(--ds-color-heading)]">
+          Đang xử lý...
+        </p>
+      </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div
+      id="alert-modal"
+      class="fixed inset-0 bg-[#162238]/60 flex items-center justify-center z-50 hidden p-4"
+    >
+      <div
+        class="bg-[var(--ds-color-surface)] rounded-[var(--ds-rounded-lg)] shadow-xl p-6 max-w-sm w-full border border-[var(--ds-color-border)]"
+      >
+        <h2
+          id="alert-title"
+          class="font-serif text-xl font-semibold text-[var(--ds-color-heading)] mb-2"
+          data-i18n="alert.title"
+        >
+          Thông báo
+        </h2>
+        <p
+          id="alert-message"
+          class="text-[var(--ds-color-on-surface)] text-sm mb-6 whitespace-pre-line leading-relaxed"
+        ></p>
+        <button
+          id="alert-ok"
+          type="button"
+          class="w-full min-h-[44px] bg-[var(--ds-color-primary)] hover:bg-[var(--ds-color-primary-hover)] text-[var(--ds-color-on-primary)] font-semibold py-2.5 px-4 rounded-[var(--ds-rounded-sm)] transition-colors duration-200"
+          data-i18n="alert.ok"
+        >
+          Đồng ý
+        </button>
+      </div>
+    </div>
+
+    {{> footer }}
+    <script type="module" src="/src/js/utils/lucide-init.ts"></script>
+    <script type="module" src="/src/js/utils/full-width.ts"></script>
+    <script type="module" src="/src/js/utils/simple-mode-footer.ts"></script>
+    <script type="module" src="/src/js/logic/markdown-html-to-pdf-page.ts"></script>
+    <script type="module" src="/src/js/mobileMenu.ts"></script>
+    <script type="module" src="/src/js/main.ts"></script>
+  </body>
+</html>

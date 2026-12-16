@@ -46,6 +46,7 @@
     "prepare": "husky"
   },
   "devDependencies": {
+    "@bentopdf/pymupdf-wasm": "0.11.16",
     "@eslint/js": "^10.0.1",
     "@testing-library/dom": "^10.4.1",
     "@types/blob-stream": "^0.1.33",

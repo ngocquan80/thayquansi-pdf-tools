@@ -2,13 +2,13 @@
 
 Tệp này ghi nhận các thay đổi thực hiện trên mã nguồn gốc **BentoPDF** theo **Điều 5** (Thông báo sửa đổi nổi bật kèm ngày tháng) và **Điều 13** (Cung cấp mã nguồn cho người dùng tương tác qua mạng) của giấy phép **GNU Affero General Public License v3.0 (AGPL-3.0-only)**.
 
-- **Ngày phát hành bản sửa đổi:** `2026-12-08` (đồng bộ giao diện **Drafting Paper & Blueprint Ink** trên toàn bộ 12 trang & DOM động, phông tự lưu trữ `Lora` + `Be Vietnam Pro`, bộ Favicon Blueprint Ink và Service Worker `thayquansi-pdf-v4`)
+- **Ngày phát hành bản sửa đổi:** `2026-12-16` (hoàn thiện bộ **12 công cụ lưới 3×4**: tích hợp công cụ thứ 11 **PDF sang Markdown** `/pdf-to-markdown` dùng lõi tinh gọn `@bentopdf/pymupdf-wasm@0.11.16` same-origin ~28,1 MiB kèm CSP cô lập riêng, và công cụ thứ 12 **Markdown / HTML sang PDF chuẩn A4** `/markdown-html-to-pdf` dùng `markdown-it` + `KaTeX` `.woff2` tự lưu trữ + `DOMPurify` chặn XSS/liên kết ngoài + script xuất hàng loạt cục bộ `scripts/batch-md-html-to-pdf.mjs`, nâng Service Worker lên `thayquansi-pdf-v6`; tiếp nối bản đồng bộ giao diện **Drafting Paper & Blueprint Ink** ngày `2026-12-08`)
 - **Dự án gốc (Upstream):** [alam00000/bentopdf](https://github.com/alam00000/bentopdf) — phiên bản `v2.8.12` (commit `f1d685bcf607c904f0c6fb385e8048974a2bc8b0`)
 - **Kho mã nguồn bản fork công khai (AGPL-3.0):** [https://github.com/ngocquan80/thayquansi-pdf-tools](https://github.com/ngocquan80/thayquansi-pdf-tools)
 - **Giấy phép áp dụng:** `GNU AGPL-3.0-only` (xem toàn văn tại [`LICENSE`](./LICENSE) và `/LICENSE.txt` trên bản dựng web)
-- **Mục đích sử dụng:** Bộ 10 tiện ích xử lý PDF miễn phí 0đ, chạy 100% cục bộ trên trình duyệt (không gửi tệp lên máy chủ), phục vụ cộng đồng giáo viên Việt Nam tại `https://pdf.thayquansi.id.vn` (`thayquansi.id.vn`).
+- **Mục đích sử dụng:** Bộ 12 tiện ích xử lý PDF miễn phí 0đ, chạy 100% cục bộ trên trình duyệt (không gửi tệp lên máy chủ), phục vụ cộng đồng giáo viên Việt Nam tại `https://pdf.thayquansi.id.vn` (`thayquansi.id.vn`).
 
-## 1. Danh sách 10 công cụ PDF được giữ lại
+## 1. Danh sách 12 công cụ PDF được giữ lại
 
 1. **Ghép PDF** (`merge-pdf.html`) — Nối nhiều tệp PDF (Chế độ Tệp & Chế độ Trang), giữ mục lục.
 2. **Tách trang PDF** (`split-pdf.html`) — Tách theo khoảng trang, chẵn/lẻ, từng trang, chọn trực quan, bookmark, hoặc chia N trang/tệp.
@@ -16,10 +16,12 @@ Tệp này ghi nhận các thay đổi thực hiện trên mã nguồn gốc **B
 4. **Xoay trang PDF** (`rotate-pdf.html`) — Xoay từng trang hoặc xoay hàng loạt theo bước 90°.
 5. **Ảnh sang PDF** (`image-to-pdf.html`) — Chuyển ảnh `JPG, PNG, WebP, BMP, GIF` sang PDF ngay trên trình duyệt.
 6. **PDF sang JPG** (`pdf-to-jpg.html`) — Xuất từng trang PDF thành ảnh JPG tùy chọn chất lượng.
-7. **Nén dung lượng PDF** (`compress-pdf.html`) — Giảm dung lượng PDF qua `hyper-compress-wasm` cục bộ.
-8. **Đánh số trang** (`page-numbers.html`) — Chèn số trang theo vị trí, định dạng, cỡ chữ và màu.
-9. **In nhiều trang/tờ (N-Up PDF)** (`n-up-pdf.html`) — Ghép 2, 4, 9 hoặc 16 trang lên 1 tờ (mặc định A4).
-10. **Chèn chữ chìm (Watermark)** (`add-watermark.html`) — Chèn chữ/ảnh chìm (đơn hoặc lặp kín trang), hỗ trợ khóa thành ảnh.
+7. **PDF sang Markdown** (`pdf-to-markdown.html`) — Chuyển văn bản, tiêu đề và bảng biểu PDF sang Markdown (`.md`) qua lõi `PyMuPDF4LLM` WASM tinh gọn cùng nguồn (hỗ trợ xem trước, sao chép 1 chạm, tải `.md`/`.zip`, ngắt trang `---`, nhúng ảnh Base64 và cảnh báo PDF scan rỗng chữ).
+8. **Markdown / HTML sang PDF** (`markdown-html-to-pdf.html`) — Chuyển tệp hoặc văn bản `.md` (hỗ trợ công thức Toán/Vật lí KaTeX, bảng biểu, ngắt trang `<!-- pagebreak -->`) và `.html` sang PDF vector chuẩn A4 (phong cách *Drafting Paper* hoặc *Đề thi đen trắng Times*) ngay trên trình duyệt bằng `@media print` cùng nguồn.
+9. **Nén dung lượng PDF** (`compress-pdf.html`) — Giảm dung lượng PDF qua `hyper-compress-wasm` cục bộ.
+10. **Đánh số trang** (`page-numbers.html`) — Chèn số trang theo vị trí, định dạng, cỡ chữ và màu.
+11. **In nhiều trang/tờ (N-Up PDF)** (`n-up-pdf.html`) — Ghép 2, 4, 9 hoặc 16 trang lên 1 tờ (mặc định A4).
+12. **Chèn chữ chìm (Watermark)** (`add-watermark.html`) — Chèn chữ/ảnh chìm (đơn hoặc lặp kín trang), hỗ trợ khóa thành ảnh.
 
 ## 2. Các thay đổi chính so với `alam00000/bentopdf@v2.8.12`
 
@@ -30,6 +32,8 @@ Tệp này ghi nhận các thay đổi thực hiện trên mã nguồn gốc **B
 - **Tối giản kho nguồn cho bản dựng 10 công cụ:** Loại bỏ 4 gói nhị phân dựng sẵn không được bản dựng 10 công cụ sử dụng (`bentopdf-airgap-bundle/`, `public/libreoffice-wasm/`, `public/pdfjs-annotation-viewer/`, và các tệp ngoài `wasm/` trong `public/pdfjs-viewer/`, tổng khoảng `155 MiB`). Toàn bộ mã nguồn, bộ kiểm thử, thư mục `vendor/` phục vụ `package.json`, `public/pdfjs-viewer/wasm/` (kèm 4 tệp giấy phép) và `LICENSE` được giữ nguyên để dựng lại `dist/` giống hệt từng byte; bản gốc đầy đủ `v2.8.12` lưu tại [alam00000/bentopdf (v2.8.12)](https://github.com/alam00000/bentopdf/tree/v2.8.12).
 - **Nhà cung cấp WASM (`src/js/utils/wasm-provider.ts`):** Mặc định cục bộ cùng nguồn (`cpdf: '/'`), vô hiệu hóa tải ngoài, thoát HTML trước khi dựng thông báo lỗi.
 - **Chân trang AGPL-3.0 & E-E-A-T (`src/partials/footer-simple.html`, `src/js/main.ts`):** Hiển thị rõ thông tin biên tập **Thầy Nguyễn Ngọc Quân — Giáo viên Vật lí** (`Trường THPT Phước Kiển, TP.HCM`), dải liên kết nhanh 10 công cụ, liên kết `/gioi-thieu/`, `/contact/`, **Dự án gốc BentoPDF** (`https://github.com/alam00000/bentopdf`), **Mã nguồn mở (AGPL-3.0)** trỏ tới `VITE_SOURCE_REPO_URL`, và **Giấy phép AGPL-3.0** (`/LICENSE.txt`).
+- **Tích hợp công cụ thứ 11 — PDF sang Markdown (`scripts/prepare-pymupdf-slim.mjs`, `public/workers/pymupdf-markdown.worker.js`, `src/js/utils/pymupdf-markdown-client.ts`, `src/pages/pdf-to-markdown.html`, `src/js/logic/pdf-to-markdown-page.ts`):** Pin `@bentopdf/pymupdf-wasm@0.11.16` (AGPL-3.0-only) trong `devDependencies` và trích tự động lúc build đúng **7 tệp runtime tinh gọn (~28,1 MiB)** (`pyodide.js` đã vá chuỗi fallback `cdn.jsdelivr.net` thành `r.indexURL`, `pyodide-lock.json`, `pyodide.asm.js`, `pyodide.asm.wasm`, `python_stdlib.zip`, `pymupdf-1.26.3...whl` `16,44 MiB`, `pymupdf4llm-0.0.27...whl`) kèm `dist/wasm/pymupdf/LICENSE.txt` vào `dist/wasm/pymupdf/` (cắt ~26,9 MiB wheel thừa `numpy`/`opencv`/`lxml`/`fonttools`/`pdf2docx`/`python-docx`, không cần Ghostscript, giữ kho Git nhẹ và đạt giới hạn `<= 25 MiB/tệp` của Cloudflare Pages). Chạy xử lý trong Web Worker riêng, chỉ nới `'unsafe-eval'` cô lập cho riêng `/pdf-to-markdown`, `/pdf-to-markdown.html` và `/workers/pymupdf-markdown.worker.js` (giữ nguyên CSP chặt không `'unsafe-eval'` trên `/*`), bổ sung khung xem mã Markdown, nút Sao chép 1 chạm, tải `.md`/`.zip` và cảnh báo PDF scan rỗng chữ.
+- **Tích hợp công cụ thứ 12 — Markdown / HTML sang PDF chuẩn A4 (`src/js/utils/a4-print-template.mjs`, `src/js/utils/a4-doc-renderer.ts`, `src/pages/markdown-html-to-pdf.html`, `src/js/logic/markdown-html-to-pdf-page.ts`, `scripts/batch-md-html-to-pdf.mjs`):** Xây dựng lõi kết xuất khuôn in A4 dùng chung (`markdown-it` + `KaTeX` Toán/Vật lí + `DOMPurify` chặn XSS, chặn URL tài nguyên ngoài và tự bỏ UTF-8 BOM), hỗ trợ 2 phong cách *Drafting Paper* và *Đề thi đen trắng Times*, xem trước và in PDF vector sắc nét qua `iframe` `blob:` cùng nguồn (giữ nguyên CSP gốc `/*` không cần `'unsafe-eval'`), lọc bỏ phông KaTeX cũ `.woff`/`.ttf` chỉ giữ 20 tệp `KaTeX_*.woff2` (`253,7 KiB`), hoàn thiện lưới trang chủ `3×4` (`lg:grid-cols-4`), nâng Service Worker lên `thayquansi-pdf-v6`, mở rộng `sitemap.xml` lên `13` URL sạch khi `ALLOW_INDEXING=true` và bổ sung script CLI cục bộ 0đ `scripts/batch-md-html-to-pdf.mjs` xuất hàng loạt trên Windows bằng Edge/Chrome Headless.
 - **Vá phụ thuộc (`package-lock.json`):** Chạy `npm audit fix` (không `--force`) vá các lỗ hổng critical/high (`cross-spawn`, `dompurify`, `node-forge`, `fast-xml-parser`, `terser`).
 
 ### 2.2. Sửa lỗi lõi xử lý PDF/WASM & Toàn vẹn dữ liệu
@@ -52,7 +56,7 @@ Tệp này ghi nhận các thay đổi thực hiện trên mã nguồn gốc **B
 - **Biến môi trường bắt buộc khi triển khai công khai:**
   - `STRICT_DEPLOY=true`
   - `VITE_SOURCE_REPO_URL=https://github.com/ngocquan80/thayquansi-pdf-tools`
-  - `ALLOW_INDEXING=false` *(mặc định trong giai đoạn thí điểm Gate 3 — khóa 3 lớp `noindex`)*; đổi thành `ALLOW_INDEXING=true` khi mở lập chỉ mục công khai (`11` URL sạch + `sitemap.xml`).
+  - `ALLOW_INDEXING=false` *(mặc định trong giai đoạn thí điểm Gate 3 — khóa 3 lớp `noindex`)*; đổi thành `ALLOW_INDEXING=true` khi mở lập chỉ mục công khai (`13` URL sạch + `sitemap.xml`).
 - **Build command trên Cloudflare Pages (Linux/CI — chế độ thí điểm Gate 3):**
   ```bash
   STRICT_DEPLOY=true VITE_SOURCE_REPO_URL=https://github.com/ngocquan80/thayquansi-pdf-tools npm run build:thayquansi

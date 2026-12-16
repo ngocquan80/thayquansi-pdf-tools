@@ -162,7 +162,7 @@ components:
 
 ## Overview
 
-**Drafting Paper & Blueprint Ink — PDF 0đ** là bản đồng bộ hoàn toàn hệ thống thiết kế của blog giáo dục cá nhân **Học và làm từ nhu cầu** (`thayquansi.id.vn`) sang bộ 10 tiện ích xử lý PDF chạy 100% cục bộ trên trình duyệt tại `https://pdf.thayquansi.id.vn/`. Ngôn ngữ thị giác kết hợp nền giấy bản vẽ ngà ấm (`#FAF8F4`), mực xanh bản vẽ (`#124E96`), điểm nhấn gốm đất nung (`#9E4726`) và chân trang mực xanh đen (`#162238`) giúp giáo viên thao tác dễ chịu trên máy tính, máy chiếu và điện thoại.
+**Drafting Paper & Blueprint Ink — PDF 0đ** là bản đồng bộ hoàn toàn hệ thống thiết kế của blog giáo dục cá nhân **Học và làm từ nhu cầu** (`thayquansi.id.vn`) sang bộ 12 tiện ích xử lý PDF chạy 100% cục bộ trên trình duyệt tại `https://pdf.thayquansi.id.vn/`. Ngôn ngữ thị giác kết hợp nền giấy bản vẽ ngà ấm (`#FAF8F4`), mực xanh bản vẽ (`#124E96`), điểm nhấn gốm đất nung (`#9E4726`) và chân trang mực xanh đen (`#162238`) giúp giáo viên thao tác dễ chịu trên máy tính, máy chiếu và điện thoại.
 
 ## Colors
 
@@ -180,12 +180,12 @@ Mọi cặp chữ/nền đều đạt hoặc vượt chuẩn **WCAG 2.2 AA** (`>
 
 Tự lưu trữ 100% (`@fontsource`, bảo toàn CSP `font-src 'self'`, chỉ nạp subset `vietnamese` + `latin`):
 
-- **Display & Heading (`Lora`, `500/600/700`, `500-italic`):** Tiêu đề thương hiệu, tiêu đề trang `<h1>`, phân mục `<h2>` và tên 10 công cụ.
+- **Display & Heading (`Lora`, `500/600/700`, `500-italic`):** Tiêu đề thương hiệu, tiêu đề trang `<h1>`, phân mục `<h2>` và tên 12 công cụ.
 - **Body & UI (`Be Vietnam Pro`, `400/500/600/700`):** Hướng dẫn, nhãn biểu mẫu, nút bấm và số liệu (`font-variant-numeric: tabular-nums` cho số trang, dung lượng KB/MB, tỷ lệ nén).
 
 ## Layout & Shapes
 
 - Khung trang chính tối đa `1160px`, khối hướng dẫn đọc dài `760px` (`max-w-3xl`).
-- Họa tiết lưới giấy bản vẽ mảnh (`28px`) **chỉ** dùng ở vùng Hero trang chủ; 10 trang công cụ giữ nền giấy sạch `#FAF8F4` để không làm nhiễu thị giác khi kiểm tra trang PDF.
+- Họa tiết lưới giấy bản vẽ mảnh (`28px`) **chỉ** dùng ở vùng Hero trang chủ; 12 trang công cụ giữ nền giấy sạch `#FAF8F4` để không làm nhiễu thị giác khi kiểm tra trang PDF.
 - Bo góc nhất quán: nút/ô nhập `6px` (`sm`), thẻ công cụ `10px` (`md`), khung làm việc/dải hướng dẫn `14px` (`lg`), nhãn đếm/chỉ mục `9999px` (`full`).
 - Mọi vùng chạm tối thiểu `44×44px`, tôn trọng `@media (prefers-reduced-motion: reduce)`.

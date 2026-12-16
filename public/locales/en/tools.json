@@ -859,6 +859,10 @@
     "acceptedFormats": "PPTX, PPT, ODP files",
     "convertButton": "Convert to PDF"
   },
+  "markdownHtmlToPdf": {
+    "name": "Markdown / HTML to PDF",
+    "subtitle": "Convert Markdown (with KaTeX math) or HTML to crisp A4 PDF locally in your browser."
+  },
   "markdownToPdf": {
     "name": "Markdown to PDF",
     "subtitle": "Write or paste Markdown and export it as a beautifully formatted PDF.",

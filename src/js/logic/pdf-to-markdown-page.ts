@@ -5,26 +5,87 @@ import {
   readFileAsArrayBuffer,
   formatBytes,
   getPDFDocument,
+  getCleanPdfFilename,
 } from '../utils/helpers.js';
 import { state } from '../state.js';
-import { createIcons, icons } from 'lucide';
-import { loadPyMuPDF } from '../utils/pymupdf-loader.js';
+import { createIcons, icons } from '../utils/lucide-icons.js';
 import { batchDecryptIfNeeded } from '../utils/password-prompt.js';
 import { deduplicateFileName } from '../utils/deduplicate-filename.js';
+import {
+  convertPdfToMarkdown,
+  isPyMuPdfMarkdownReady,
+  type PdfToMarkdownResult,
+} from '../utils/pymupdf-markdown-client.js';
+import '../utils/setup-pdf-worker.js';
+
+interface ConvertedMarkdownItem {
+  sourceName: string;
+  outName: string;
+  result: PdfToMarkdownResult;
+}
+
+function countWords(text: string): number {
+  const cleaned = text.trim();
+  if (!cleaned) return 0;
+  return cleaned.split(/\s+/).length;
+}
+
+function formatNumberVi(value: number): string {
+  return value.toLocaleString('vi-VN');
+}
 
 onPageReady(() => {
-  const fileInput = document.getElementById('file-input') as HTMLInputElement;
+  const fileInput = document.getElementById(
+    'file-input'
+  ) as HTMLInputElement | null;
   const dropZone = document.getElementById('drop-zone');
-  const processBtn = document.getElementById('process-btn');
+  const processBtn = document.getElementById(
+    'process-btn'
+  ) as HTMLButtonElement | null;
   const fileDisplayArea = document.getElementById('file-display-area');
   const convertOptions = document.getElementById('convert-options');
   const fileControls = document.getElementById('file-controls');
   const addMoreBtn = document.getElementById('add-more-btn');
   const clearFilesBtn = document.getElementById('clear-files-btn');
   const backBtn = document.getElementById('back-to-tools');
+  const pageBreaksCheckbox = document.getElementById(
+    'page-breaks'
+  ) as HTMLInputElement | null;
   const includeImagesCheckbox = document.getElementById(
     'include-images'
-  ) as HTMLInputElement;
+  ) as HTMLInputElement | null;
+  const engineCacheNote = document.getElementById('engine-cache-note');
+
+  const resultPanel = document.getElementById('result-panel');
+  const resultStats = document.getElementById('result-stats');
+  const copyMdBtn = document.getElementById(
+    'copy-md-btn'
+  ) as HTMLButtonElement | null;
+  const copyMdLabel = document.getElementById('copy-md-label');
+  const downloadMdBtn = document.getElementById(
+    'download-md-btn'
+  ) as HTMLButtonElement | null;
+  const downloadZipBtn = document.getElementById(
+    'download-zip-btn'
+  ) as HTMLButtonElement | null;
+  const scanWarningBanner = document.getElementById('scan-warning-banner');
+  const scanWarningText = document.getElementById('scan-warning-text');
+  const resultFileSelectorWrap = document.getElementById(
+    'result-file-selector-wrap'
+  );
+  const resultFileSelect = document.getElementById(
+    'result-file-select'
+  ) as HTMLSelectElement | null;
+  const markdownOutput = document.getElementById(
+    'markdown-output'
+  ) as HTMLTextAreaElement | null;
+  const copyStatusLive = document.getElementById('copy-status-live');
+
+  let convertedItems: ConvertedMarkdownItem[] = [];
+  let selectedResultIndex = 0;
+  let cachedZipBlob: Blob | null = null;
+  let copyResetTimer: ReturnType<typeof setTimeout> | null = null;
+  let renderGeneration = 0;
 
   if (backBtn) {
     backBtn.addEventListener('click', () => {
@@ -32,28 +93,117 @@ onPageReady(() => {
     });
   }
 
-  const updateUI = async () => {
+  const clearResults = () => {
+    convertedItems = [];
+    selectedResultIndex = 0;
+    cachedZipBlob = null;
+    if (resultPanel) resultPanel.classList.add('hidden');
+    if (scanWarningBanner) scanWarningBanner.classList.add('hidden');
+    if (resultFileSelectorWrap) resultFileSelectorWrap.classList.add('hidden');
+    if (downloadZipBtn) {
+      downloadZipBtn.classList.add('hidden');
+      downloadZipBtn.classList.remove('inline-flex');
+    }
+    if (markdownOutput) markdownOutput.value = '';
+    if (resultStats) resultStats.textContent = '';
+  };
+
+  const renderSelectedResult = () => {
+    const item = convertedItems[selectedResultIndex];
+    if (!item || !resultPanel || !markdownOutput) return;
+
+    const md = item.result.markdown;
+    const words = countWords(md);
+    const chars = md.length;
+
+    markdownOutput.value = md;
+    if (resultStats) {
+      resultStats.textContent = `${item.outName} • ${formatNumberVi(item.result.pageCount)} trang • ${formatNumberVi(words)} từ • ${formatNumberVi(chars)} ký tự`;
+    }
+
+    if (scanWarningBanner && scanWarningText) {
+      if (item.result.scanWarning === 'full') {
+        scanWarningText.textContent =
+          'Cảnh báo PDF ảnh scan: Tệp này hầu như không có lớp văn bản chọn được (PDF dạng ảnh chụp/scan), nên nội dung Markdown trống hoặc rất ít. Thầy/cô cần nhận dạng chữ (OCR) trước khi chuyển sang Markdown.';
+        scanWarningBanner.classList.remove('hidden');
+      } else if (item.result.scanWarning === 'partial') {
+        scanWarningText.textContent = `Lưu ý: Có ${item.result.imageOnlyPages}/${item.result.pageCount} trang trong tệp này là ảnh scan không có lớp chữ. Phần nội dung chữ trên các trang đó sẽ không trích xuất được.`;
+        scanWarningBanner.classList.remove('hidden');
+      } else {
+        scanWarningBanner.classList.add('hidden');
+      }
+    }
+
+    if (copyMdBtn) {
+      copyMdBtn.disabled = md.length === 0;
+    }
+  };
+
+  const showResults = (items: ConvertedMarkdownItem[]) => {
+    convertedItems = items;
+    selectedResultIndex = 0;
+    cachedZipBlob = null;
+
+    if (!resultPanel || items.length === 0) return;
+
+    if (resultFileSelectorWrap && resultFileSelect) {
+      if (items.length > 1) {
+        resultFileSelect.textContent = '';
+        items.forEach((item, idx) => {
+          const opt = document.createElement('option');
+          opt.value = String(idx);
+          opt.textContent = `${idx + 1}. ${item.outName} (${item.result.pageCount} trang)`;
+          resultFileSelect.appendChild(opt);
+        });
+        resultFileSelect.value = '0';
+        resultFileSelectorWrap.classList.remove('hidden');
+      } else {
+        resultFileSelectorWrap.classList.add('hidden');
+      }
+    }
+
+    if (downloadZipBtn) {
+      const showZip = items.length > 1;
+      downloadZipBtn.classList.toggle('hidden', !showZip);
+      downloadZipBtn.classList.toggle('inline-flex', showZip);
+    }
+
+    renderSelectedResult();
+    resultPanel.classList.remove('hidden');
+    createIcons({ icons });
+
+    if (engineCacheNote && isPyMuPdfMarkdownReady()) {
+      engineCacheNote.textContent =
+        'Bộ máy PyMuPDF4LLM đã sẵn sàng trong trình duyệt — các lần chuyển đổi tiếp theo sẽ xử lý ngay lập tức và hoàn toàn cục bộ.';
+    }
+
+    resultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+
+  const updateUI = () => {
     if (!fileDisplayArea || !convertOptions || !processBtn || !fileControls)
       return;
 
-    if (state.files.length > 0) {
-      fileDisplayArea.innerHTML = '';
+    const currentGen = ++renderGeneration;
+    fileDisplayArea.textContent = '';
 
-      for (let index = 0; index < state.files.length; index++) {
-        const file = state.files[index];
+    if (state.files.length > 0) {
+      state.files.forEach((file, index) => {
         const fileDiv = document.createElement('div');
         fileDiv.className =
-          'flex items-center justify-between bg-gray-700 p-3 rounded-lg text-sm';
+          'flex items-center justify-between bg-[var(--ds-color-surface-tint)] border border-[var(--ds-color-border)] p-3 rounded-[var(--ds-rounded-sm)] text-sm';
 
         const infoContainer = document.createElement('div');
-        infoContainer.className = 'flex flex-col overflow-hidden';
+        infoContainer.className = 'flex flex-col overflow-hidden min-w-0';
 
         const nameSpan = document.createElement('div');
-        nameSpan.className = 'truncate font-medium text-gray-200 text-sm mb-1';
+        nameSpan.className =
+          'truncate font-semibold text-[var(--ds-color-heading)] text-sm mb-0.5';
         nameSpan.textContent = file.name;
 
         const metaSpan = document.createElement('div');
-        metaSpan.className = 'text-xs text-gray-400';
+        metaSpan.className =
+          'text-xs text-[var(--ds-color-secondary)] tabular-nums';
         metaSpan.textContent = trText('{{size}} • {{loadingPageCount}}', {
           size: formatBytes(file.size),
           loadingPageCount: t('common.loadingPageCount'),
@@ -62,141 +212,266 @@ onPageReady(() => {
         infoContainer.append(nameSpan, metaSpan);
 
         const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
         removeBtn.className =
-          'ml-4 text-red-400 hover:text-red-300 flex-shrink-0';
-        removeBtn.innerHTML = '<i data-lucide="trash-2" class="w-4 h-4"></i>';
+          'ml-4 text-[var(--ds-color-danger)] hover:bg-[var(--ds-color-danger-surface)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0 transition-colors';
+        const removeLabel = trText('Remove {{name}}', { name: file.name });
+        removeBtn.title = removeLabel;
+        removeBtn.setAttribute('aria-label', removeLabel);
+        const trashIcon = document.createElement('i');
+        trashIcon.setAttribute('data-lucide', 'trash-2');
+        trashIcon.className = 'w-4 h-4';
+        trashIcon.setAttribute('aria-hidden', 'true');
+        removeBtn.appendChild(trashIcon);
         removeBtn.onclick = () => {
           state.files = state.files.filter((_: File, i: number) => i !== index);
+          clearResults();
           updateUI();
         };
 
         fileDiv.append(infoContainer, removeBtn);
         fileDisplayArea.appendChild(fileDiv);
 
-        try {
-          const arrayBuffer = await readFileAsArrayBuffer(file);
-          const pdfDoc = await getPDFDocument({ data: arrayBuffer }).promise;
-          metaSpan.textContent = trText('{{size}} • {{numPages}} pages', {
-            size: formatBytes(file.size),
-            numPages: pdfDoc.numPages,
+        readFileAsArrayBuffer(file)
+          .then((buffer) => {
+            if (!buffer || currentGen !== renderGeneration) return null;
+            return getPDFDocument({ data: buffer }).promise;
+          })
+          .then(async (pdfDoc) => {
+            if (!pdfDoc) return;
+            try {
+              if (currentGen === renderGeneration) {
+                metaSpan.textContent = trText('{{size}} • {{numPages}} trang', {
+                  size: formatBytes(file.size),
+                  numPages: pdfDoc.numPages,
+                });
+              }
+            } finally {
+              await pdfDoc.destroy().catch(() => {});
+            }
+          })
+          .catch(() => {
+            if (currentGen === renderGeneration) {
+              metaSpan.textContent = formatBytes(file.size);
+            }
           });
-        } catch {
-          metaSpan.textContent = trText(
-            '{{size}} • Could not load page count',
-            { size: formatBytes(file.size) }
-          );
-        }
-      }
+      });
 
       createIcons({ icons });
       fileControls.classList.remove('hidden');
+      fileControls.classList.add('flex');
       convertOptions.classList.remove('hidden');
-      (processBtn as HTMLButtonElement).disabled = false;
+      processBtn.disabled = false;
     } else {
-      fileDisplayArea.innerHTML = '';
       fileControls.classList.add('hidden');
+      fileControls.classList.remove('flex');
       convertOptions.classList.add('hidden');
-      (processBtn as HTMLButtonElement).disabled = true;
+      processBtn.disabled = true;
     }
   };
 
   const resetState = () => {
     state.files = [];
     state.pdfDoc = null;
+    if (fileInput) fileInput.value = '';
+    clearResults();
     updateUI();
   };
 
   const convert = async () => {
+    if (state.files.length === 0) {
+      showAlert(
+        'Chưa chọn tệp',
+        'Vui lòng chọn ít nhất một tệp PDF từ máy để chuyển sang Markdown.'
+      );
+      return;
+    }
+
+    if (processBtn) processBtn.disabled = true;
+
     try {
+      clearResults();
+      const includeImages = includeImagesCheckbox?.checked ?? false;
+      const pageBreaks = pageBreaksCheckbox?.checked ?? true;
+
+      showLoader('Đang kiểm tra tệp PDF...', 5);
+      const decryptedFiles = await batchDecryptIfNeeded(state.files);
+      state.files = decryptedFiles;
+
       if (state.files.length === 0) {
-        showAlert('No Files', 'Please select at least one PDF file.');
+        hideLoader();
+        updateUI();
+        showAlert(
+          'Chưa có tệp hợp lệ',
+          'Tất cả tệp PDF có mật khẩu đã bị bỏ qua. Vui lòng nhập mật khẩu hoặc chọn tệp PDF khác.',
+          'warning'
+        );
         return;
       }
 
-      showLoader('Loading PDF converter...');
-      const pymupdf = await loadPyMuPDF();
+      const items: ConvertedMarkdownItem[] = [];
+      const usedNames = new Set<string>();
+      const totalFiles = state.files.length;
 
-      const includeImages = includeImagesCheckbox?.checked ?? false;
+      for (let i = 0; i < totalFiles; i++) {
+        const file = state.files[i];
+        const filePrefix =
+          totalFiles > 1 ? `[${i + 1}/${totalFiles}] ${file.name}` : file.name;
+
+        const basePercent = isPyMuPdfMarkdownReady()
+          ? Math.round((i / totalFiles) * 90)
+          : 10;
+
+        showLoader(
+          isPyMuPdfMarkdownReady()
+            ? `Đang chuyển đổi ${filePrefix}...`
+            : 'Đang nạp bộ máy PyMuPDF4LLM cục bộ (chỉ tải lần đầu)...',
+          basePercent
+        );
+
+        const result = await convertPdfToMarkdown(
+          file,
+          { includeImages, pageBreaks },
+          (progress) => {
+            if (progress.phase === 'converting') {
+              const pct =
+                totalFiles > 1
+                  ? Math.min(95, Math.round(((i + 0.5) / totalFiles) * 100))
+                  : progress.percent;
+              showLoader(`Đang chuyển đổi ${filePrefix}...`, pct);
+            } else {
+              showLoader(progress.message, progress.percent);
+            }
+          }
+        );
+
+        const cleanBase = getCleanPdfFilename(file.name);
+        const outName = deduplicateFileName(`${cleanBase}.md`, usedNames);
+        items.push({
+          sourceName: file.name,
+          outName,
+          result,
+        });
+      }
 
       hideLoader();
-      state.files = await batchDecryptIfNeeded(state.files);
-      showLoader('Converting...');
+      showResults(items);
+    } catch (e: unknown) {
+      hideLoader();
+      const message = e instanceof Error ? e.message : String(e);
+      showAlert(
+        'Không thể chuyển đổi',
+        `Đã xảy ra lỗi khi chuyển PDF sang Markdown: ${message}`
+      );
+    } finally {
+      if (processBtn) processBtn.disabled = state.files.length === 0;
+    }
+  };
 
-      if (state.files.length === 1) {
-        const file = state.files[0];
-        showLoader(trText('Converting {{name}}...', { name: file.name }));
+  const handleCopyMarkdown = async () => {
+    const item = convertedItems[selectedResultIndex];
+    if (!item || !item.result.markdown) return;
 
-        const markdown = await pymupdf.pdfToMarkdown(file, { includeImages });
-        const outName = file.name.replace(/\.pdf$/i, '') + '.md';
-        const blob = new Blob([markdown], { type: 'text/markdown' });
+    const text = item.result.markdown;
+    let copied = false;
 
-        downloadFile(blob, outName);
-        hideLoader();
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+    }
 
-        showAlert(
-          'Conversion Complete',
-          trText('Successfully converted {{name}} to Markdown.', {
-            name: file.name,
-          }),
-          'success',
-          () => resetState()
-        );
-      } else {
+    if (!copied && markdownOutput) {
+      try {
+        markdownOutput.focus();
+        markdownOutput.select();
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (copied) {
+      if (copyMdLabel) copyMdLabel.textContent = '✓ Đã sao chép';
+      if (copyStatusLive) {
+        copyStatusLive.textContent = `Đã sao chép nội dung Markdown của ${item.outName} vào bộ nhớ tạm.`;
+      }
+      if (copyResetTimer) clearTimeout(copyResetTimer);
+      copyResetTimer = setTimeout(() => {
+        if (copyMdLabel) copyMdLabel.textContent = 'Sao chép Markdown';
+      }, 2200);
+    } else {
+      showAlert(
+        'Không thể tự động sao chép',
+        'Trình duyệt không cấp quyền clipboard tự động. Thầy/cô hãy bấm vào khung mã Markdown bên dưới rồi nhấn Ctrl+A và Ctrl+C.',
+        'warning'
+      );
+    }
+  };
+
+  const handleDownloadCurrentMd = () => {
+    const item = convertedItems[selectedResultIndex];
+    if (!item) return;
+    const blob = new Blob([item.result.markdown], {
+      type: 'text/markdown;charset=utf-8',
+    });
+    downloadFile(blob, item.outName);
+  };
+
+  const handleDownloadZip = async () => {
+    if (convertedItems.length <= 1) return;
+    try {
+      if (!cachedZipBlob) {
+        showLoader('Đang nén các tệp Markdown thành gói ZIP...', 80);
         const JSZip = (await import('jszip')).default;
         const zip = new JSZip();
-        const usedNames = new Set<string>();
-
-        for (let i = 0; i < state.files.length; i++) {
-          const file = state.files[i];
-          showLoader(
-            trText('Converting {{n}}/{{length}}: {{name}}...', {
-              n: i + 1,
-              length: state.files.length,
-              name: file.name,
-            })
-          );
-
-          const markdown = await pymupdf.pdfToMarkdown(file, { includeImages });
-          const baseName = file.name.replace(/\.pdf$/i, '');
-          const zipEntryName = deduplicateFileName(`${baseName}.md`, usedNames);
-          zip.file(zipEntryName, markdown);
+        for (const item of convertedItems) {
+          zip.file(item.outName, item.result.markdown);
         }
-
-        showLoader('Creating ZIP archive...');
-        const zipBlob = await zip.generateAsync({ type: 'blob' });
-
-        downloadFile(zipBlob, 'markdown-files.zip');
+        cachedZipBlob = await zip.generateAsync({ type: 'blob' });
         hideLoader();
-
-        showAlert(
-          'Conversion Complete',
-          trText('Successfully converted {{length}} PDF(s) to Markdown.', {
-            length: state.files.length,
-          }),
-          'success',
-          () => resetState()
-        );
       }
+      downloadFile(cachedZipBlob, 'pdf-sang-markdown.zip');
     } catch (e: unknown) {
       hideLoader();
       showAlert(
-        'Error',
-        trText('An error occurred during conversion. Error: {{error}}', {
-          error: e instanceof Error ? e.message : String(e),
-        })
+        'Lỗi tạo tệp ZIP',
+        e instanceof Error ? e.message : 'Không thể đóng gói tệp ZIP.'
       );
     }
   };
 
   const handleFileSelect = (files: FileList | null) => {
-    if (files && files.length > 0) {
-      const pdfFiles = Array.from(files).filter(
-        (f) =>
-          f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')
+    if (!files || files.length === 0) return;
+
+    const allFiles = Array.from(files);
+    const pdfFiles = allFiles.filter(
+      (f) =>
+        f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')
+    );
+
+    if (pdfFiles.length === 0) {
+      showAlert(
+        'Tệp không hợp lệ',
+        'Vui lòng chọn tệp có định dạng PDF (.pdf) từ máy tính hoặc điện thoại.'
       );
-      state.files = [...state.files, ...pdfFiles];
-      updateUI();
+      return;
     }
+
+    if (pdfFiles.length < allFiles.length) {
+      showAlert(
+        'Đã bỏ qua tệp không phải PDF',
+        `Đã nạp ${pdfFiles.length} tệp PDF hợp lệ và bỏ qua ${allFiles.length - pdfFiles.length} tệp sai định dạng.`,
+        'warning'
+      );
+    }
+
+    state.files = [...state.files, ...pdfFiles];
+    clearResults();
+    updateUI();
   };
 
   if (fileInput && dropZone) {
@@ -206,21 +481,18 @@ onPageReady(() => {
 
     dropZone.addEventListener('dragover', (e) => {
       e.preventDefault();
-      dropZone.classList.add('bg-gray-700');
+      dropZone.classList.add('is-dragover');
     });
 
     dropZone.addEventListener('dragleave', (e) => {
       e.preventDefault();
-      dropZone.classList.remove('bg-gray-700');
+      dropZone.classList.remove('is-dragover');
     });
 
     dropZone.addEventListener('drop', (e) => {
       e.preventDefault();
-      dropZone.classList.remove('bg-gray-700');
-      const files = e.dataTransfer?.files;
-      if (files && files.length > 0) {
-        handleFileSelect(files);
-      }
+      dropZone.classList.remove('is-dragover');
+      handleFileSelect(e.dataTransfer?.files ?? null);
     });
 
     fileInput.addEventListener('click', () => {
@@ -228,7 +500,7 @@ onPageReady(() => {
     });
   }
 
-  if (addMoreBtn) {
+  if (addMoreBtn && fileInput) {
     addMoreBtn.addEventListener('click', () => {
       fileInput.click();
     });
@@ -242,5 +514,27 @@ onPageReady(() => {
 
   if (processBtn) {
     processBtn.addEventListener('click', convert);
+  }
+
+  if (copyMdBtn) {
+    copyMdBtn.addEventListener('click', handleCopyMarkdown);
+  }
+
+  if (downloadMdBtn) {
+    downloadMdBtn.addEventListener('click', handleDownloadCurrentMd);
+  }
+
+  if (downloadZipBtn) {
+    downloadZipBtn.addEventListener('click', handleDownloadZip);
+  }
+
+  if (resultFileSelect) {
+    resultFileSelect.addEventListener('change', () => {
+      const idx = parseInt(resultFileSelect.value, 10);
+      if (!Number.isNaN(idx) && idx >= 0 && idx < convertedItems.length) {
+        selectedResultIndex = idx;
+        renderSelectedResult();
+      }
+    });
   }
 });

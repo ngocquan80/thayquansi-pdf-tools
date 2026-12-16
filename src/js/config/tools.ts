@@ -1,4 +1,4 @@
-// Curated 10 essential client-side PDF tools for Vietnamese teachers (thayquansi.id.vn)
+// Curated 12 essential client-side PDF tools for Vietnamese teachers (thayquansi.id.vn)
 const baseCategories = [
   {
     name: 'Popular Tools',
@@ -38,6 +38,19 @@ const baseCategories = [
         name: 'PDF to JPG',
         icon: 'ph-file-image',
         subtitle: 'Convert each PDF page into a JPG image.',
+      },
+      {
+        href: import.meta.env.BASE_URL + 'pdf-to-markdown',
+        name: 'PDF to Markdown',
+        icon: 'ph-file-md',
+        subtitle: 'Convert PDF text, headings, and tables to Markdown.',
+      },
+      {
+        href: import.meta.env.BASE_URL + 'markdown-html-to-pdf',
+        name: 'Markdown / HTML to PDF',
+        icon: 'ph-file-code',
+        subtitle:
+          'Convert Markdown (with KaTeX math) or HTML into crisp A4 PDF locally.',
       },
       {
         href: import.meta.env.BASE_URL + 'compress-pdf',

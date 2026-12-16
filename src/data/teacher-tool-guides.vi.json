@@ -21,11 +21,11 @@
   "home": {
     "path": "/",
     "title": "Tiện ích PDF 0đ cho Giáo viên | thayquansi.id.vn",
-    "description": "Bộ 10 công cụ ghép, tách, nén, xoay, in 2 trang/A4 và chèn chữ chìm PDF miễn phí 0đ cho giáo viên. Xử lý 100% trên trình duyệt, không gửi đề lên mạng.",
+    "description": "Bộ 12 công cụ ghép, tách, nén, xoay, chuyển đổi hai chiều PDF ↔ Markdown/HTML chuẩn A4, in 2 trang/A4 và chèn chữ chìm PDF miễn phí 0đ cho giáo viên. Xử lý 100% trên trình duyệt, không gửi đề lên mạng.",
     "appleTitle": "Tiện ích PDF 0đ",
     "appName": "Tiện ích PDF 0đ cho Giáo viên",
-    "appDescription": "Bộ 10 tiện ích xử lý PDF miễn phí 0đ dành cho giáo viên Việt Nam, chạy hoàn toàn cục bộ trên trình duyệt bằng WebAssembly và JavaScript, không tải tệp lên máy chủ.",
-    "categoryHeading": "10 công cụ PDF thiết yếu cho Giáo viên"
+    "appDescription": "Bộ 12 tiện ích xử lý PDF miễn phí 0đ dành cho giáo viên Việt Nam, chạy hoàn toàn cục bộ trên trình duyệt bằng WebAssembly và JavaScript, không tải tệp lên máy chủ.",
+    "categoryHeading": "12 công cụ PDF thiết yếu cho Giáo viên"
   },
   "tools": [
     {
@@ -92,7 +92,7 @@
           "a": "Không. Công cụ cắt trực tiếp cấu trúc trang gốc của PDF nên văn bản, bảng biểu và công thức toán giữ nguyên độ sắc nét như tệp ban đầu."
         }
       ],
-      "related": ["merge-pdf", "organize-pdf", "pdf-to-jpg", "compress-pdf"]
+      "related": ["merge-pdf", "organize-pdf", "pdf-to-jpg", "pdf-to-markdown"]
     },
     {
       "slug": "organize-pdf",
@@ -224,7 +224,73 @@
           "a": "Thầy/cô dùng công cụ Tách trang PDF lấy riêng 1–2 trang đó trước, sau đó chuyển sang JPG sẽ nhanh hơn rất nhiều."
         }
       ],
-      "related": ["split-pdf", "image-to-pdf", "compress-pdf"]
+      "related": ["split-pdf", "pdf-to-markdown", "image-to-pdf", "compress-pdf"]
+    },
+    {
+      "slug": "pdf-to-markdown",
+      "icon": "ph-file-md",
+      "cardName": "PDF sang Markdown",
+      "cardSubtitle": "Chuyển văn bản, tiêu đề và bảng biểu PDF sang Markdown (.md) để dán vào AI, Obsidian hoặc soạn học liệu web.",
+      "title": "Chuyển PDF sang Markdown miễn phí, giữ bảng | PDF 0đ",
+      "description": "Chuyển giáo án, đề cương, công văn PDF sang Markdown (.md) giữ nguyên tiêu đề, danh sách và bảng biểu ngay trên trình duyệt bằng PyMuPDF4LLM cục bộ, không gửi tệp lên mạng.",
+      "appleTitle": "PDF sang Markdown",
+      "breadcrumbName": "PDF sang Markdown",
+      "appName": "Chuyển PDF sang Markdown miễn phí 0đ — Tiện ích PDF 0đ",
+      "scenarios": [
+        "Chuyển nhanh đề cương ôn tập, giáo án hoặc tài liệu chuyên môn dạng PDF sang văn bản Markdown sạch để dán trực tiếp vào ChatGPT, Gemini, NotebookLM soạn câu hỏi và tóm tắt bài học.",
+        "Trích xuất nội dung có cấu trúc (tiêu đề #, danh sách, bảng biểu |...|) từ công văn, kế hoạch năm học PDF để lưu vào Obsidian, Notion hoặc đăng tải lên blog học liệu cá nhân.",
+        "Chuyển đổi hàng loạt nhiều tệp PDF đề tham khảo cùng lúc thành bộ tệp .md đóng gói ZIP mà không phải tải tài liệu nội bộ lên máy chủ bên thứ ba."
+      ],
+      "steps": [
+        "Bấm Chọn tệp từ máy hoặc kéo thả một hay nhiều tệp PDF vào khung làm việc.",
+        "Chọn giữ dấu ngắt trang (---) nếu muốn đối chiếu từng trang và để tắt tùy chọn nhúng ảnh Base64 để tệp .md gọn nhẹ.",
+        "Bấm Chuyển sang Markdown, xem trước ngay trên màn hình rồi bấm Sao chép Markdown 1 chạm hoặc tải về tệp .md / gói ZIP."
+      ],
+      "techNote": "Công cụ chạy lõi PyMuPDF4LLM biên dịch WebAssembly (Pyodide) hoàn toàn trong Web Worker cục bộ trên trình duyệt. Lần đầu sử dụng sẽ tải ~28 MB bộ máy cùng nguồn và tự lưu đệm ngoại tuyến cho các lần sau; tệp PDF không bao giờ rời khỏi máy thầy/cô.",
+      "faqs": [
+        {
+          "q": "Vì sao chuyển một số tệp PDF sang Markdown lại báo cảnh báo trống hoặc ít chữ?",
+          "a": "Công cụ đọc trực tiếp lớp văn bản bên trong PDF. Nếu tệp PDF là ảnh chụp điện thoại hoặc bản scan giấy chưa nhận dạng chữ (OCR), bên trong chỉ có ảnh chứ không có lớp chữ. Công cụ sẽ tự phát hiện và báo cảnh báo để thầy/cô xử lý OCR trước."
+        },
+        {
+          "q": "Khi nào nên bật tùy chọn Nhúng hình ảnh dạng Base64?",
+          "a": "Nếu thầy/cô chuyển PDF để dán vào AI (ChatGPT, Gemini) hoặc biên tập chữ trong Obsidian, nên giữ tắt để mã Markdown sạch, ngắn và không tốn dung lượng. Chỉ bật khi cần giữ luôn hình minh họa nhúng gọn trong cùng một tệp .md duy nhất."
+        }
+      ],
+      "related": ["markdown-html-to-pdf", "split-pdf", "pdf-to-jpg", "compress-pdf"]
+    },
+    {
+      "slug": "markdown-html-to-pdf",
+      "icon": "ph-file-code",
+      "cardName": "Markdown / HTML sang PDF",
+      "cardSubtitle": "Chuyển tệp hoặc văn bản .md (hỗ trợ công thức KaTeX) và .html sang PDF chuẩn A4 ngay trên máy.",
+      "title": "Chuyển Markdown, HTML sang PDF chuẩn A4 (có KaTeX) | PDF 0đ",
+      "description": "Chuyển tệp hoặc văn bản Markdown (.md có công thức Toán/Vật lí KaTeX, bảng biểu) và HTML sang PDF chuẩn A4 vector sắc nét ngay trên trình duyệt, 100% cục bộ không gửi tệp lên mạng.",
+      "appleTitle": "MD / HTML sang PDF",
+      "breadcrumbName": "Markdown / HTML sang PDF",
+      "appName": "Chuyển Markdown & HTML sang PDF chuẩn A4 0đ — Tiện ích PDF 0đ",
+      "scenarios": [
+        "Xuất nhanh phiếu học tập, đề ôn tập Toán/Vật lí/Hóa học viết bằng Markdown (hoặc xuất từ AI) có công thức LaTeX ($...$, $$...$$) sang PDF chuẩn A4 để in phát cho học sinh.",
+        "Chuyển kế hoạch bài dạy (KHBD), bảng phân công hoặc tài liệu định dạng HTML sang PDF đen trắng (phong cách Times) gọn gàng mà không vỡ bảng hay nhảy trang.",
+        "Chèn dấu ngắt trang <!-- pagebreak --> giữa phần Đề bài và phần Hướng dẫn chấm để xuất thành một tệp PDF rõ ràng ngay trên máy không gửi đề lên máy chủ."
+      ],
+      "steps": [
+        "Chọn chế độ Markdown (.md + KaTeX) hoặc HTML (.html), sau đó dán nội dung hoặc bấm Chọn tệp từ máy (hoặc kéo thả trực tiếp vào khung soạn).",
+        "Chỉnh tên tệp PDF đích, khổ giấy A4/A5, hướng dọc/ngang, cỡ lề, kiểu trình bày (Drafting Paper hoặc Đề thi đen trắng Times) và kiểm tra ngay ở khung Xem trước trang in A4.",
+        "Bấm Xuất / Lưu thành PDF, chọn đích Lưu dưới dạng PDF (Save as PDF) trong hộp thoại in của trình duyệt để lưu tệp PDF vector sắc nét về máy."
+      ],
+      "techNote": "Công cụ kết xuất cục bộ 100% trong trình duyệt bằng markdown-it, KaTeX (phông toán .woff2 tự lưu trữ) và DOMPurify chống XSS, đồng thời tự động chặn liên kết tải ảnh/tài nguyên từ mạng ngoài để không phát sinh yêu cầu ra Internet. Đầu ra PDF qua nhân in của trình duyệt giữ nguyên chữ dạng vector sắc nét, tìm kiếm và sao chép được.",
+      "faqs": [
+        {
+          "q": "Vì sao khi bấm Xuất / Lưu thành PDF lại mở hộp thoại in của trình duyệt thay vì tự tải xuống?",
+          "a": "Nhờ dùng trực tiếp nhân in vector (@media print) của Chrome/Edge ngay trên máy, tệp PDF xuất ra sắc nét, nhẹ, bôi đen tìm kiếm được chữ và công thức KaTeX mà không cần gửi tài liệu lên máy chủ trả phí hay chụp ảnh mờ bằng html2canvas."
+        },
+        {
+          "q": "Nếu tôi cần chuyển hàng chục tệp .md / .html thành PDF cùng lúc không bấm tay từng tệp thì làm thế nào?",
+          "a": "Trong kho mã nguồn mở AGPL-3.0 của dự án có sẵn script cục bộ scripts/batch-md-html-to-pdf.mjs dùng chung khuôn in A4 và Edge/Chrome Headless có sẵn trên Windows để xuất hàng loạt miễn phí 0đ ngay trên máy tính cá nhân."
+        }
+      ],
+      "related": ["pdf-to-markdown", "n-up-pdf", "merge-pdf", "add-watermark"]
     },
     {
       "slug": "compress-pdf",

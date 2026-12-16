@@ -1284,13 +1284,6 @@ body.lp ::selection {
   }
 }
 
-@media (min-width: 1200px) {
-  .lp #tool-grid:not(.compact-mode) .category-tools,
-  .lp #tool-grid:not(.compact-mode) #search-results {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
-
 .lp #tool-grid:not(.compact-mode) .tool-card {
   display: flex;
   flex-direction: column;

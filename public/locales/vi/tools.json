@@ -1,7 +1,7 @@
 {
   "categories": {
     "favorites": "Yêu thích",
-    "popularTools": "10 công cụ PDF thiết yếu cho Giáo viên",
+    "popularTools": "12 công cụ PDF thiết yếu cho Giáo viên",
     "editAnnotate": "Chỉnh sửa & Ghi chú",
     "convertToPdf": "Chuyển đổi sang PDF",
     "convertFromPdf": "Chuyển đổi từ PDF",
@@ -859,6 +859,10 @@
     "acceptedFormats": "Tệp PPTX, PPT, ODP",
     "convertButton": "Chuyển đổi sang PDF"
   },
+  "markdownHtmlToPdf": {
+    "name": "Markdown / HTML sang PDF",
+    "subtitle": "Chuyển tệp hoặc văn bản .md (hỗ trợ công thức KaTeX) và .html sang PDF chuẩn A4 ngay trên máy."
+  },
   "markdownToPdf": {
     "name": "Markdown sang PDF",
     "subtitle": "Viết hoặc dán Markdown và xuất nó thành PDF được định dạng đẹp.",
@@ -1132,7 +1136,18 @@
   },
   "pdfToMarkdown": {
     "name": "PDF sang Markdown",
-    "subtitle": "Chuyển đổi văn bản và bảng PDF sang định dạng Markdown."
+    "subtitle": "Chuyển văn bản, tiêu đề và bảng biểu PDF sang Markdown (.md) để dán vào AI, Obsidian hoặc soạn học liệu web.",
+    "firstLoadNote": "Lần đầu bấm chuyển đổi, trình duyệt sẽ tải bộ máy PyMuPDF4LLM cục bộ (~28 MB) và lưu đệm sẵn cho các lần sau. Tệp PDF của thầy/cô không bao giờ rời khỏi máy.",
+    "pageBreaksLabel": "Chèn dấu ngắt trang (---) giữa các trang",
+    "pageBreaksHint": "Mặc định bật — giúp dễ đối chiếu từng trang giáo án, đề cương hoặc tách đoạn khi nạp vào AI.",
+    "includeImagesLabel": "Nhúng hình ảnh dạng Base64 vào tệp .md",
+    "includeImagesHint": "Mặc định tắt để tệp nhẹ và dễ dán vào ChatGPT/Gemini/Obsidian. Bật nếu cần giữ ảnh minh họa ngay trong cùng 1 tệp .md.",
+    "convertButton": "Chuyển sang Markdown",
+    "resultHeading": "Kết quả Markdown",
+    "copyButton": "Sao chép Markdown",
+    "downloadMdButton": "Tải tệp .md",
+    "downloadZipButton": "Tải toàn bộ (.zip)",
+    "selectResultFile": "Chọn tệp để xem trước & sao chép:"
   },
   "preparePdfForAi": {
     "name": "Chuẩn bị PDF cho AI",

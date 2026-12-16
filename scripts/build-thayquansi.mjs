@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
  * Build script for pdf.thayquansi.id.vn (BentoPDF v2.8.12 slim air-gapped teacher edition)
- * - Compiles ONLY the 10 curated teacher tools + simple-index.html + 404.html
- * - Keeps dist/pdfjs-viewer/wasm/ (openjpeg.wasm, qcms_bg.wasm) while pruning heavy unused assets
+ * - Compiles ONLY the 12 curated teacher tools + simple-index.html + 404.html
+ * - Keeps dist/pdfjs-viewer/wasm/ (openjpeg.wasm, qcms_bg.wasm) and extracts slim PyMuPDF4LLM
+ *   runtime (~28.1 MiB, 7 files + LICENSE.txt, max file 16.44 MiB) to dist/wasm/pymupdf/
  * - Replaces upstream SEO/Related/FAQ sections with bespoke Vietnamese teacher guides & cross-links
- * - Pre-renders 10 static tool cards on / with clean extensionless URLs (/<slug>)
+ * - Pre-renders 12 static tool cards on / with clean extensionless URLs (/<slug>)
  * - Supports ALLOW_INDEXING=true|false (default false: fail-closed 3-layer noindex for Gate 3 pilot)
  * - Auto-detects public/images/og-pdf-tools.png (clean summary fallback when absent; zero orphan width/height)
  * - Copies full AGPL-3.0 LICENSE to dist/LICENSE.txt and CHANGES_THAYQUANSI.md to dist/CHANGES_THAYQUANSI.md, and enforces STRICT_DEPLOY source repo URL
@@ -18,6 +19,10 @@ import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 import { processPage } from './content-segments.mjs';
 import { applyServerTranslations } from './server-translations.mjs';
+import {
+  preparePyMuPdfSlim,
+  PYMUPDF_REQUIRED_DIST_FILES,
+} from './prepare-pymupdf-slim.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
@@ -64,7 +69,7 @@ const env = {
   VITE_SOURCE_REPO_URL: rawSourceRepoUrl,
   SITE_URL,
   VITE_WASM_CPDF_URL: '/',
-  VITE_WASM_PYMUPDF_URL: '',
+  VITE_WASM_PYMUPDF_URL: '/wasm/pymupdf/',
   VITE_WASM_GS_URL: '',
 };
 
@@ -118,16 +123,35 @@ if (fs.existsSync(localesDir)) {
   console.log('  pruned dist/locales/ to [vi] only');
 }
 
-// Keep only merge.worker.js in dist/workers/
+// Keep only merge.worker.js and pymupdf-markdown.worker.js in dist/workers/
+const KEEP_WORKERS = new Set([
+  'merge.worker.js',
+  'pymupdf-markdown.worker.js',
+]);
 const workersDir = path.join(distDir, 'workers');
 if (fs.existsSync(workersDir)) {
   for (const entry of fs.readdirSync(workersDir)) {
-    if (entry !== 'merge.worker.js') {
+    if (!KEEP_WORKERS.has(entry)) {
       fs.rmSync(path.join(workersDir, entry), { force: true });
     }
   }
-  console.log('  pruned dist/workers/ to [merge.worker.js] only');
+  console.log(
+    '  pruned dist/workers/ to [merge.worker.js, pymupdf-markdown.worker.js] only'
+  );
 }
+
+// Extract minimal Pyodide + PyMuPDF + pymupdf4llm assets (~28.1 MiB, 0 CDN leaks)
+const pymupdfSummary = preparePyMuPdfSlim({
+  repoRoot,
+  targetDir: path.join(distDir, 'wasm', 'pymupdf'),
+});
+console.log(
+  `  prepared dist/wasm/pymupdf/ (${pymupdfSummary.fileCount} files, ${(
+    pymupdfSummary.totalBytes / 1048576
+  ).toFixed(2)} MiB; largest=${pymupdfSummary.maxFileName} ${(
+    pymupdfSummary.maxFileBytes / 1048576
+  ).toFixed(2)} MiB)`
+);
 
 // Keep required favicons + optional Drafting Paper OG image in dist/images/
 const KEEP_IMAGES = new Set([
@@ -153,13 +177,17 @@ if (fs.existsSync(imagesDir)) {
   );
 }
 
-// Remove legacy IE SVG/WOFF/TTF fonts from Phosphor Icons; modern browsers use Phosphor-*.woff2
+// Remove legacy IE SVG/WOFF/TTF fonts from Phosphor Icons and legacy WOFF/TTF from KaTeX;
+// modern browsers use Phosphor-*.woff2 and KaTeX_*.woff2
 const assetsDir = path.join(distDir, 'assets');
 if (fs.existsSync(assetsDir)) {
   for (const entry of fs.readdirSync(assetsDir)) {
-    if (/^Phosphor-.*\.(svg|woff|ttf)$/i.test(entry)) {
+    if (
+      /^Phosphor-.*\.(svg|woff|ttf)$/i.test(entry) ||
+      /^KaTeX_.*\.(woff|ttf)$/i.test(entry)
+    ) {
       fs.rmSync(path.join(assetsDir, entry), { force: true });
-      console.log(`  removed legacy Phosphor font dist/assets/${entry}`);
+      console.log(`  removed legacy font dist/assets/${entry}`);
     }
   }
   for (const entry of fs.readdirSync(assetsDir)) {
@@ -171,11 +199,15 @@ if (fs.existsSync(assetsDir)) {
         /,?\s*url\([^)]*Phosphor-[^)]*\.(svg#Phosphor|woff|ttf)\)\s*format\(["'][^"']+["']\)/gi,
         ''
       )
+      .replace(
+        /,?\s*url\([^)]*KaTeX_[^)]*\.(woff|ttf)\)\s*format\(["'][^"']+["']\)/gi,
+        ''
+      )
       .replace(/src:\s*,/gi, 'src:');
     if (cleanedCss !== originalCss) {
       fs.writeFileSync(cssPath, cleanedCss, 'utf8');
       console.log(
-        `  stripped legacy Phosphor font references from dist/assets/${entry}`
+        `  stripped legacy Phosphor/KaTeX font references from dist/assets/${entry}`
       );
     }
   }
@@ -198,9 +230,14 @@ fs.copyFileSync(
   path.join(distDir, 'CHANGES_THAYQUANSI.md')
 );
 
+const BASE_CSP =
+  "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; frame-src 'self' blob:; frame-ancestors 'none'; form-action 'none'";
+const PYODIDE_SCOPED_CSP =
+  "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; frame-src 'self' blob:; frame-ancestors 'none'; form-action 'none'";
+
 const headerLines = [
   '/*',
-  "  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; frame-src 'self' blob:; frame-ancestors 'none'; form-action 'none'",
+  `  Content-Security-Policy: ${BASE_CSP}`,
   '  X-Frame-Options: DENY',
   '  X-Content-Type-Options: nosniff',
   '  Referrer-Policy: strict-origin-when-cross-origin',
@@ -212,11 +249,26 @@ if (!ALLOW_INDEXING) {
 }
 headerLines.push(
   '',
+  '/pdf-to-markdown',
+  '  ! Content-Security-Policy',
+  `  Content-Security-Policy: ${PYODIDE_SCOPED_CSP}`,
+  '',
+  '/pdf-to-markdown.html',
+  '  ! Content-Security-Policy',
+  `  Content-Security-Policy: ${PYODIDE_SCOPED_CSP}`,
+  '',
+  '/workers/pymupdf-markdown.worker.js',
+  '  ! Content-Security-Policy',
+  `  Content-Security-Policy: ${PYODIDE_SCOPED_CSP}`,
+  '',
   '/assets/*',
   '  Cache-Control: public, max-age=31536000, immutable',
   '',
   '/pdfjs-viewer/wasm/*',
   '  Cache-Control: public, max-age=86400',
+  '',
+  '/wasm/pymupdf/*',
+  '  Cache-Control: public, max-age=604800',
   '',
   '/*.wasm',
   '  Cache-Control: public, max-age=86400',
@@ -234,6 +286,9 @@ if (ALLOW_INDEXING) {
     '  X-Robots-Tag: noindex, nofollow',
     '',
     '/LICENSE.txt',
+    '  X-Robots-Tag: noindex, nofollow',
+    '',
+    '/wasm/pymupdf/LICENSE.txt',
     '  X-Robots-Tag: noindex, nofollow',
     '',
     '/CHANGES_THAYQUANSI.md',
@@ -288,7 +343,7 @@ fs.writeFileSync(
       name: 'Tiện ích PDF 0đ cho Giáo viên',
       short_name: 'PDF 0đ',
       description:
-        'Bộ 10 tiện ích xử lý PDF miễn phí 0đ dành cho giáo viên Việt Nam. Xử lý 100% trên trình duyệt, không gửi tệp lên mạng.',
+        'Bộ 12 tiện ích xử lý PDF miễn phí 0đ dành cho giáo viên Việt Nam. Xử lý 100% trên trình duyệt, không gửi tệp lên mạng.',
       lang: 'vi',
       start_url: '/',
       display: 'standalone',
@@ -523,7 +578,7 @@ function buildPrerenderedToolGridHtml() {
             <i data-lucide="chevron-down" class="category-chevron w-5 h-5 text-[var(--ds-color-secondary)] transition-transform duration-300" aria-hidden="true"></i>
           </button>
         </h2>
-        <div class="category-tools grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+        <div class="category-tools grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
           ${cards}
         </div>
       </div>`;
@@ -933,9 +988,10 @@ if (ALLOW_INDEXING) {
   } else {
     const sm = fs.readFileSync(sitemapPath, 'utf8');
     const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    if (locs.length !== 11) {
+    const expectedSitemapCount = guidesData.tools.length + 1;
+    if (locs.length !== expectedSitemapCount) {
       seoViolations.push(
-        `ALLOW_INDEXING=true: sitemap.xml expected 11 URLs, found ${locs.length}`
+        `ALLOW_INDEXING=true: sitemap.xml expected ${expectedSitemapCount} URLs, found ${locs.length}`
       );
     }
     if (locs.some((u) => /\.html$|\/404|LICENSE|CHANGES_THAYQUANSI/i.test(u))) {
@@ -983,7 +1039,12 @@ try {
 
 const unexpectedFonts = finalFiles
   .map((f) => path.relative(distDir, f).replace(/\\/g, '/'))
-  .filter((rel) => /^assets\/.*\.woff2?$/i.test(rel) && /cyrillic|greek|hebrew|math|symbols/i.test(rel));
+  .filter(
+    (rel) =>
+      /^assets\/.*\.woff2?$/i.test(rel) &&
+      !/^assets\/KaTeX_/i.test(rel) &&
+      /cyrillic|greek|hebrew|math|symbols/i.test(rel)
+  );
 if (unexpectedFonts.length > 0) {
   seoViolations.push(`Unexpected non-Vietnamese/Latin font subsets in dist/: ${unexpectedFonts.join(', ')}`);
 }
@@ -1008,6 +1069,22 @@ if (oversized.length > 0) {
   failed = true;
 }
 
+const rootHeaderBlockCheck = builtHeaders.split('\n\n')[0];
+if (/'unsafe-eval'/i.test(rootHeaderBlockCheck)) {
+  seoViolations.push(
+    '_headers: root /* CSP must NOT allow unsafe-eval (keep scoped to /pdf-to-markdown only)'
+  );
+}
+if (
+  !/\/pdf-to-markdown\n {2}! Content-Security-Policy\n {2}Content-Security-Policy:[^\n]*'unsafe-eval'/.test(
+    builtHeaders
+  )
+) {
+  seoViolations.push(
+    '_headers: missing scoped Pyodide CSP override for /pdf-to-markdown'
+  );
+}
+
 const requiredDistFiles = [
   '_headers',
   'LICENSE.txt',
@@ -1016,6 +1093,8 @@ const requiredDistFiles = [
   'site.webmanifest',
   'pdfjs-viewer/wasm/openjpeg.wasm',
   'pdfjs-viewer/wasm/qcms_bg.wasm',
+  'workers/pymupdf-markdown.worker.js',
+  ...PYMUPDF_REQUIRED_DIST_FILES,
 ];
 for (const reqFile of requiredDistFiles) {
   if (!fs.existsSync(path.join(distDir, reqFile))) {

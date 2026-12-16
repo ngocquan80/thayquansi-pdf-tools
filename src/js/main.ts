@@ -223,6 +223,7 @@ const init = async () => {
     'HEIC to PDF': 'tools:heicToPdf',
     'TIFF to PDF': 'tools:tiffToPdf',
     'Text to PDF': 'tools:textToPdf',
+    'Markdown / HTML to PDF': 'tools:markdownHtmlToPdf',
     'JSON to PDF': 'tools:jsonToPdf',
     'PDF to JPG': 'tools:pdfToJpg',
     'PDF to PNG': 'tools:pdfToPng',
@@ -632,7 +633,7 @@ const init = async () => {
 
       const toolsContainer = document.createElement('div');
       toolsContainer.className =
-        'category-tools grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6';
+        'category-tools grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5';
 
       const isCollapsed = collapsedCategories.includes(category.name);
       if (isCollapsed) {
@@ -692,7 +693,7 @@ const init = async () => {
     const searchResultsContainer = document.createElement('div');
     searchResultsContainer.id = 'search-results';
     searchResultsContainer.className =
-      'hidden grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6 col-span-full';
+      'hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5 col-span-full';
     dom.toolGrid.insertBefore(searchResultsContainer, dom.toolGrid.firstChild);
     renderFavorites();
     updateFavoritesHint();

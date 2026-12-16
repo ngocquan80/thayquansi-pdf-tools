@@ -601,6 +601,72 @@ function flattenPagesPlugin(): Plugin {
   };
 }
 
+function pymupdfSlimDevPlugin(): Plugin {
+  const ALLOWED_SLIM_FILES = new Set([
+    'pyodide.js',
+    'pyodide-lock.json',
+    'pyodide.asm.js',
+    'pyodide.asm.wasm',
+    'python_stdlib.zip',
+    'pymupdf-1.26.3-cp313-none-pyodide_2025_0_wasm32.whl',
+    'pymupdf4llm-0.0.27-py3-none-any.whl',
+    'LICENSE.txt',
+  ]);
+  const MIME_BY_EXT: Record<string, string> = {
+    '.js': 'application/javascript; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
+    '.wasm': 'application/wasm',
+    '.zip': 'application/zip',
+    '.whl': 'application/octet-stream',
+    '.txt': 'text/plain; charset=utf-8',
+  };
+  const pkgRoot = resolve(__dirname, 'node_modules/@bentopdf/pymupdf-wasm');
+
+  return {
+    name: 'pymupdf-slim-dev',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (!req.url) return next();
+        const pathname = req.url.split('?')[0];
+        const prefix = '/wasm/pymupdf/';
+        if (!pathname.startsWith(prefix)) return next();
+
+        const fileName = pathname.slice(prefix.length);
+        if (!ALLOWED_SLIM_FILES.has(fileName)) return next();
+
+        const srcPath =
+          fileName === 'LICENSE.txt'
+            ? resolve(pkgRoot, 'LICENSE')
+            : resolve(pkgRoot, 'assets', fileName);
+
+        if (!fs.existsSync(srcPath)) return next();
+
+        const ext = fileName.slice(fileName.lastIndexOf('.')).toLowerCase();
+        res.setHeader(
+          'Content-Type',
+          MIME_BY_EXT[ext] || 'application/octet-stream'
+        );
+        res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+
+        if (fileName === 'pyodide.js') {
+          const patched = fs
+            .readFileSync(srcPath, 'utf8')
+            .replace(
+              'n.setCdnUrl(`https://cdn.jsdelivr.net/pyodide/v${d.version}/full/`)',
+              'n.setCdnUrl(r.indexURL)'
+            )
+            .replace(/\r?\n?\/\/# sourceMappingURL=pyodide\.mjs\.map\s*$/m, '\n');
+          res.end(patched);
+          return;
+        }
+
+        fs.createReadStream(srcPath).pipe(res);
+      });
+    },
+  };
+}
+
 function swPrecachePlugin(): Plugin {
   const workerAssetPattern = /^assets\/pdf\.worker(\.min)?-[\w-]+\.m?js$/;
   const placeholderPattern = /const PRECACHE_ASSETS = \[[\s\S]*?\];/;
@@ -745,6 +811,7 @@ export default defineConfig(({ command }) => {
       }),
       languageRouterPlugin(),
       devPageTranslationsPlugin(),
+      pymupdfSlimDevPlugin(),
       ...(process.env.THAYQUANSI_SLIM === 'true'
         ? []
         : [languageRedirectPlugin()]),
@@ -842,6 +909,14 @@ export default defineConfig(({ command }) => {
                   'src/pages/image-to-pdf.html'
                 ),
                 'pdf-to-jpg': resolve(__dirname, 'src/pages/pdf-to-jpg.html'),
+                'pdf-to-markdown': resolve(
+                  __dirname,
+                  'src/pages/pdf-to-markdown.html'
+                ),
+                'markdown-html-to-pdf': resolve(
+                  __dirname,
+                  'src/pages/markdown-html-to-pdf.html'
+                ),
                 'compress-pdf': resolve(
                   __dirname,
                   'src/pages/compress-pdf.html'
