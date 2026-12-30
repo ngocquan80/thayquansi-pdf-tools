@@ -108,7 +108,7 @@
         <button
           id="back-to-tools"
           type="button"
-          class="flex items-center gap-2 text-[var(--ds-color-primary)] hover:text-[var(--ds-color-primary-hover)] mb-5 font-semibold min-h-[44px] py-2"
+          class="flex items-center gap-2 text-[var(--ds-color-primary)] hover:text-[var(--ds-color-primary-hover)] mb-5 min-h-[44px] py-2"
         >
           <i data-lucide="arrow-left" class="cursor-pointer"></i>
           <span class="cursor-pointer" data-i18n="tools.backToTools">
@@ -117,12 +117,12 @@
         </button>
 
         <h1
-          class="font-serif text-2xl sm:text-3xl font-semibold text-[var(--ds-color-heading)] mb-2"
+          class="font-serif text-2xl sm:text-3xl font-bold text-[var(--ds-color-heading)] mb-2"
           data-i18n="tools:addWatermark.name"
         >
           Add Watermark
         </h1>
-        <p class="text-[var(--ds-color-secondary)] text-sm sm:text-base mb-6" data-i18n="tools:addWatermark.subtitle">
+        <p class="text-[var(--ds-color-secondary)] mb-6" data-i18n="tools:addWatermark.subtitle">
           Stamp text or an image over your PDF pages.
         </p>
 
@@ -132,16 +132,16 @@
         >
           <div class="flex flex-col items-center justify-center pt-5 pb-6 px-4 text-center">
             <i class="ph ph-upload-simple text-4xl mb-3 text-[var(--ds-color-primary)]" aria-hidden="true"></i>
-            <p class="mb-2 text-sm text-[var(--ds-color-on-surface)]">
-              <span class="font-semibold text-[var(--ds-color-primary)]" data-i18n="upload.clickToSelect"
+            <p class="mb-2 text-[var(--ds-color-on-surface)]">
+              <span class="text-[var(--ds-color-primary)]" data-i18n="upload.clickToSelect"
                 >Click to select a file</span
               >
               <span data-i18n="upload.orDragAndDrop">or drag and drop</span>
             </p>
-            <p class="text-xs text-[var(--ds-color-secondary)]" data-i18n="upload.hints.pdfFile">
+            <p class="text-[var(--ds-color-secondary)]" data-i18n="upload.hints.pdfFile">
               PDF file
             </p>
-            <p class="text-xs text-[var(--ds-color-secondary)] mt-0.5" data-i18n="upload.filesNeverLeave">
+            <p class="text-[var(--ds-color-secondary)] mt-0.5" data-i18n="upload.filesNeverLeave">
               Your files never leave your device.
             </p>
           </div>
@@ -166,14 +166,14 @@
           <button
             id="editor-back-btn"
             type="button"
-            class="flex items-center gap-2 min-h-[44px] py-2 text-[var(--ds-color-primary)] hover:text-[var(--ds-color-primary-hover)] font-semibold text-sm"
+            class="flex items-center gap-2 min-h-[44px] py-2 text-[var(--ds-color-primary)] hover:text-[var(--ds-color-primary-hover)]"
           >
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
             <span>Đổi tệp khác</span>
           </button>
           <div
             id="editor-file-info"
-            class="text-xs sm:text-sm text-[var(--ds-color-secondary)] truncate max-w-full sm:max-w-[60%]"
+            class="text-[var(--ds-color-secondary)] truncate max-w-full sm:max-w-[60%]"
           ></div>
         </div>
 
@@ -183,7 +183,7 @@
               class="bg-[var(--ds-color-surface)] rounded-[var(--ds-rounded-lg)] border border-[var(--ds-color-border)] p-3 sm:p-4 flex-1 flex flex-col shadow-xs"
             >
               <div class="flex items-center justify-between mb-2 sm:mb-3 gap-2">
-                <span class="text-xs sm:text-sm font-semibold text-[var(--ds-color-heading)]"
+                <span class="text-[var(--ds-color-heading)]"
                   >Xem trước</span
                 >
                 <div class="flex items-center gap-1.5">
@@ -192,18 +192,18 @@
                     type="button"
                     aria-label="Trang trước"
                     disabled
-                    class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[var(--ds-rounded-sm)] hover:bg-[var(--ds-color-surface-muted)] text-[var(--ds-color-heading)] disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
+                    class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[var(--ds-rounded-sm)] hover:bg-[var(--ds-color-surface-muted)] text-[var(--ds-color-heading)] disabled:opacity-35 disabled:cursor-not-allowed"
                   >
                     <i data-lucide="chevron-left" class="w-4 h-4"></i>
                   </button>
-                  <div class="flex items-center gap-1 text-xs text-[var(--ds-color-on-surface)] tabular-nums">
+                  <div class="flex items-center gap-1 text-[var(--ds-color-on-surface)] tabular-nums">
                     <input
                       id="page-num-input"
                       type="number"
                       aria-label="Số trang hiện tại"
                       min="1"
                       value="1"
-                      class="dp-input w-14 min-h-[44px] rounded-[var(--ds-rounded-sm)] text-center text-sm py-1 tabular-nums"
+                      class="dp-input w-14 min-h-[44px] rounded-[var(--ds-rounded-sm)] text-center py-1 tabular-nums"
                     />
                     <span>/ <span id="total-pages">1</span></span>
                   </div>
@@ -212,14 +212,14 @@
                     type="button"
                     aria-label="Trang sau"
                     disabled
-                    class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[var(--ds-rounded-sm)] hover:bg-[var(--ds-color-surface-muted)] text-[var(--ds-color-heading)] disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
+                    class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[var(--ds-rounded-sm)] hover:bg-[var(--ds-color-surface-muted)] text-[var(--ds-color-heading)] disabled:opacity-35 disabled:cursor-not-allowed"
                   >
                     <i data-lucide="chevron-right" class="w-4 h-4"></i>
                   </button>
                 </div>
                 <span
                   id="drag-hint"
-                  class="text-xs text-[var(--ds-color-secondary)] hidden sm:inline"
+                  class="text-[var(--ds-color-secondary)] hidden sm:inline"
                   >Kéo chữ chìm để đặt vị trí</span
                 >
               </div>
@@ -284,40 +284,40 @@
                 <button
                   id="type-text-btn"
                   type="button"
-                  class="flex-1 min-h-[44px] py-2.5 px-3 text-sm font-semibold rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] transition-colors"
+                  class="flex-1 min-h-[44px] py-2.5 px-3 rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)]"
                 >
                   Chữ
                 </button>
                 <button
                   id="type-image-btn"
                   type="button"
-                  class="flex-1 min-h-[44px] py-2.5 px-3 text-sm font-medium rounded-[var(--ds-rounded-sm)] dp-btn-secondary transition-colors"
+                  class="flex-1 min-h-[44px] py-2.5 px-3 rounded-[var(--ds-rounded-sm)] dp-btn-secondary"
                 >
                   Hình ảnh
                 </button>
               </div>
 
               <div>
-                <span class="block mb-1.5 text-sm font-semibold text-[var(--ds-color-heading)]"
+                <span class="block mb-1.5 text-[var(--ds-color-heading)]"
                   >Bố cục</span
                 >
                 <div class="flex gap-2">
                   <button
                     id="layout-single-btn"
                     type="button"
-                    class="flex-1 min-h-[44px] py-2.5 px-3 text-sm font-semibold rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] transition-colors"
+                    class="flex-1 min-h-[44px] py-2.5 px-3 rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)]"
                   >
                     Một dấu
                   </button>
                   <button
                     id="layout-tile-btn"
                     type="button"
-                    class="flex-1 min-h-[44px] py-2.5 px-3 text-sm font-medium rounded-[var(--ds-rounded-sm)] dp-btn-secondary transition-colors"
+                    class="flex-1 min-h-[44px] py-2.5 px-3 rounded-[var(--ds-rounded-sm)] dp-btn-secondary"
                   >
                     Lặp kín trang
                   </button>
                 </div>
-                <p class="text-xs text-[var(--ds-color-secondary)] mt-1.5">
+                <p class="text-[var(--ds-color-secondary)] mt-1.5">
                   Chế độ lặp kín sẽ phủ chữ chìm đều khắp cả trang tài liệu.
                 </p>
               </div>
@@ -333,7 +333,7 @@
                 />
                 <label
                   for="apply-all-pages"
-                  class="text-sm font-medium text-[var(--ds-color-heading)] cursor-pointer"
+                  class="text-[var(--ds-color-heading)] cursor-pointer"
                   data-i18n="tools:addWatermark.applyToAllPages"
                   >Áp dụng cho tất cả trang</label
                 >
@@ -342,7 +342,7 @@
               <div id="page-range-section" class="hidden space-y-1.5">
                 <label
                   for="page-range-input"
-                  class="block text-sm font-semibold text-[var(--ds-color-heading)]"
+                  class="block text-[var(--ds-color-heading)]"
                   >Phạm vi trang cần chèn</label
                 >
                 <input
@@ -351,9 +351,9 @@
                   value=""
                   disabled
                   placeholder="VD: 1-3, 5, 7-9"
-                  class="dp-input w-full min-h-[44px] rounded-[var(--ds-rounded-sm)] p-2.5 text-sm tabular-nums disabled:opacity-50"
+                  class="dp-input w-full min-h-[44px] rounded-[var(--ds-rounded-sm)] p-2.5 tabular-nums disabled:opacity-50"
                 />
-                <p class="text-xs text-[var(--ds-color-secondary)]">
+                <p class="text-[var(--ds-color-secondary)]">
                   Nhập số trang hoặc khoảng trang (VD: 1-3, 5, 7-9). Để trống để áp dụng riêng trang đang xem.
                 </p>
               </div>
@@ -363,21 +363,21 @@
                   <div>
                     <label
                       for="watermark-text"
-                      class="block mb-1.5 text-sm font-semibold text-[var(--ds-color-heading)]"
+                      class="block mb-1.5 text-[var(--ds-color-heading)]"
                       >Nội dung chữ chìm</label
                     >
                     <input
                       type="text"
                       id="watermark-text"
                       placeholder="VD: TÀI LIỆU ÔN TẬP"
-                      class="dp-input w-full min-h-[44px] rounded-[var(--ds-rounded-sm)] p-2.5 text-sm"
+                      class="dp-input w-full min-h-[44px] rounded-[var(--ds-rounded-sm)] p-2.5"
                     />
                   </div>
                   <div class="grid grid-cols-2 gap-3">
                     <div>
                       <label
                         for="font-size"
-                        class="block mb-1.5 text-sm font-semibold text-[var(--ds-color-heading)]"
+                        class="block mb-1.5 text-[var(--ds-color-heading)]"
                         >Font Size</label
                       >
                       <input
@@ -386,13 +386,13 @@
                         value="72"
                         min="10"
                         max="200"
-                        class="dp-input w-full min-h-[44px] rounded-[var(--ds-rounded-sm)] p-2.5 text-sm tabular-nums"
+                        class="dp-input w-full min-h-[44px] rounded-[var(--ds-rounded-sm)] p-2.5 tabular-nums"
                       />
                     </div>
                     <div>
                       <label
                         for="text-color"
-                        class="block mb-1.5 text-sm font-semibold text-[var(--ds-color-heading)]"
+                        class="block mb-1.5 text-[var(--ds-color-heading)]"
                         >Color</label
                       >
                       <input
@@ -406,7 +406,7 @@
                   <div>
                     <label
                       for="opacity-text"
-                      class="block mb-1.5 text-sm font-semibold text-[var(--ds-color-heading)]"
+                      class="block mb-1.5 text-[var(--ds-color-heading)]"
                     >
                       Opacity: <span id="opacity-value-text" class="tabular-nums">0.3</span>
                     </label>
@@ -423,7 +423,7 @@
                   <div>
                     <label
                       for="angle-text"
-                      class="block mb-1.5 text-sm font-semibold text-[var(--ds-color-heading)]"
+                      class="block mb-1.5 text-[var(--ds-color-heading)]"
                     >
                       Angle: <span id="angle-value-text" class="tabular-nums">-45</span>&deg;
                     </label>
@@ -445,20 +445,20 @@
                   <div>
                     <label
                       for="image-watermark-input"
-                      class="block mb-1.5 text-sm font-semibold text-[var(--ds-color-heading)]"
+                      class="block mb-1.5 text-[var(--ds-color-heading)]"
                       >Watermark Image</label
                     >
                     <input
                       type="file"
                       id="image-watermark-input"
                       accept="image/png, image/jpeg"
-                      class="dp-input w-full rounded-[var(--ds-rounded-sm)] p-2 text-sm"
+                      class="dp-input w-full rounded-[var(--ds-rounded-sm)] p-2"
                     />
                   </div>
                   <div>
                     <label
                       for="image-scale"
-                      class="block mb-1.5 text-sm font-semibold text-[var(--ds-color-heading)]"
+                      class="block mb-1.5 text-[var(--ds-color-heading)]"
                     >
                       Scale: <span id="image-scale-value" class="tabular-nums">100</span>%
                     </label>
@@ -475,7 +475,7 @@
                   <div>
                     <label
                       for="opacity-image"
-                      class="block mb-1.5 text-sm font-semibold text-[var(--ds-color-heading)]"
+                      class="block mb-1.5 text-[var(--ds-color-heading)]"
                     >
                       Opacity: <span id="opacity-value-image" class="tabular-nums">0.3</span>
                     </label>
@@ -492,7 +492,7 @@
                   <div>
                     <label
                       for="angle-image"
-                      class="block mb-1.5 text-sm font-semibold text-[var(--ds-color-heading)]"
+                      class="block mb-1.5 text-[var(--ds-color-heading)]"
                     >
                       Angle: <span id="angle-value-image" class="tabular-nums">0</span>&deg;
                     </label>
@@ -513,7 +513,7 @@
                 <div>
                   <label
                     for="tile-gap-x"
-                    class="block mb-1.5 text-sm font-semibold text-[var(--ds-color-heading)]"
+                    class="block mb-1.5 text-[var(--ds-color-heading)]"
                   >
                     Horizontal gap: <span id="tile-gap-x-value" class="tabular-nums">25</span>%
                   </label>
@@ -530,7 +530,7 @@
                 <div>
                   <label
                     for="tile-gap-y"
-                    class="block mb-1.5 text-sm font-semibold text-[var(--ds-color-heading)]"
+                    class="block mb-1.5 text-[var(--ds-color-heading)]"
                   >
                     Vertical gap: <span id="tile-gap-y-value" class="tabular-nums">75</span>%
                   </label>
@@ -547,70 +547,70 @@
               </div>
 
               <div id="position-section">
-                <span class="block mb-1.5 text-sm font-semibold text-[var(--ds-color-heading)]"
+                <span class="block mb-1.5 text-[var(--ds-color-heading)]"
                   >Vị trí nhanh</span
                 >
                 <div class="grid grid-cols-3 gap-1.5">
                   <button
                     type="button"
                     data-pos="0.15,0.15"
-                    class="pos-preset-btn dp-btn-secondary min-h-[44px] py-2 text-xs transition-colors"
+                    class="pos-preset-btn dp-btn-secondary min-h-[44px] py-2"
                   >
                     Trên trái
                   </button>
                   <button
                     type="button"
                     data-pos="0.5,0.15"
-                    class="pos-preset-btn dp-btn-secondary min-h-[44px] py-2 text-xs transition-colors"
+                    class="pos-preset-btn dp-btn-secondary min-h-[44px] py-2"
                   >
                     Trên giữa
                   </button>
                   <button
                     type="button"
                     data-pos="0.85,0.15"
-                    class="pos-preset-btn dp-btn-secondary min-h-[44px] py-2 text-xs transition-colors"
+                    class="pos-preset-btn dp-btn-secondary min-h-[44px] py-2"
                   >
                     Trên phải
                   </button>
                   <button
                     type="button"
                     data-pos="0.15,0.5"
-                    class="pos-preset-btn dp-btn-secondary min-h-[44px] py-2 text-xs transition-colors"
+                    class="pos-preset-btn dp-btn-secondary min-h-[44px] py-2"
                   >
                     Giữa trái
                   </button>
                   <button
                     type="button"
                     data-pos="0.5,0.5"
-                    class="pos-preset-btn dp-btn-primary min-h-[44px] py-2 text-xs transition-colors"
+                    class="pos-preset-btn dp-btn-primary min-h-[44px] py-2"
                   >
                     Chính giữa
                   </button>
                   <button
                     type="button"
                     data-pos="0.85,0.5"
-                    class="pos-preset-btn dp-btn-secondary min-h-[44px] py-2 text-xs transition-colors"
+                    class="pos-preset-btn dp-btn-secondary min-h-[44px] py-2"
                   >
                     Giữa phải
                   </button>
                   <button
                     type="button"
                     data-pos="0.15,0.85"
-                    class="pos-preset-btn dp-btn-secondary min-h-[44px] py-2 text-xs transition-colors"
+                    class="pos-preset-btn dp-btn-secondary min-h-[44px] py-2"
                   >
                     Dưới trái
                   </button>
                   <button
                     type="button"
                     data-pos="0.5,0.85"
-                    class="pos-preset-btn dp-btn-secondary min-h-[44px] py-2 text-xs transition-colors"
+                    class="pos-preset-btn dp-btn-secondary min-h-[44px] py-2"
                   >
                     Dưới giữa
                   </button>
                   <button
                     type="button"
                     data-pos="0.85,0.85"
-                    class="pos-preset-btn dp-btn-secondary min-h-[44px] py-2 text-xs transition-colors"
+                    class="pos-preset-btn dp-btn-secondary min-h-[44px] py-2"
                   >
                     Dưới phải
                   </button>
@@ -626,10 +626,10 @@
                 <div>
                   <label
                     for="flatten-watermark"
-                    class="text-sm font-semibold text-[var(--ds-color-heading)] cursor-pointer"
+                    class="text-[var(--ds-color-heading)] cursor-pointer"
                     >Khóa chữ chìm thành ảnh</label
                   >
-                  <p class="text-xs text-[var(--ds-color-secondary)] mt-0.5 leading-relaxed">
+                  <p class="text-[var(--ds-color-secondary)] mt-0.5 leading-relaxed">
                     Gộp chữ chìm vào ảnh trang để chống xóa khi chia sẻ tài liệu. Lưu ý: văn bản trên trang sẽ không bôi đen sao chép được.
                   </p>
                 </div>
@@ -659,7 +659,7 @@
         <div class="solid-spinner"></div>
         <p
           id="loader-text"
-          class="text-[var(--ds-color-heading)] text-base font-semibold"
+          class="text-[var(--ds-color-heading)] text-base"
           data-i18n="loader.processing"
         >
           Đang xử lý...
@@ -679,17 +679,17 @@
       >
         <h2
           id="alert-title"
-          class="font-serif text-xl font-semibold text-[var(--ds-color-heading)] mb-2"
+          class="font-serif text-xl font-bold text-[var(--ds-color-heading)] mb-2"
           data-i18n="alert.title"
         >
           Thông báo
         </h2>
-        <p id="alert-message" class="text-[var(--ds-color-on-surface)] text-sm mb-6 whitespace-pre-line leading-relaxed"></p>
+        <p id="alert-message" class="text-[var(--ds-color-on-surface)] mb-6 whitespace-pre-line leading-relaxed"></p>
         <button
           id="alert-ok"
           type="button"
           data-i18n="alert.ok"
-          class="w-full min-h-[44px] bg-[var(--ds-color-primary)] hover:bg-[var(--ds-color-primary-hover)] text-[var(--ds-color-on-primary)] font-semibold py-2.5 px-4 rounded-[var(--ds-rounded-sm)] transition-colors duration-200"
+          class="w-full min-h-[44px] bg-[var(--ds-color-primary)] hover:bg-[var(--ds-color-primary-hover)] text-[var(--ds-color-on-primary)] py-2.5 px-4 rounded-[var(--ds-rounded-sm)]"
         >
           Đồng ý
         </button>
@@ -707,12 +707,12 @@
       <div class="space-y-6">
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white"
           >
             1
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">Upload File</h3>
+            <h3 class="text-white mb-1">Upload File</h3>
             <p class="text-gray-400" data-i18n="howItWorks.step1">
               Click or drag and drop your file to begin
             </p>
@@ -720,12 +720,12 @@
         </div>
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white"
           >
             2
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">Process</h3>
+            <h3 class="text-white mb-1">Process</h3>
             <p class="text-gray-400" data-i18n="howItWorks.step2">
               Click the process button to start
             </p>
@@ -733,12 +733,12 @@
         </div>
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white"
           >
             3
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">Download</h3>
+            <h3 class="text-white mb-1">Download</h3>
             <p class="text-gray-400" data-i18n="howItWorks.step3">
               Save your processed file instantly
             </p>
@@ -758,38 +758,38 @@
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <a
           href="merge-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Merge PDF</h3>
-          <p class="text-gray-400 text-sm">Free online merge PDF tool</p>
+          <h3 class="text-white mb-1">Merge PDF</h3>
+          <p class="text-gray-400">Free online merge PDF tool</p>
         </a>
         <a
           href="compress-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Compress PDF</h3>
-          <p class="text-gray-400 text-sm">Free online compress PDF tool</p>
+          <h3 class="text-white mb-1">Compress PDF</h3>
+          <p class="text-gray-400">Free online compress PDF tool</p>
         </a>
         <a
           href="split-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Split PDF</h3>
-          <p class="text-gray-400 text-sm">Free online split PDF tool</p>
+          <h3 class="text-white mb-1">Split PDF</h3>
+          <p class="text-gray-400">Free online split PDF tool</p>
         </a>
         <a
           href="edit-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Edit PDF</h3>
-          <p class="text-gray-400 text-sm">Free online edit PDF tool</p>
+          <h3 class="text-white mb-1">Edit PDF</h3>
+          <p class="text-gray-400">Free online edit PDF tool</p>
         </a>
         <a
           href="rotate-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Rotate PDF</h3>
-          <p class="text-gray-400 text-sm">Free online rotate PDF tool</p>
+          <h3 class="text-white mb-1">Rotate PDF</h3>
+          <p class="text-gray-400">Free online rotate PDF tool</p>
         </a>
       </div>
     </section>

@@ -107,7 +107,7 @@
         <button
           id="back-to-tools"
           type="button"
-          class="flex items-center gap-2 text-[var(--ds-color-primary)] hover:text-[var(--ds-color-primary-hover)] mb-5 font-semibold min-h-[44px] py-2"
+          class="flex items-center gap-2 text-[var(--ds-color-primary)] hover:text-[var(--ds-color-primary-hover)] mb-5 min-h-[44px] py-2"
         >
           <i data-lucide="arrow-left" class="cursor-pointer"></i>
           <span class="cursor-pointer" data-i18n="tools.backToTools">
@@ -116,12 +116,12 @@
         </button>
 
         <h1
-          class="font-serif text-2xl sm:text-3xl font-semibold text-[var(--ds-color-heading)] mb-2"
+          class="font-serif text-2xl sm:text-3xl font-bold text-[var(--ds-color-heading)] mb-2"
           data-i18n="tools:rotatePdf.name"
         >
           Rotate PDF
         </h1>
-        <p class="text-[var(--ds-color-secondary)] text-sm sm:text-base mb-6" data-i18n="tools:rotatePdf.subtitle">
+        <p class="text-[var(--ds-color-secondary)] mb-6" data-i18n="tools:rotatePdf.subtitle">
           Turn pages in 90-degree increments.
         </p>
 
@@ -131,16 +131,16 @@
         >
           <div class="flex flex-col items-center justify-center pt-5 pb-6 px-4 text-center">
             <i class="ph ph-upload-simple text-4xl mb-3 text-[var(--ds-color-primary)]" aria-hidden="true"></i>
-            <p class="mb-2 text-sm text-[var(--ds-color-on-surface)]">
-              <span class="font-semibold text-[var(--ds-color-primary)]" data-i18n="upload.clickToSelect"
+            <p class="mb-2 text-[var(--ds-color-on-surface)]">
+              <span class="text-[var(--ds-color-primary)]" data-i18n="upload.clickToSelect"
                 >Click to select a file</span
               >
               <span data-i18n="upload.orDragAndDrop">or drag and drop</span>
             </p>
-            <p class="text-xs text-[var(--ds-color-secondary)]" data-i18n="upload.hints.singlePdf">
+            <p class="text-[var(--ds-color-secondary)]" data-i18n="upload.hints.singlePdf">
               A single PDF file
             </p>
-            <p class="text-xs text-[var(--ds-color-secondary)] mt-0.5" data-i18n="upload.filesNeverLeave">
+            <p class="text-[var(--ds-color-secondary)] mt-0.5" data-i18n="upload.filesNeverLeave">
               Your files never leave your device.
             </p>
           </div>
@@ -159,7 +159,7 @@
           <!-- Batch Actions -->
           <div class="dp-subpanel p-4 mb-4">
             <h2
-              class="text-center font-sans text-xs font-semibold text-[var(--ds-color-secondary)] mb-3 uppercase tracking-wider"
+              class="text-center font-sans text-xs font-bold text-[var(--ds-color-secondary)] mb-3"
             >
               Batch Actions
             </h2>
@@ -169,14 +169,14 @@
                 <button
                   id="rotate-all-left"
                   type="button"
-                  class="dp-btn-secondary flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-sm"
+                  class="dp-btn-secondary flex items-center gap-2 px-4 py-2.5 min-h-[44px]"
                 >
                   <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Left
                 </button>
                 <button
                   id="rotate-all-right"
                   type="button"
-                  class="dp-btn-secondary flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-sm"
+                  class="dp-btn-secondary flex items-center gap-2 px-4 py-2.5 min-h-[44px]"
                 >
                   <i data-lucide="rotate-cw" class="w-4 h-4"></i> Right
                 </button>
@@ -212,7 +212,7 @@
         <div class="solid-spinner"></div>
         <p
           id="loader-text"
-          class="text-[var(--ds-color-heading)] text-base font-semibold"
+          class="text-[var(--ds-color-heading)] text-base"
           data-i18n="loader.processing"
         >
           Đang xử lý...
@@ -233,17 +233,17 @@
       >
         <h2
           id="alert-title"
-          class="font-serif text-xl font-semibold text-[var(--ds-color-heading)] mb-2"
+          class="font-serif text-xl font-bold text-[var(--ds-color-heading)] mb-2"
           data-i18n="alert.title"
         >
           Thông báo
         </h2>
-        <p id="alert-message" class="text-[var(--ds-color-on-surface)] text-sm mb-6 whitespace-pre-line leading-relaxed"></p>
+        <p id="alert-message" class="text-[var(--ds-color-on-surface)] mb-6 whitespace-pre-line leading-relaxed"></p>
         <button
           id="alert-ok"
           type="button"
           data-i18n="alert.ok"
-          class="w-full min-h-[44px] bg-[var(--ds-color-primary)] hover:bg-[var(--ds-color-primary-hover)] text-[var(--ds-color-on-primary)] font-semibold py-2.5 px-4 rounded-[var(--ds-rounded-sm)] transition-colors duration-200"
+          class="w-full min-h-[44px] bg-[var(--ds-color-primary)] hover:bg-[var(--ds-color-primary-hover)] text-[var(--ds-color-on-primary)] py-2.5 px-4 rounded-[var(--ds-rounded-sm)]"
         >
           Đồng ý
         </button>
@@ -261,12 +261,12 @@
       <div class="space-y-6">
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white"
           >
             1
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">Upload File</h3>
+            <h3 class="text-white mb-1">Upload File</h3>
             <p class="text-gray-400" data-i18n="howItWorks.step1">
               Click or drag and drop your file to begin
             </p>
@@ -274,12 +274,12 @@
         </div>
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white"
           >
             2
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">Process</h3>
+            <h3 class="text-white mb-1">Process</h3>
             <p class="text-gray-400" data-i18n="howItWorks.step2">
               Click the process button to start
             </p>
@@ -287,12 +287,12 @@
         </div>
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white"
           >
             3
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">Download</h3>
+            <h3 class="text-white mb-1">Download</h3>
             <p class="text-gray-400" data-i18n="howItWorks.step3">
               Save your processed file instantly
             </p>
@@ -312,38 +312,38 @@
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <a
           href="merge-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Merge PDF</h3>
-          <p class="text-gray-400 text-sm">Free online merge PDF tool</p>
+          <h3 class="text-white mb-1">Merge PDF</h3>
+          <p class="text-gray-400">Free online merge PDF tool</p>
         </a>
         <a
           href="split-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Split PDF</h3>
-          <p class="text-gray-400 text-sm">Free online split PDF tool</p>
+          <h3 class="text-white mb-1">Split PDF</h3>
+          <p class="text-gray-400">Free online split PDF tool</p>
         </a>
         <a
           href="organize-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Organize PDF</h3>
-          <p class="text-gray-400 text-sm">Free online organize PDF tool</p>
+          <h3 class="text-white mb-1">Organize PDF</h3>
+          <p class="text-gray-400">Free online organize PDF tool</p>
         </a>
         <a
           href="compress-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Compress PDF</h3>
-          <p class="text-gray-400 text-sm">Free online compress PDF tool</p>
+          <h3 class="text-white mb-1">Compress PDF</h3>
+          <p class="text-gray-400">Free online compress PDF tool</p>
         </a>
         <a
           href="delete-pages.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Delete Pages</h3>
-          <p class="text-gray-400 text-sm">Free online delete pages tool</p>
+          <h3 class="text-white mb-1">Delete Pages</h3>
+          <p class="text-gray-400">Free online delete pages tool</p>
         </a>
       </div>
     </section>

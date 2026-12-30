@@ -139,7 +139,7 @@
           title="Reset"
           data-i18n-title="multiTool.reset"
           style="display: none"
-          class="flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-white px-2.5 sm:px-3 py-1.5 rounded-lg text-sm transition-colors"
+          class="flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-white px-2.5 sm:px-3 py-1.5 rounded-lg text-sm"
         >
           <i data-lucide="refresh-ccw" class="w-4 h-4"></i>
           <span class="hidden min-[390px]:inline" data-i18n="multiTool.reset"
@@ -150,7 +150,7 @@
         <button
           id="export-pdf-btn"
           style="display: none"
-          class="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 sm:px-3 py-1.5 rounded-lg text-sm transition-colors"
+          class="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 sm:px-3 py-1.5 rounded-lg text-sm"
         >
           <i data-lucide="download" class="w-4 h-4"></i>
           <span data-i18n="multiTool.exportPdf">Export PDF</span>
@@ -163,7 +163,7 @@
           title="FAQ"
           data-i18n-title="footer.faqLink"
           type="button"
-          class="flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-white px-2.5 sm:px-3 py-1.5 rounded-lg text-sm transition-colors"
+          class="flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-white px-2.5 sm:px-3 py-1.5 rounded-lg text-sm"
           aria-label="FAQ"
           aria-haspopup="dialog"
           aria-controls="faq-modal"
@@ -177,7 +177,7 @@
           id="close-tool-btn"
           title="Close"
           data-i18n-title="common.close"
-          class="flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-white px-2.5 sm:px-3 py-1.5 rounded-lg text-sm transition-colors"
+          class="flex items-center gap-1.5 bg-gray-700 hover:bg-gray-600 text-white px-2.5 sm:px-3 py-1.5 rounded-lg text-sm"
           aria-label="Close"
         >
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -214,8 +214,7 @@
             id="pdf-file-input"
             accept="application/pdf,image/*,.heic,.heif,.jpg,.jpeg,.png,.bmp,.gif,.tiff,.tif,.webp,.svg,.psd,.jp2,.jpx,.jxr,.pnm,.pgm,.pbm,.ppm,.pam"
             multiple
-            class="hidden"
-          />
+            class="hidden" aria-label="Pdf file input" />
           <button
             id="pdf-file-input-select-btn"
             class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 sm:px-6 py-2 rounded text-sm sm:text-base"
@@ -240,7 +239,7 @@
         <div class="flex items-center justify-center mb-4">
           <i
             data-lucide="loader"
-            class="w-12 h-12 text-indigo-400 animate-spin"
+            class="w-12 h-12 text-indigo-400"
           ></i>
         </div>
         <p
@@ -250,10 +249,10 @@
         >
           Rendering pages...
         </p>
-        <div class="w-full bg-gray-700 rounded-full h-2.5">
+        <div class="w-full bg-gray-700 rounded-[var(--ds-rounded-sm)] h-2.5">
           <div
             id="loading-progress"
-            class="bg-indigo-600 h-2.5 rounded-full transition-all duration-300"
+            class="bg-indigo-600 h-2.5 rounded-[var(--ds-rounded-sm)]"
             style="width: 0%"
           ></div>
         </div>

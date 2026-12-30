@@ -73,7 +73,7 @@
       >
         <button
           id="back-to-tools"
-          class="flex items-center gap-2 text-indigo-300 hover:text-indigo-400 mb-6 font-semibold"
+          class="flex items-center gap-2 text-indigo-300 hover:text-indigo-400 mb-6"
         >
           <i data-lucide="arrow-left" class="cursor-pointer"></i>
           <span class="cursor-pointer" data-i18n="tools.backToTools"
@@ -93,12 +93,12 @@
 
         <div
           id="drop-zone"
-          class="relative flex flex-col items-center justify-center w-full h-48 md:h-64 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700 transition-colors duration-300"
+          class="relative flex flex-col items-center justify-center w-full h-48 md:h-64 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700"
         >
           <div class="flex flex-col items-center justify-center pt-5 pb-6">
             <i class="ph ph-upload-simple text-4xl mb-3 text-gray-400"></i>
             <p class="mb-2 text-sm text-gray-400">
-              <span class="font-semibold" data-i18n="upload.clickToSelect"
+              <span class="" data-i18n="upload.clickToSelect"
                 >Click to select files</span
               >
               <span data-i18n="upload.orDragAndDrop">or drag and drop</span>
@@ -113,21 +113,20 @@
             type="file"
             class="absolute top-0 left-0 w-full h-full opacity-0 cursor-pointer"
             multiple
-            accept="application/pdf"
-          />
+            accept="application/pdf" aria-label="File input" />
         </div>
 
         <div id="file-controls" class="hidden mt-4 flex gap-3">
           <button
             id="add-more-btn"
-            class="btn bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2 rounded-lg flex items-center gap-2"
+            class="btn bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg flex items-center gap-2"
           >
             <i data-lucide="plus"></i>
             <span>Add More Files</span>
           </button>
           <button
             id="clear-files-btn"
-            class="btn bg-gray-700 hover:bg-gray-600 text-white font-semibold px-4 py-2 rounded-lg flex items-center gap-2"
+            class="btn bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg flex items-center gap-2"
           >
             <i data-lucide="trash-2"></i>
             <span>Clear All</span>
@@ -140,7 +139,7 @@
           <div>
             <label
               for="style-preset"
-              class="block mb-2 text-sm font-medium text-gray-300"
+              class="block mb-2 text-sm text-gray-300"
               >Select Style</label
             >
             <select
@@ -182,14 +181,14 @@
           <div>
             <label
               for="bates-template"
-              class="block mb-2 text-sm font-medium text-gray-300"
+              class="block mb-2 text-sm text-gray-300"
               >Customize Style</label
             >
             <input
               type="text"
               id="bates-template"
               value="[BATES]"
-              class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg p-2.5 focus:ring-indigo-500 focus:border-indigo-500 font-mono"
+              class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg p-2.5 focus:ring-indigo-500 focus:border-indigo-500"
             />
             <p class="text-xs text-gray-500 mt-1">
               Placeholders: [BATES] [PAGE] [FILE] [FILENAME]
@@ -198,7 +197,7 @@
 
           <div
             id="preview-box"
-            class="bg-gray-900 border border-gray-700 rounded-lg p-4 text-sm text-gray-300 font-mono"
+            class="bg-gray-900 border border-gray-700 rounded-lg p-4 text-sm text-gray-300"
           >
             <div class="text-xs text-gray-500 mb-1">Preview:</div>
             <div id="preview-content"></div>
@@ -208,7 +207,7 @@
             <div id="padding-group" class="hidden">
               <label
                 for="bates-padding"
-                class="block mb-2 text-sm font-medium text-gray-300"
+                class="block mb-2 text-sm text-gray-300"
                 >Bates Padding</label
               >
               <select
@@ -226,7 +225,7 @@
             <div>
               <label
                 for="position"
-                class="block mb-2 text-sm font-medium text-gray-300"
+                class="block mb-2 text-sm text-gray-300"
                 >Position</label
               >
               <select
@@ -247,7 +246,7 @@
             <div>
               <label
                 for="bates-start"
-                class="block mb-2 text-sm font-medium text-gray-300"
+                class="block mb-2 text-sm text-gray-300"
                 >Bates Starts From</label
               >
               <input
@@ -262,7 +261,7 @@
             <div>
               <label
                 for="file-start"
-                class="block mb-2 text-sm font-medium text-gray-300"
+                class="block mb-2 text-sm text-gray-300"
                 >File Counter Starts From</label
               >
               <input
@@ -279,7 +278,7 @@
             <div>
               <label
                 for="font-family"
-                class="block mb-2 text-sm font-medium text-gray-300"
+                class="block mb-2 text-sm text-gray-300"
                 >Font</label
               >
               <select
@@ -295,7 +294,7 @@
             <div>
               <label
                 for="font-size"
-                class="block mb-2 text-sm font-medium text-gray-300"
+                class="block mb-2 text-sm text-gray-300"
                 >Font Size</label
               >
               <input
@@ -311,7 +310,7 @@
             <div>
               <label
                 for="text-color"
-                class="block mb-2 text-sm font-medium text-gray-300"
+                class="block mb-2 text-sm text-gray-300"
                 >Color</label
               >
               <input type="color" id="text-color" value="#000000" />
@@ -335,7 +334,7 @@
         <div class="solid-spinner"></div>
         <p
           id="loader-text"
-          class="text-white text-lg font-medium"
+          class="text-white text-lg"
           data-i18n="loader.processing"
         >
           Processing...
@@ -356,7 +355,7 @@
         <p id="alert-message" class="text-gray-300 mb-6"></p>
         <button
           id="alert-ok"
-          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg"
         >
           OK
         </button>
@@ -373,12 +372,12 @@
       <div class="space-y-6">
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white font-bold"
           >
             1
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">Upload Files</h3>
+            <h3 class="text-lg text-white mb-1">Upload Files</h3>
             <p class="text-gray-400">
               Upload one or more PDF files. Drag to reorder for multi-file
               sequencing.
@@ -387,12 +386,12 @@
         </div>
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white font-bold"
           >
             2
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">
+            <h3 class="text-lg text-white mb-1">
               Configure Style
             </h3>
             <p class="text-gray-400">
@@ -403,12 +402,12 @@
         </div>
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white font-bold"
           >
             3
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">Download</h3>
+            <h3 class="text-lg text-white mb-1">Download</h3>
             <p class="text-gray-400">
               Get your bates-stamped PDFs instantly. Multiple files are
               delivered as a ZIP.
@@ -428,39 +427,39 @@
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <a
           href="page-numbers.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Page Numbers</h3>
+          <h3 class="text-white mb-1">Page Numbers</h3>
           <p class="text-gray-400 text-sm">Add page numbers to PDFs</p>
         </a>
         <a
           href="header-footer.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Header & Footer</h3>
+          <h3 class="text-white mb-1">Header & Footer</h3>
           <p class="text-gray-400 text-sm">
             Add text to page headers and footers
           </p>
         </a>
         <a
           href="add-watermark.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Add Watermark</h3>
+          <h3 class="text-white mb-1">Add Watermark</h3>
           <p class="text-gray-400 text-sm">Watermark your PDF documents</p>
         </a>
         <a
           href="merge-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Merge PDF</h3>
+          <h3 class="text-white mb-1">Merge PDF</h3>
           <p class="text-gray-400 text-sm">Combine multiple PDFs</p>
         </a>
         <a
           href="organize-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Organize PDF</h3>
+          <h3 class="text-white mb-1">Organize PDF</h3>
           <p class="text-gray-400 text-sm">Reorder and organize pages</p>
         </a>
       </div>

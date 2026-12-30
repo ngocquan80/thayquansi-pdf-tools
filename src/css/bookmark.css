@@ -16,7 +16,7 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(24, 32, 43, 0.50);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -39,7 +39,7 @@ body {
   right: 1rem;
   max-width: 350px;
   max-height: none;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 10px 40px rgba(24, 32, 43, 0.30);
   z-index: 1001;
 }
 
@@ -94,7 +94,7 @@ body {
 }
 
 .destination-marker svg {
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(0 2px 4px rgba(24, 32, 43, 0.30));
 }
 
 .pdf-canvas-wrapper {
@@ -108,11 +108,11 @@ body {
 
 .coordinate-tooltip {
   position: absolute;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(24, 32, 43, 0.80);
   color: white;
   padding: 4px 8px;
   border-radius: 4px;
-  font-size: 12px;
+  font-size: 1rem;
   pointer-events: none;
   z-index: 20;
   white-space: nowrap;

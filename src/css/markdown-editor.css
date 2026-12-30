@@ -1,3 +1,8 @@
+:focus-visible {
+  outline: 3px solid var(--ds-color-focus-ring, #1b66c9);
+  outline-offset: 2px;
+}
+
 .md-editor-wrapper {
   display: flex;
   flex-direction: column;
@@ -13,8 +18,8 @@
 }
 
 .md-editor-title {
-  font-size: 1.125rem;
-  font-weight: 600;
+  font-size: 1.25rem;
+  font-weight: 400;
   color: white;
 }
 
@@ -30,12 +35,12 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 400;
   border: none;
   border-radius: 0.375rem;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   white-space: nowrap;
 }
 
@@ -57,11 +62,11 @@
 
 .md-editor-btn-primary {
   color: white;
-  background: rgb(79, 70, 229);
+  background: #124e96;
 }
 
 .md-editor-btn-primary:hover {
-  background: rgb(99, 102, 241);
+  background: #1b66c9;
 }
 
 .md-editor-btn:disabled {
@@ -78,7 +83,7 @@
   background: rgb(31, 41, 55);
   border: 1px solid rgb(55, 65, 81);
   border-radius: 0.375rem;
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: rgb(156, 163, 175);
 }
 
@@ -105,7 +110,7 @@
 }
 
 .theme-toggle-slider.active {
-  background: rgb(79, 70, 229);
+  background: #124e96;
 }
 
 .theme-toggle-slider.active::before {
@@ -133,8 +138,8 @@
 
 .md-editor-pane-header {
   padding: 0.75rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 400;
   color: rgb(156, 163, 175);
   background: rgb(17, 24, 39);
   border-bottom: 1px solid rgb(55, 65, 81);
@@ -155,8 +160,8 @@
   flex: 1;
   width: 100%;
   padding: 1rem;
-  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-  font-size: 0.875rem;
+  font-family: inherit;
+  font-size: 1rem;
   line-height: 1.6;
   color: rgb(229, 231, 235);
   background: rgb(31, 41, 55);
@@ -207,7 +212,7 @@
 .md-editor-preview h6 {
   margin-top: 1.5em;
   margin-bottom: 0.5em;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.25;
   color: white;
 }
@@ -219,19 +224,19 @@
 }
 
 .md-editor-preview h1 {
-  font-size: 2em;
+  font-size: 2.25rem;
   border-bottom: 1px solid rgb(55, 65, 81);
   padding-bottom: 0.3em;
 }
 
 .md-editor-preview h2 {
-  font-size: 1.5em;
+  font-size: 1.5rem;
   border-bottom: 1px solid rgb(55, 65, 81);
   padding-bottom: 0.3em;
 }
 
 .md-editor-preview h3 {
-  font-size: 1.25em;
+  font-size: 1.25rem;
 }
 
 .md-editor-preview p {
@@ -249,8 +254,8 @@
 }
 
 .md-editor-preview code {
-  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-  font-size: 0.9em;
+  font-family: inherit;
+  font-size: 1rem;
   background: rgb(17, 24, 39);
   color: rgb(251, 191, 36);
   padding: 0.2em 0.4em;
@@ -277,7 +282,7 @@
   margin: 1em 0;
   padding: 0 1em;
   color: rgb(156, 163, 175);
-  border-left: 4px solid rgb(79, 70, 229);
+  border-left: 2px solid #124e96;
 }
 
 .md-editor-preview ul,
@@ -321,7 +326,7 @@
 
 .md-editor-preview th {
   background: rgb(17, 24, 39);
-  font-weight: 600;
+  font-weight: 400;
   color: white;
 }
 
@@ -362,7 +367,7 @@
 
 .md-editor.light-mode .md-editor-preview code {
   background: rgb(249, 250, 251);
-  color: rgb(220, 38, 38);
+  color: #6e5423;
 }
 
 .md-editor.light-mode .md-editor-preview pre {
@@ -376,7 +381,7 @@
 
 .md-editor.light-mode .md-editor-preview blockquote {
   color: rgb(75, 85, 99);
-  border-left-color: rgb(99, 102, 241);
+  border-left-color: #1b66c9;
 }
 
 .md-editor.light-mode .md-editor-preview th,
@@ -407,7 +412,7 @@
 
 .md-editor-preview ins {
   text-decoration: none;
-  background-color: rgb(134, 239, 172);
+  background-color: #85ced1;
   color: rgb(17, 24, 39);
   padding: 0.1em 0.2em;
   border-radius: 2px;
@@ -422,7 +427,7 @@
   margin-top: 2em;
   padding-top: 1em;
   border-top: 1px solid rgb(55, 65, 81);
-  font-size: 0.9em;
+  font-size: 1rem;
 }
 
 .md-editor.light-mode .md-editor-preview .footnotes {
@@ -464,26 +469,26 @@
 }
 
 .md-editor-preview .mermaid-error {
-  color: rgb(248, 113, 113);
-  background: rgba(239, 68, 68, 0.1);
+  color: #6e5423;
+  background: rgba(110, 84, 35, 0.10);
   padding: 1em;
   border-radius: 0.5rem;
-  font-family: monospace;
-  font-size: 0.9em;
-  border: 1px solid rgb(239, 68, 68);
+  font-family: inherit;
+  font-size: 1rem;
+  border: 1px solid #6e5423;
 }
 
 .md-editor.light-mode .md-editor-preview .mermaid-error {
-  color: rgb(185, 28, 28);
-  background: rgb(254, 242, 242);
-  border-color: rgb(252, 165, 165);
+  color: #523e18;
+  background: #f5efe3;
+  border-color: #cfc1a3;
 }
 
 /* Settings Modal */
 .md-editor-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: rgba(24, 32, 43, 0.75);
   z-index: 9998;
   display: flex;
   align-items: center;
@@ -499,7 +504,7 @@
   max-height: 80vh;
   overflow-y: auto;
   border: 1px solid rgb(55, 65, 81);
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 20px 25px -5px rgba(24, 32, 43, 0.50);
 }
 
 .md-editor-modal-header {
@@ -511,7 +516,7 @@
 
 .md-editor-modal-title {
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 400;
   color: white;
 }
 
@@ -522,7 +527,7 @@
   border: none;
   cursor: pointer;
   border-radius: 0.375rem;
-  transition: all 0.2s;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 .md-editor-modal-close:hover {
@@ -535,8 +540,8 @@
 }
 
 .md-editor-settings-group h3 {
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 400;
   color: white;
   margin-bottom: 0.75rem;
 }
@@ -546,7 +551,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.375rem 0;
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: rgb(156, 163, 175);
   cursor: pointer;
 }
@@ -557,7 +562,7 @@
 
 .md-editor-settings-group select {
   padding: 0.5rem 0.75rem;
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: white;
   background: rgb(17, 24, 39);
   border: 1px solid rgb(55, 65, 81);
@@ -572,7 +577,7 @@
 
 .md-editor-settings-group select:focus {
   outline: none;
-  border-color: rgb(79, 70, 229);
+  border-color: #124e96;
 }
 
 /* Print Styles */
@@ -661,7 +666,7 @@
     max-height: none !important;
     overflow: visible !important;
     background: white !important;
-    color: black !important;
+    color: #18202b !important;
     padding: 0 !important;
     overflow-wrap: break-word;
   }
@@ -672,7 +677,7 @@
   .md-editor-preview h4,
   .md-editor-preview h5,
   .md-editor-preview h6 {
-    color: black !important;
+    color: #18202b !important;
     page-break-after: avoid;
   }
 
@@ -684,7 +689,7 @@
   .md-editor-preview p,
   .md-editor-preview li,
   .md-editor-preview span {
-    color: black !important;
+    color: #18202b !important;
   }
 
   .md-editor-preview a {
@@ -730,7 +735,7 @@
 
   .md-editor-preview th {
     background: #f6f8fa !important;
-    color: black !important;
+    color: #18202b !important;
   }
 
   .md-editor-preview tr:nth-child(even) {
@@ -839,5 +844,13 @@
 
   .md-editor-actions {
     gap: 0.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }

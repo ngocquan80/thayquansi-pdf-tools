@@ -12,7 +12,7 @@
       </h3>
       <button
         id="close-shortcuts-modal"
-        class="text-gray-400 hover:text-white transition-colors"
+        class="text-gray-400 hover:text-white"
       >
         <i data-lucide="x" class="w-6 h-6"></i>
       </button>
@@ -22,14 +22,14 @@
     <div class="flex border-b border-gray-700">
       <button
         id="shortcuts-tab-btn"
-        class="flex-1 py-3 text-sm font-medium bg-indigo-600 text-white"
+        class="flex-1 py-3 text-sm bg-indigo-600 text-white"
       >
         <i data-lucide="keyboard" class="inline-block w-4 h-4 mr-1"></i>
         <span data-i18n="settings.shortcuts">Shortcuts</span>
       </button>
       <button
         id="preferences-tab-btn"
-        class="flex-1 py-3 text-sm font-medium text-gray-300 hover:text-white"
+        class="flex-1 py-3 text-sm text-gray-300 hover:text-white"
       >
         <i data-lucide="sliders" class="inline-block w-4 h-4 mr-1"></i>
         <span data-i18n="settings.preferences">Preferences</span>
@@ -49,8 +49,7 @@
             id="shortcut-search"
             data-i18n-placeholder="settings.searchShortcuts"
             placeholder="Search shortcuts..."
-            class="w-full bg-gray-900 border border-gray-700 text-white rounded-lg pl-10 pr-4 py-2 focus:ring-indigo-500 focus:border-indigo-500"
-          />
+            class="w-full bg-gray-900 border border-gray-700 text-white rounded-lg pl-10 pr-4 py-2 focus:ring-indigo-500 focus:border-indigo-500" aria-label="settings.searchShortcuts" />
         </div>
       </div>
 
@@ -86,7 +85,7 @@
       class="hidden p-6 overflow-y-auto flex-grow"
     >
       <h4
-        class="text-lg font-semibold text-white mb-4"
+        class="text-lg text-white mb-4"
         data-i18n="settings.displayPreferences"
       >
         Display Preferences
@@ -99,7 +98,7 @@
           <div class="flex-1">
             <label
               for="full-width-toggle"
-              class="text-sm font-medium text-gray-200 cursor-pointer"
+              class="text-sm text-gray-200 cursor-pointer"
               data-i18n="settings.fullWidthMode"
             >
               Full Width Mode
@@ -119,7 +118,7 @@
               class="sr-only peer"
             />
             <div
-              class="w-11 h-6 bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"
+              class="w-11 h-6 bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)] peer-focus:ring-4 peer-focus:ring-indigo-800 rounded-[var(--ds-rounded-sm)] peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-[var(--ds-rounded-sm)] after:h-5 after:w-5 peer-checked:bg-indigo-600"
             ></div>
           </label>
         </div>
@@ -130,7 +129,7 @@
           <div class="flex-1">
             <label
               for="compact-mode-toggle"
-              class="text-sm font-medium text-gray-200 cursor-pointer"
+              class="text-sm text-gray-200 cursor-pointer"
               data-i18n="settings.compactMode"
             >
               Compact Mode
@@ -149,7 +148,7 @@
               class="sr-only peer"
             />
             <div
-              class="w-11 h-6 bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"
+              class="w-11 h-6 bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)] peer-focus:ring-4 peer-focus:ring-indigo-800 rounded-[var(--ds-rounded-sm)] peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-[var(--ds-rounded-sm)] after:h-5 after:w-5 peer-checked:bg-indigo-600"
             ></div>
           </label>
         </div>
@@ -157,11 +156,11 @@
         <!-- Advanced Settings Link -->
         <a
           href="wasm-settings.html"
-          class="flex items-center justify-between p-4 bg-gray-900 rounded-lg border border-gray-700 hover:bg-gray-800 hover:border-indigo-500/50 transition-all group"
+          class="flex items-center justify-between p-4 bg-gray-900 rounded-lg border border-gray-700 hover:bg-gray-800 hover:border-indigo-500/50 group"
         >
           <div class="flex-1">
             <span
-              class="text-sm font-medium text-gray-200 group-hover:text-white"
+              class="text-sm text-gray-200 group-hover:text-white"
               data-i18n="settings.advancedSettings"
             >
               Advanced Settings
@@ -176,7 +175,7 @@
           </div>
           <i
             data-lucide="chevron-right"
-            class="w-5 h-5 text-gray-500 group-hover:text-indigo-400 transition-colors"
+            class="w-5 h-5 text-gray-500 group-hover:text-indigo-400"
           ></i>
         </a>
       </div>
@@ -188,14 +187,14 @@
       <div id="shortcuts-tab-footer" class="flex gap-3">
         <button
           id="import-shortcuts-btn"
-          class="text-gray-400 hover:text-white text-sm font-medium flex items-center gap-1 transition-colors"
+          class="text-gray-400 hover:text-white text-sm flex items-center gap-1"
         >
           <i data-lucide="upload" class="w-4 h-4"></i>
           <span data-i18n="settings.import">Import</span>
         </button>
         <button
           id="export-shortcuts-btn"
-          class="text-gray-400 hover:text-white text-sm font-medium flex items-center gap-1 transition-colors"
+          class="text-gray-400 hover:text-white text-sm flex items-center gap-1"
         >
           <i data-lucide="download" class="w-4 h-4"></i>
           <span data-i18n="settings.export">Export</span>
@@ -211,7 +210,7 @@
       </div>
       <button
         id="reset-shortcuts-btn"
-        class="text-red-400 hover:text-red-300 text-sm font-medium transition-colors"
+        class="text-red-400 hover:text-red-300 text-sm"
       >
         <span data-i18n="settings.resetToDefaults">Reset to Defaults</span>
       </button>

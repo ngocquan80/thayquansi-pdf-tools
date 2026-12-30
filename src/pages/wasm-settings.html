@@ -71,7 +71,7 @@
       >
         <button
           id="back-to-tools"
-          class="flex items-center gap-2 text-indigo-300 hover:text-indigo-400 mb-6 font-semibold"
+          class="flex items-center gap-2 text-indigo-300 hover:text-indigo-400 mb-6"
         >
           <i data-lucide="arrow-left" class="cursor-pointer"></i>
           <span class="cursor-pointer" data-i18n="tools.backToTools">
@@ -123,7 +123,7 @@
           <div class="bg-gray-700/50 rounded-lg p-4 border border-gray-600">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h3 class="font-semibold text-white">PyMuPDF</h3>
+                <h3 class="text-white">PyMuPDF</h3>
                 <p
                   class="text-xs text-gray-400"
                   data-i18n="tools:wasmSettings.pymupdfSubtitle"
@@ -133,7 +133,7 @@
               </div>
               <span
                 id="pymupdf-status"
-                class="text-xs px-2 py-1 rounded-full bg-gray-600 text-gray-300"
+                class="text-xs px-2 py-1 rounded-[var(--ds-rounded-sm)] bg-gray-600 text-gray-300"
                 data-i18n="tools:wasmSettings.status.notConfigured"
               >
                 Not Configured
@@ -151,11 +151,10 @@
                 type="text"
                 id="pymupdf-url"
                 placeholder="https://your-cdn.com/pymupdf-wasm/"
-                class="flex-1 bg-gray-700 border border-gray-600 text-white rounded-lg p-2.5 text-sm"
-              />
+                class="flex-1 bg-gray-700 border border-gray-600 text-white rounded-lg p-2.5 text-sm" aria-label="https://your-cdn.com/pymupdf-wasm/" />
               <button
                 id="pymupdf-test"
-                class="px-4 py-2 bg-gray-600 hover:bg-gray-500 text-white rounded-lg text-sm font-medium transition-colors"
+                class="px-4 py-2 bg-gray-600 hover:bg-gray-500 text-white rounded-lg text-sm"
                 data-i18n="tools:wasmSettings.testButton"
               >
                 Test
@@ -173,7 +172,7 @@
               >
               <button
                 data-copy="https://cdn.jsdelivr.net/npm/@bentopdf/pymupdf-wasm@0.11.16/"
-                class="copy-btn p-1.5 bg-gray-600 hover:bg-gray-500 rounded text-gray-300 hover:text-white transition-colors"
+                class="copy-btn p-1.5 bg-gray-600 hover:bg-gray-500 rounded text-gray-300 hover:text-white"
                 title="Copy to clipboard"
                 data-i18n-title="tools:wasmSettings.copyTitle"
               >
@@ -186,7 +185,7 @@
           <div class="bg-gray-700/50 rounded-lg p-4 border border-gray-600">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h3 class="font-semibold text-white">Ghostscript</h3>
+                <h3 class="text-white">Ghostscript</h3>
                 <p
                   class="text-xs text-gray-400"
                   data-i18n="tools:wasmSettings.ghostscriptSubtitle"
@@ -196,7 +195,7 @@
               </div>
               <span
                 id="ghostscript-status"
-                class="text-xs px-2 py-1 rounded-full bg-gray-600 text-gray-300"
+                class="text-xs px-2 py-1 rounded-[var(--ds-rounded-sm)] bg-gray-600 text-gray-300"
                 data-i18n="tools:wasmSettings.status.notConfigured"
               >
                 Not Configured
@@ -213,11 +212,10 @@
                 type="text"
                 id="ghostscript-url"
                 placeholder="https://your-cdn.com/ghostscript-wasm/"
-                class="flex-1 bg-gray-700 border border-gray-600 text-white rounded-lg p-2.5 text-sm"
-              />
+                class="flex-1 bg-gray-700 border border-gray-600 text-white rounded-lg p-2.5 text-sm" aria-label="https://your-cdn.com/ghostscript-wasm/" />
               <button
                 id="ghostscript-test"
-                class="px-4 py-2 bg-gray-600 hover:bg-gray-500 text-white rounded-lg text-sm font-medium transition-colors"
+                class="px-4 py-2 bg-gray-600 hover:bg-gray-500 text-white rounded-lg text-sm"
                 data-i18n="tools:wasmSettings.testButton"
               >
                 Test
@@ -235,7 +233,7 @@
               >
               <button
                 data-copy="https://cdn.jsdelivr.net/npm/@bentopdf/gs-wasm@0.1.1/assets/"
-                class="copy-btn p-1.5 bg-gray-600 hover:bg-gray-500 rounded text-gray-300 hover:text-white transition-colors"
+                class="copy-btn p-1.5 bg-gray-600 hover:bg-gray-500 rounded text-gray-300 hover:text-white"
                 title="Copy to clipboard"
                 data-i18n-title="tools:wasmSettings.copyTitle"
               >
@@ -248,7 +246,7 @@
           <div class="bg-gray-700/50 rounded-lg p-4 border border-gray-600">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h3 class="font-semibold text-white">CoherentPDF</h3>
+                <h3 class="text-white">CoherentPDF</h3>
                 <p
                   class="text-xs text-gray-400"
                   data-i18n="tools:wasmSettings.cpdfSubtitle"
@@ -258,7 +256,7 @@
               </div>
               <span
                 id="cpdf-status"
-                class="text-xs px-2 py-1 rounded-full bg-gray-600 text-gray-300"
+                class="text-xs px-2 py-1 rounded-[var(--ds-rounded-sm)] bg-gray-600 text-gray-300"
                 data-i18n="tools:wasmSettings.status.notConfigured"
               >
                 Not Configured
@@ -275,11 +273,10 @@
                 type="text"
                 id="cpdf-url"
                 placeholder="https://your-cdn.com/cpdf/"
-                class="flex-1 bg-gray-700 border border-gray-600 text-white rounded-lg p-2.5 text-sm"
-              />
+                class="flex-1 bg-gray-700 border border-gray-600 text-white rounded-lg p-2.5 text-sm" aria-label="https://your-cdn.com/cpdf/" />
               <button
                 id="cpdf-test"
-                class="px-4 py-2 bg-gray-600 hover:bg-gray-500 text-white rounded-lg text-sm font-medium transition-colors"
+                class="px-4 py-2 bg-gray-600 hover:bg-gray-500 text-white rounded-lg text-sm"
                 data-i18n="tools:wasmSettings.testButton"
               >
                 Test
@@ -297,7 +294,7 @@
               >
               <button
                 data-copy="https://cdn.jsdelivr.net/npm/coherentpdf@2.5.5/dist/"
-                class="copy-btn p-1.5 bg-gray-600 hover:bg-gray-500 rounded text-gray-300 hover:text-white transition-colors"
+                class="copy-btn p-1.5 bg-gray-600 hover:bg-gray-500 rounded text-gray-300 hover:text-white"
                 title="Copy to clipboard"
                 data-i18n-title="tools:wasmSettings.copyTitle"
               >
@@ -318,7 +315,7 @@
           </button>
           <button
             id="clear-btn"
-            class="px-6 py-2.5 bg-red-600/20 hover:bg-red-600/30 text-red-400 rounded-lg font-medium transition-colors border border-red-600/50"
+            class="px-6 py-2.5 bg-red-600/20 hover:bg-red-600/30 text-red-400 rounded-lg border border-red-600/50"
             data-i18n="tools:wasmSettings.resetDefaults"
           >
             Reset to Defaults
@@ -359,7 +356,7 @@
         <div class="solid-spinner"></div>
         <p
           id="loader-text"
-          class="text-white text-lg font-medium"
+          class="text-white text-lg"
           data-i18n="loader.processing"
         >
           Processing...
@@ -385,7 +382,7 @@
         <p id="alert-message" class="text-gray-300 mb-6"></p>
         <button
           id="alert-ok"
-          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg"
           data-i18n="common.ok"
         >
           OK

@@ -92,7 +92,7 @@
       >
         <button
           id="back-to-tools"
-          class="flex items-center gap-2 text-indigo-300 hover:text-indigo-400 mb-6 font-semibold"
+          class="flex items-center gap-2 text-indigo-300 hover:text-indigo-400 mb-6"
         >
           <i data-lucide="arrow-left" class="cursor-pointer"></i>
           <span class="cursor-pointer" data-i18n="tools.backToTools"
@@ -113,12 +113,12 @@
 
         <div
           id="drop-zone"
-          class="relative flex flex-col items-center justify-center w-full h-48 md:h-64 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700 transition-colors duration-300"
+          class="relative flex flex-col items-center justify-center w-full h-48 md:h-64 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700"
         >
           <div class="flex flex-col items-center justify-center pt-5 pb-6">
             <i class="ph ph-upload-simple text-4xl mb-3 text-gray-400"></i>
             <p class="mb-2 text-sm text-gray-400">
-              <span class="font-semibold" data-i18n="upload.clickToSelect"
+              <span class="" data-i18n="upload.clickToSelect"
                 >Click to select a file</span
               >
               <span data-i18n="upload.orDragAndDrop">or drag and drop</span>
@@ -137,8 +137,7 @@
             id="file-input"
             type="file"
             class="absolute top-0 left-0 w-full h-full opacity-0 cursor-pointer"
-            accept="application/pdf"
-          />
+            accept="application/pdf" aria-label="File input" />
         </div>
 
         <div id="file-display-area" class="mt-4 space-y-2"></div>
@@ -148,7 +147,7 @@
             class="rounded-lg border border-indigo-700/40 bg-indigo-900/20 p-4"
           >
             <h2
-              class="text-sm font-semibold text-white mb-2"
+              class="text-sm font-bold text-white mb-2"
               data-i18n="tools:addPageLabels.howLabelsWorkTitle"
             >
               How labels work
@@ -174,7 +173,7 @@
 
           <div class="flex items-center justify-between gap-4">
             <h2
-              class="text-lg font-semibold text-white"
+              class="text-lg font-bold text-white"
               data-i18n="tools:addPageLabels.labelRulesTitle"
             >
               Label Rules
@@ -182,7 +181,7 @@
             <button
               id="add-rule-btn"
               type="button"
-              class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 transition-colors"
+              class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-500"
             >
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span data-i18n="tools:addPageLabels.addRule">Add Rule</span>
@@ -234,7 +233,7 @@
         <div class="solid-spinner"></div>
         <p
           id="loader-text"
-          class="text-white text-lg font-medium"
+          class="text-white text-lg"
           data-i18n="loader.processing"
         >
           Processing...
@@ -259,7 +258,7 @@
         <p id="alert-message" class="text-gray-300 mb-6"></p>
         <button
           id="alert-ok"
-          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg"
           data-i18n="common.ok"
         >
           OK
@@ -277,13 +276,13 @@
       <div class="space-y-6">
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white font-bold"
           >
             1
           </div>
           <div class="flex-1">
             <h3
-              class="text-lg font-semibold text-white mb-1"
+              class="text-lg text-white mb-1"
               data-i18n="tools:addPageLabels.howItWorksUploadTitle"
             >
               Upload File
@@ -298,13 +297,13 @@
         </div>
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white font-bold"
           >
             2
           </div>
           <div class="flex-1">
             <h3
-              class="text-lg font-semibold text-white mb-1"
+              class="text-lg text-white mb-1"
               data-i18n="tools:addPageLabels.howItWorksDefineTitle"
             >
               Define Rules
@@ -320,13 +319,13 @@
         </div>
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white font-bold"
           >
             3
           </div>
           <div class="flex-1">
             <h3
-              class="text-lg font-semibold text-white mb-1"
+              class="text-lg text-white mb-1"
               data-i18n="tools:addPageLabels.howItWorksDownloadTitle"
             >
               Download
@@ -352,10 +351,10 @@
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <a
           href="page-numbers.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
           <h3
-            class="text-white font-semibold mb-1"
+            class="text-white mb-1"
             data-i18n="tools:pageNumbers.name"
           >
             Page Numbers
@@ -369,10 +368,10 @@
         </a>
         <a
           href="bates-numbering.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
           <h3
-            class="text-white font-semibold mb-1"
+            class="text-white mb-1"
             data-i18n="tools:batesNumbering.name"
           >
             Bates Numbering
@@ -386,10 +385,10 @@
         </a>
         <a
           href="bookmark.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
           <h3
-            class="text-white font-semibold mb-1"
+            class="text-white mb-1"
             data-i18n="tools:editBookmarks.name"
           >
             Edit Bookmarks
@@ -403,10 +402,10 @@
         </a>
         <a
           href="table-of-contents.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
           <h3
-            class="text-white font-semibold mb-1"
+            class="text-white mb-1"
             data-i18n="tools:tableOfContents.name"
           >
             Table of Contents
@@ -420,10 +419,10 @@
         </a>
         <a
           href="view-metadata.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
           <h3
-            class="text-white font-semibold mb-1"
+            class="text-white mb-1"
             data-i18n="tools:viewMetadata.name"
           >
             View Metadata
@@ -437,10 +436,10 @@
         </a>
         <a
           href="edit-metadata.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
           <h3
-            class="text-white font-semibold mb-1"
+            class="text-white mb-1"
             data-i18n="tools:editMetadata.name"
           >
             Edit Metadata

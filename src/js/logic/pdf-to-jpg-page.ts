@@ -37,7 +37,7 @@ const updateUI = () => {
       infoContainer.className = 'flex flex-col overflow-hidden';
 
       const nameSpan = document.createElement('div');
-      nameSpan.className = 'truncate font-semibold text-[var(--ds-color-heading)] text-sm mb-0.5';
+      nameSpan.className = 'truncate text-[var(--ds-color-heading)] text-sm mb-0.5';
       nameSpan.textContent = file.name;
 
       const metaSpan = document.createElement('div');
@@ -52,7 +52,7 @@ const updateUI = () => {
       const removeBtn = document.createElement('button');
       removeBtn.type = 'button';
       removeBtn.className =
-        'ml-4 text-[var(--ds-color-danger)] hover:bg-[var(--ds-color-danger-surface)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0 transition-colors';
+        'ml-4 text-[var(--ds-color-bronze-ink)] hover:bg-[var(--ds-color-bronze-soft)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0';
       const removeLabel = trText('Remove {{name}}', { name: file.name });
       removeBtn.title = removeLabel;
       removeBtn.setAttribute('aria-label', removeLabel);

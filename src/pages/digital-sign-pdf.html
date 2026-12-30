@@ -106,7 +106,7 @@
       >
         <button
           id="back-to-tools"
-          class="flex items-center gap-2 text-indigo-300 hover:text-indigo-400 mb-6 font-semibold"
+          class="flex items-center gap-2 text-indigo-300 hover:text-indigo-400 mb-6"
         >
           <i data-lucide="arrow-left" class="cursor-pointer"></i>
           <span class="cursor-pointer" data-i18n="tools.backToTools">
@@ -135,7 +135,7 @@
           ></i>
           <div class="text-sm">
             <p
-              class="text-blue-300 font-medium"
+              class="text-blue-300"
               data-i18n="tools:digitalSignPdf.internetRequiredTitle"
             >
               Internet connection required
@@ -152,12 +152,12 @@
 
         <div
           id="drop-zone"
-          class="relative flex flex-col items-center justify-center w-full h-48 md:h-64 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700 transition-colors duration-300"
+          class="relative flex flex-col items-center justify-center w-full h-48 md:h-64 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700"
         >
           <div class="flex flex-col items-center justify-center pt-5 pb-6">
             <i class="ph ph-upload-simple text-4xl mb-3 text-gray-400"></i>
             <p class="mb-2 text-sm text-gray-400">
-              <span class="font-semibold" data-i18n="upload.clickToSelect"
+              <span class="" data-i18n="upload.clickToSelect"
                 >Click to select a file</span
               >
               <span data-i18n="upload.orDragAndDrop">or drag and drop</span>
@@ -176,15 +176,14 @@
             id="file-input"
             type="file"
             class="absolute top-0 left-0 w-full h-full opacity-0 cursor-pointer"
-            accept="application/pdf"
-          />
+            accept="application/pdf" aria-label="File input" />
         </div>
 
         <div id="file-display-area" class="mt-4 space-y-2"></div>
 
         <div id="certificate-section" class="hidden mt-6 space-y-4">
           <h2
-            class="text-lg font-semibold text-white"
+            class="text-lg font-bold text-white"
             data-i18n="tools:digitalSignPdf.certificateSection"
           >
             Certificate
@@ -192,7 +191,7 @@
 
           <div
             id="cert-drop-zone"
-            class="relative flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700 transition-colors duration-300"
+            class="relative flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700"
           >
             <div class="flex flex-col items-center justify-center py-4">
               <i data-lucide="key" class="w-8 h-8 mb-2 text-gray-400"></i>
@@ -207,8 +206,7 @@
               id="cert-input"
               type="file"
               class="absolute top-0 left-0 w-full h-full opacity-0 cursor-pointer"
-              accept=".pfx,.p12,.pem"
-            />
+              accept=".pfx,.p12,.pem" aria-label="Cert input" />
           </div>
 
           <div id="cert-display-area" class="space-y-2"></div>
@@ -216,14 +214,14 @@
           <div id="cert-password-section" class="hidden">
             <label
               for="cert-password"
-              class="block text-sm font-medium text-gray-300 mb-2"
+              class="block text-sm text-gray-300 mb-2"
               data-i18n="tools:digitalSignPdf.certPassword"
               >Certificate Password</label
             >
             <input
               type="password"
               id="cert-password"
-              class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)] focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               placeholder="Enter certificate password"
               data-i18n-placeholder="tools:digitalSignPdf.certPasswordPlaceholder"
             />
@@ -231,7 +229,7 @@
 
           <div id="cert-info" class="hidden bg-gray-700 rounded-lg p-4">
             <h3
-              class="text-sm font-semibold text-white mb-2"
+              class="text-sm text-white mb-2"
               data-i18n="tools:digitalSignPdf.certInfo"
             >
               Certificate Information
@@ -267,7 +265,7 @@
 
         <div id="signature-options" class="hidden mt-6 space-y-4">
           <h2
-            class="text-lg font-semibold text-white"
+            class="text-lg font-bold text-white"
             data-i18n="tools:digitalSignPdf.signatureDetails"
           >
             Signature Details (Optional)
@@ -276,14 +274,14 @@
           <div>
             <label
               for="sign-reason"
-              class="block text-sm font-medium text-gray-300 mb-2"
+              class="block text-sm text-gray-300 mb-2"
               data-i18n="tools:digitalSignPdf.reason"
               >Reason</label
             >
             <input
               type="text"
               id="sign-reason"
-              class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)] focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               placeholder="e.g., I approve this document"
               data-i18n-placeholder="tools:digitalSignPdf.reasonPlaceholder"
             />
@@ -292,14 +290,14 @@
           <div>
             <label
               for="sign-location"
-              class="block text-sm font-medium text-gray-300 mb-2"
+              class="block text-sm text-gray-300 mb-2"
               data-i18n="tools:digitalSignPdf.location"
               >Location</label
             >
             <input
               type="text"
               id="sign-location"
-              class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)] focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               placeholder="e.g., New York, USA"
               data-i18n-placeholder="tools:digitalSignPdf.locationPlaceholder"
             />
@@ -308,14 +306,14 @@
           <div>
             <label
               for="sign-contact"
-              class="block text-sm font-medium text-gray-300 mb-2"
+              class="block text-sm text-gray-300 mb-2"
               data-i18n="tools:digitalSignPdf.contactInfo"
               >Contact Info</label
             >
             <input
               type="text"
               id="sign-contact"
-              class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)] focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               placeholder="e.g., email@example.com"
               data-i18n-placeholder="tools:digitalSignPdf.contactPlaceholder"
             />
@@ -325,7 +323,7 @@
         <div id="visible-signature-section" class="hidden mt-6 space-y-4">
           <div class="flex items-center justify-between">
             <h2
-              class="text-lg font-semibold text-white"
+              class="text-lg font-bold text-white"
               data-i18n="tools:digitalSignPdf.visibleSignature"
             >
               Visible Signature
@@ -337,7 +335,7 @@
                 class="sr-only peer"
               />
               <div
-                class="w-11 h-6 bg-gray-600 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-indigo-500 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"
+                class="w-11 h-6 bg-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)] peer-focus:ring-2 peer-focus:ring-indigo-500 rounded-[var(--ds-rounded-sm)] peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-[var(--ds-rounded-sm)] after:h-5 after:w-5 peer-checked:bg-indigo-600"
               ></div>
             </label>
           </div>
@@ -353,13 +351,13 @@
           <div id="visible-sig-options" class="hidden space-y-4">
             <div>
               <label
-                class="block text-sm font-medium text-gray-300 mb-2"
+                class="block text-sm text-gray-300 mb-2"
                 data-i18n="tools:digitalSignPdf.signatureImage"
                 >Signature Image/Logo (Optional)</label
               >
               <div
                 id="sig-image-drop-zone"
-                class="relative flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700 transition-colors duration-300"
+                class="relative flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700"
               >
                 <div class="flex flex-col items-center justify-center py-2">
                   <i data-lucide="image" class="w-6 h-6 mb-1 text-gray-400"></i>
@@ -400,13 +398,13 @@
               <div>
                 <label
                   for="sig-page"
-                  class="block text-sm font-medium text-gray-300 mb-2"
+                  class="block text-sm text-gray-300 mb-2"
                   data-i18n="tools:digitalSignPdf.page"
                   >Page</label
                 >
                 <select
                   id="sig-page"
-                  class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)] focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                 >
                   <option value="0" data-i18n="tools:digitalSignPdf.firstPage">
                     First page
@@ -431,7 +429,7 @@
               <div id="custom-page-wrapper" class="hidden">
                 <label
                   for="sig-custom-page"
-                  class="block text-sm font-medium text-gray-300 mb-2"
+                  class="block text-sm text-gray-300 mb-2"
                   data-i18n="tools:digitalSignPdf.pageNumber"
                   >Page #</label
                 >
@@ -440,7 +438,7 @@
                   id="sig-custom-page"
                   min="1"
                   value="1"
-                  class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)] focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                 />
               </div>
             </div>
@@ -449,7 +447,7 @@
               <div>
                 <label
                   for="sig-x"
-                  class="block text-sm font-medium text-gray-300 mb-2"
+                  class="block text-sm text-gray-300 mb-2"
                   data-i18n="tools:digitalSignPdf.xPosition"
                   >X Position (left)</label
                 >
@@ -458,13 +456,13 @@
                   id="sig-x"
                   min="0"
                   value="25"
-                  class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)] focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                 />
               </div>
               <div>
                 <label
                   for="sig-y"
-                  class="block text-sm font-medium text-gray-300 mb-2"
+                  class="block text-sm text-gray-300 mb-2"
                   data-i18n="tools:digitalSignPdf.yPosition"
                   >Y Position (top)</label
                 >
@@ -473,7 +471,7 @@
                   id="sig-y"
                   min="0"
                   value="700"
-                  class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)] focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                 />
               </div>
             </div>
@@ -482,7 +480,7 @@
               <div>
                 <label
                   for="sig-width"
-                  class="block text-sm font-medium text-gray-300 mb-2"
+                  class="block text-sm text-gray-300 mb-2"
                   data-i18n="tools:digitalSignPdf.width"
                   >Width</label
                 >
@@ -491,13 +489,13 @@
                   id="sig-width"
                   min="20"
                   value="150"
-                  class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)] focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                 />
               </div>
               <div>
                 <label
                   for="sig-height"
-                  class="block text-sm font-medium text-gray-300 mb-2"
+                  class="block text-sm text-gray-300 mb-2"
                   data-i18n="tools:digitalSignPdf.height"
                   >Height</label
                 >
@@ -506,7 +504,7 @@
                   id="sig-height"
                   min="20"
                   value="70"
-                  class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)] focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                 />
               </div>
             </div>
@@ -519,7 +517,7 @@
                   class="w-4 h-4 text-indigo-600 bg-gray-700 border-gray-600 rounded focus:ring-indigo-500"
                 />
                 <span
-                  class="text-sm font-medium text-gray-300"
+                  class="text-sm text-gray-300"
                   data-i18n="tools:digitalSignPdf.addTextOverlay"
                   >Add text overlay</span
                 >
@@ -530,14 +528,14 @@
               <div>
                 <label
                   for="sig-text"
-                  class="block text-sm font-medium text-gray-300 mb-2"
+                  class="block text-sm text-gray-300 mb-2"
                   data-i18n="tools:digitalSignPdf.text"
                   >Text</label
                 >
                 <input
                   type="text"
                   id="sig-text"
-                  class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)] focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   placeholder="e.g., Digitally signed by John Doe"
                   data-i18n-placeholder="tools:digitalSignPdf.textPlaceholder"
                 />
@@ -546,7 +544,7 @@
                 <div>
                   <label
                     for="sig-text-color"
-                    class="block text-sm font-medium text-gray-300 mb-2"
+                    class="block text-sm text-gray-300 mb-2"
                     data-i18n="tools:digitalSignPdf.textColor"
                     >Text Color</label
                   >
@@ -555,7 +553,7 @@
                 <div>
                   <label
                     for="sig-text-size"
-                    class="block text-sm font-medium text-gray-300 mb-2"
+                    class="block text-sm text-gray-300 mb-2"
                     data-i18n="tools:digitalSignPdf.fontSize"
                     >Font Size</label
                   >
@@ -565,7 +563,7 @@
                     min="6"
                     max="72"
                     value="12"
-                    class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)] focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   />
                 </div>
               </div>
@@ -594,7 +592,7 @@
         <div class="solid-spinner"></div>
         <p
           id="loader-text"
-          class="text-white text-lg font-medium"
+          class="text-white text-lg"
           data-i18n="loader.processing"
         >
           Processing...
@@ -619,7 +617,7 @@
         <p id="alert-message" class="text-gray-300 mb-6"></p>
         <button
           id="alert-ok"
-          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg"
           data-i18n="common.ok"
         >
           OK
@@ -637,13 +635,13 @@
       <div class="space-y-6">
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white font-bold"
           >
             1
           </div>
           <div class="flex-1">
             <h3
-              class="text-lg font-semibold text-white mb-1"
+              class="text-lg text-white mb-1"
               data-i18n="tools:digitalSignPdf.howToStep1Title"
             >
               Upload PDF
@@ -658,12 +656,12 @@
         </div>
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white font-bold"
           >
             2
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">
+            <h3 class="text-lg text-white mb-1">
               <span data-i18n="tools:digitalSignPdf.howToStep2Title">
                 Upload Certificate
               </span>
@@ -678,12 +676,12 @@
         </div>
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white font-bold"
           >
             3
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">
+            <h3 class="text-lg text-white mb-1">
               <span data-i18n="tools:digitalSignPdf.howToStep3Title">
                 Sign & Download
               </span>
@@ -709,10 +707,10 @@
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <a
           href="protect-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
           <h3
-            class="text-white font-semibold mb-1"
+            class="text-white mb-1"
             data-i18n="tools:protectPdf.name"
           >
             Encrypt PDF
@@ -726,10 +724,10 @@
         </a>
         <a
           href="unlock-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
           <h3
-            class="text-white font-semibold mb-1"
+            class="text-white mb-1"
             data-i18n="tools:unlockPdf.name"
           >
             Decrypt PDF
@@ -743,10 +741,10 @@
         </a>
         <a
           href="flatten-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
           <h3
-            class="text-white font-semibold mb-1"
+            class="text-white mb-1"
             data-i18n="tools:flattenPdf.name"
           >
             Flatten PDF
@@ -760,10 +758,10 @@
         </a>
         <a
           href="sanitize-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
           <h3
-            class="text-white font-semibold mb-1"
+            class="text-white mb-1"
             data-i18n="tools:sanitizePdf.name"
           >
             Sanitize PDF
@@ -777,10 +775,10 @@
         </a>
         <a
           href="change-permissions.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
           <h3
-            class="text-white font-semibold mb-1"
+            class="text-white mb-1"
             data-i18n="tools:changePermissions.name"
           >
             Change Permissions

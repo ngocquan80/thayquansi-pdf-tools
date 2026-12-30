@@ -153,7 +153,7 @@ async function renderPageMergeThumbnails() {
     ) => {
       const wrapper = document.createElement('div');
       wrapper.className =
-        'page-thumbnail relative cursor-move flex flex-col items-center gap-1 p-2 border border-[var(--ds-color-border)] hover:border-[var(--ds-color-primary)] rounded-[var(--ds-rounded-md)] bg-[var(--ds-color-surface)] transition-colors';
+        'page-thumbnail relative cursor-move flex flex-col items-center gap-1 p-2 border border-[var(--ds-color-border)] hover:border-[var(--ds-color-primary)] rounded-[var(--ds-rounded-md)] bg-[var(--ds-color-surface)]';
       wrapper.dataset.fileName = fileKey;
       wrapper.dataset.pageIndex = (pageNumber - 1).toString();
 
@@ -166,7 +166,7 @@ async function renderPageMergeThumbnails() {
 
       const pageNumDiv = document.createElement('div');
       pageNumDiv.className =
-        'page-number-badge absolute top-1 left-1 bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] text-xs px-2 py-1 rounded-[var(--ds-rounded-sm)] font-semibold tabular-nums shadow-sm';
+        'page-number-badge absolute top-1 left-1 bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] text-xs px-2 py-1 rounded-[var(--ds-rounded-sm)] tabular-nums shadow-sm';
       pageNumDiv.textContent = pageNumber.toString();
 
       imgContainer.append(img, pageNumDiv);
@@ -543,20 +543,20 @@ export async function refreshMergeUI() {
 
     const li = document.createElement('li');
     li.className =
-      'bg-[var(--ds-color-ground)] p-3 rounded-[var(--ds-rounded-md)] border border-[var(--ds-color-border)] hover:border-[var(--ds-color-primary)] transition-colors';
+      'bg-[var(--ds-color-ground)] p-3 rounded-[var(--ds-rounded-md)] border border-[var(--ds-color-border)] hover:border-[var(--ds-color-primary)]';
     li.dataset.fileName = fileKey;
 
     const mainDiv = document.createElement('div');
     mainDiv.className = 'flex items-center justify-between';
 
     const nameSpan = document.createElement('span');
-    nameSpan.className = 'truncate font-semibold text-[var(--ds-color-heading)] flex-1 mr-2 text-sm';
+    nameSpan.className = 'truncate text-[var(--ds-color-heading)] flex-1 mr-2 text-sm';
     nameSpan.title = f.name;
     nameSpan.textContent = f.name;
 
     const dragHandle = document.createElement('div');
     dragHandle.className =
-      'drag-handle cursor-move text-[var(--ds-color-secondary)] hover:text-[var(--ds-color-primary)] p-1 rounded transition-colors';
+      'drag-handle cursor-move text-[var(--ds-color-secondary)] hover:text-[var(--ds-color-primary)] p-1 rounded';
     dragHandle.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="5" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="19" r="1"/></svg>`; // Safe: static content
 
     mainDiv.append(nameSpan, dragHandle);
@@ -586,7 +586,7 @@ export async function refreshMergeUI() {
     const deleteBtn = document.createElement('button');
     deleteBtn.type = 'button';
     deleteBtn.className =
-      'text-[var(--ds-color-danger)] hover:bg-[var(--ds-color-danger-surface)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0 self-end transition-colors';
+      'text-[var(--ds-color-bronze-ink)] hover:bg-[var(--ds-color-bronze-soft)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0 self-end';
     deleteBtn.innerHTML =
       '<i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>';
     const removeLabel = trText('Remove {{name}}', { name: f.name });

@@ -406,7 +406,7 @@ export function showWasmRequiredDialog(
   // Create modal
   const overlay = document.createElement('div');
   overlay.className =
-    'fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4';
+    'fixed inset-0 bg-[#162238]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4';
   overlay.id = 'wasm-required-modal';
   overlay.setAttribute('role', 'dialog');
   overlay.setAttribute('aria-modal', 'true');
@@ -414,55 +414,55 @@ export function showWasmRequiredDialog(
 
   const modal = document.createElement('div');
   modal.className =
-    'bg-[var(--ds-color-surface)] rounded-[var(--ds-rounded-lg)] max-w-md w-full shadow-2xl border border-[var(--ds-color-border)]';
+    'bg-[var(--ds-color-surface)] rounded-[var(--ds-rounded-md)] max-w-md w-full shadow-2xl border border-[var(--ds-color-border)]';
 
   const safeDisplayName = escapeHtml(displayName);
   const safeFeatures = features
     .slice(0, 4)
     .map(
       (f) =>
-        `<li class="flex items-center gap-2"><span class="text-[var(--ds-color-success)]">✓</span> ${escapeHtml(f)}</li>`
+        `<li class="flex items-center gap-2"><span class="text-[var(--ds-color-aqua-ink)]">✓</span> ${escapeHtml(f)}</li>`
     )
     .join('');
 
   modal.innerHTML = `
     <div class="p-6">
       <div class="flex items-center gap-3 mb-4">
-        <div class="w-12 h-12 rounded-full bg-[var(--ds-color-warning-bg)] flex items-center justify-center">
-          <svg class="w-6 h-6 text-[var(--ds-color-warning)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <div class="w-12 h-12 rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-bronze-soft)] border border-[var(--ds-color-bronze-border)] flex items-center justify-center">
+          <svg class="w-6 h-6 text-[var(--ds-color-bronze)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
           </svg>
         </div>
         <div>
-          <h2 id="wasm-modal-title" class="font-serif text-lg font-semibold text-[var(--ds-color-heading)]">${trHtml('Advanced Feature Required')}</h2>
-          <p class="text-sm text-[var(--ds-color-secondary)]">${trHtml('External processing module needed')}</p>
+          <h2 id="wasm-modal-title" class="font-serif text-[1.5rem] font-bold text-[var(--ds-color-heading)]">${trHtml('Advanced Feature Required')}</h2>
+          <p class="text-[var(--ds-color-secondary)]">${trHtml('External processing module needed')}</p>
         </div>
       </div>
 
       <p class="text-[var(--ds-color-on-surface)] mb-4">
-        ${trHtml('This feature requires {{name}} to be configured.', { name: '\u0000' }).replace('\u0000', `<strong class="text-[var(--ds-color-heading)]">${safeDisplayName}</strong>`)}
+        ${trHtml('This feature requires {{name}} to be configured.', { name: '\u0000' }).replace('\u0000', `<span class="text-[var(--ds-color-heading)]">${safeDisplayName}</span>`)}
       </p>
 
       <div class="bg-[var(--ds-color-surface-muted)] border border-[var(--ds-color-border)] rounded-[var(--ds-rounded-sm)] p-4 mb-4">
-        <p class="text-sm text-[var(--ds-color-secondary)] mb-2">${trHtml('Features enabled by this module:')}</p>
-        <ul class="text-sm text-[var(--ds-color-on-surface)] space-y-1">
+        <p class="text-[var(--ds-color-secondary)] mb-2">${trHtml('Features enabled by this module:')}</p>
+        <ul class="text-[var(--ds-color-on-surface)] space-y-1">
           ${safeFeatures}
           ${features.length > 4 ? `<li class="text-[var(--ds-color-secondary)]">${trHtml('+ {{n}} more...', { n: features.length - 4 })}</li>` : ''}
         </ul>
       </div>
 
-      <p class="text-xs text-[var(--ds-color-secondary)] mb-4">
+      <p class="text-[var(--ds-color-secondary)] mb-4">
         ${trHtml('This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.')}
       </p>
     </div>
 
     <div class="border-t border-[var(--ds-color-border)] p-4 flex gap-3">
-      <button id="wasm-modal-cancel" type="button" class="flex-1 px-4 py-2.5 min-h-[44px] rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-surface)] border border-[var(--ds-color-border-strong)] text-[var(--ds-color-heading)] hover:bg-[var(--ds-color-surface-muted)] transition-colors font-medium">
+      <button id="wasm-modal-cancel" type="button" class="flex-1 px-4 py-2.5 min-h-[44px] rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-surface)] border border-[var(--ds-color-border-strong)] text-[var(--ds-color-heading)] hover:bg-[var(--ds-color-surface-muted)]">
         ${trHtml('Cancel')}
       </button>
       ${
         onConfigure
-          ? `<button id="wasm-modal-configure" type="button" class="flex-1 px-4 py-2.5 min-h-[44px] rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] hover:bg-[var(--ds-color-primary-hover)] text-[var(--ds-color-on-primary)] transition-colors font-medium">${trHtml('Configure')}</button>`
+          ? `<button id="wasm-modal-configure" type="button" class="flex-1 px-4 py-2.5 min-h-[44px] rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] hover:bg-[var(--ds-color-primary-hover)] text-[var(--ds-color-on-primary)]">${trHtml('Configure')}</button>`
           : ''
       }
     </div>

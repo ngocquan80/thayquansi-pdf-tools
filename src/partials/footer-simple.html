@@ -1,10 +1,10 @@
 <footer class="dp-footer mt-16 border-t border-white/10 bg-[var(--ds-color-accent)] text-[var(--ds-color-on-accent)] py-10" data-simple-footer="true">
   <div class="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-6">
     <nav aria-label="Danh mục 12 tiện ích PDF 0đ" class="pb-5 border-b border-white/15">
-      <p class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-3">
+      <p class="text-slate-300 mb-3">
         12 tiện ích PDF 0đ chạy cục bộ
       </p>
-      <ul class="flex flex-wrap gap-x-5 gap-y-1 text-xs sm:text-sm">
+      <ul class="flex flex-wrap gap-x-5 gap-y-1">
         <li>
           <a href="{{baseUrl}}merge-pdf" class="dp-footer-link inline-flex items-center min-h-[44px] py-2">Ghép PDF</a>
         </li>
@@ -55,22 +55,22 @@
             height="28"
             class="h-7 w-7 rounded-md"
           />
-          <span id="footer-brand" class="font-serif text-[var(--ds-color-on-accent)] font-bold text-base sm:text-lg">
-            {{#if brandName}}{{brandName}}{{else}}Tiện ích PDF 0đ{{/if}} — Học và làm từ nhu cầu
+          <span id="footer-brand" class="text-[var(--ds-color-on-accent)] text-base">
+            {{#if brandName}}{{brandName}}{{else}}Tiện ích PDF 0đ{{/if}} - Học và làm từ nhu cầu
           </span>
         </div>
-        <p id="footer-copyright" class="text-slate-200 text-sm leading-relaxed">
+        <p id="footer-copyright" class="text-slate-200 leading-relaxed">
           {{#if footerText}}{{footerText}}{{else}}Phục vụ cộng đồng giáo viên Việt Nam hoàn toàn miễn phí 0đ. Không lưu trữ hay thu thập tệp tài liệu.{{/if}}
         </p>
-        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-          Biên tập &amp; Việt hóa bởi <strong class="text-white">Thầy Nguyễn Ngọc Quân — Giáo viên Vật lí</strong> (Trường THPT Phước Kiển, TP.HCM).
+        <p class="text-slate-300 leading-relaxed">
+          Biên tập &amp; Việt hóa bởi <span class="text-white">Thầy Nguyễn Ngọc Quân - Giáo viên Vật lí</span> (Trường THPT Phước Kiển, TP.HCM).
         </p>
-        <p class="text-slate-300 text-xs leading-relaxed">
-          Xây dựng trên dự án mã nguồn mở <strong class="text-white">BentoPDF</strong> (phiên bản
+        <p class="text-slate-300 leading-relaxed">
+          Xây dựng trên dự án mã nguồn mở <span class="text-white">BentoPDF</span> (phiên bản
           <span id="app-version" class="tabular-nums">{{appVersion}}</span>) theo giấy phép
-          <strong class="text-white">GNU AGPL-3.0</strong>.
+          <span class="text-white">GNU AGPL-3.0</span>.
         </p>
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 pt-1 text-xs sm:text-sm">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 pt-1">
           {{#if sourceRepoUrl}}
           <a
             href="{{sourceRepoUrl}}"

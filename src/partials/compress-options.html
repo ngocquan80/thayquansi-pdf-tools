@@ -2,7 +2,7 @@
   <div>
     <label
       for="compression-level"
-      class="block mb-2 text-sm font-semibold text-[var(--ds-color-heading)]"
+      class="block mb-2 text-[var(--ds-color-heading)]"
       >Mức độ nén</label
     >
     <select
@@ -16,7 +16,7 @@
       <option value="lossless">Không giảm chất lượng (Giữ nguyên ảnh)</option>
       <option value="custom">Tùy chỉnh</option>
     </select>
-    <p class="mt-2 text-xs text-[var(--ds-color-secondary)] leading-relaxed">
+    <p class="mt-2 text-[var(--ds-color-secondary)] leading-relaxed">
       Tự động nén ảnh, gọn phông chữ và loại bỏ dữ liệu thừa trong khi vẫn giữ
       nguyên chữ, liên kết và biểu mẫu. Với tệp chỉ chứa ảnh chụp/scan, thầy/cô
       có thể bật mục Chuyển trang thành ảnh trong Cài đặt tùy chỉnh.
@@ -26,7 +26,7 @@
   <div>
     <label
       for="target-size"
-      class="block mb-2 text-sm font-semibold text-[var(--ds-color-heading)]"
+      class="block mb-2 text-[var(--ds-color-heading)]"
       >Dung lượng mục tiêu (Không bắt buộc)</label
     >
     <div class="flex gap-2">
@@ -51,7 +51,7 @@
         <option value="mb" selected>MB</option>
       </select>
     </div>
-    <p class="text-xs text-[var(--ds-color-secondary)] mt-1.5">
+    <p class="text-[var(--ds-color-secondary)] mt-1.5">
       Hệ thống tự tìm độ nét tối ưu vừa với dung lượng mục tiêu. Bỏ trống để nén
       theo mức đã chọn ở trên.
     </p>
@@ -61,7 +61,7 @@
     <button
       id="toggle-custom-settings"
       type="button"
-      class="inline-flex items-center gap-2 min-h-[44px] py-2 text-[var(--ds-color-primary)] hover:text-[var(--ds-color-primary-hover)] text-sm font-semibold"
+      class="inline-flex items-center gap-2 min-h-[44px] py-2 text-[var(--ds-color-primary)] hover:text-[var(--ds-color-primary-hover)]"
     >
       <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
       <span>Cài đặt tùy chỉnh</span>
@@ -77,7 +77,7 @@
       id="custom-settings-panel"
       class="hidden mt-3 p-4 bg-[var(--ds-color-ground)] rounded-[var(--ds-rounded-md)] border border-[var(--ds-color-border)] space-y-3"
     >
-      <p class="text-sm text-[var(--ds-color-on-surface)] leading-relaxed">
+      <p class="text-[var(--ds-color-on-surface)] leading-relaxed">
         Tinh chỉnh chi tiết cách nén PDF. Khi đổi Mức độ nén ở trên, các mục
         dưới đây sẽ đặt lại theo mức đó (trừ Bỏ qua bảo vệ nội dung, Chuyển sang
         đen trắng, Giữ chuẩn PDF/A và Nén nâng cao PDF 2.0).
@@ -90,10 +90,10 @@
           class="dp-checkbox w-4 h-4 mt-0.5 rounded flex-shrink-0"
         />
         <span>
-          <span class="block text-sm text-[var(--ds-color-heading)] font-medium"
+          <span class="block text-[var(--ds-color-heading)]"
             >Bỏ qua bảo vệ nội dung</span
           >
-          <span class="block text-xs text-[var(--ds-color-secondary)] mt-0.5 leading-relaxed"
+          <span class="block text-[var(--ds-color-secondary)] mt-0.5 leading-relaxed"
             >Mặc định công cụ giữ nguyên PDF có chữ ký số và không chuyển trang
             văn bản thành ảnh. Bật mục này để bỏ qua cả hai (PDF đã ký sẽ mất
             chữ ký số và văn bản sẽ không còn bôi đen được nếu bật chuyển thành

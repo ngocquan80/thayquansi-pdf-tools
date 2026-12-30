@@ -5,7 +5,7 @@
   --ecline: #444444;
   --ectext: #f3f4f6;
   --ecmuted: #9ca3af;
-  --ecaccent: #6366f1;
+  --ecaccent: #1b66c9;
   --ecstage: #383838;
   position: fixed;
   inset: 0;
@@ -14,12 +14,7 @@
   flex-direction: column;
   background: var(--ecbg);
   color: var(--ectext);
-  font:
-    13px -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
+  font-family: 'Be Vietnam Pro', sans-serif; font-size: 1rem;
   overflow: hidden;
 }
 #text-editor-app[hidden] {
@@ -46,7 +41,7 @@
   padding: 4px 10px;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 1rem;
   user-select: none;
 }
 #text-editor-app .btn:hover {
@@ -58,7 +53,7 @@
 }
 #text-editor-app .btn.big {
   padding: 10px 20px;
-  font-size: 15px;
+  font-size: 1rem;
   background: var(--ecaccent);
   border-color: var(--ecaccent);
 }
@@ -75,7 +70,7 @@
 }
 #text-editor-app .info {
   color: var(--ecmuted);
-  font-size: 12px;
+  font-size: 1rem;
   margin-left: auto;
   max-width: 40vw;
   white-space: nowrap;
@@ -95,7 +90,7 @@
   border-right: 1px solid var(--ecline);
   padding: 4px 10px;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 1rem;
 }
 #text-editor-app .segmented button:last-child {
   border-right: none;
@@ -144,14 +139,14 @@
   width: 200px;
 }
 #text-editor-app #spellWord {
-  font-weight: 600;
+  font-weight: 400;
   min-width: 120px;
 }
 #text-editor-app .spellhit {
   position: absolute;
   pointer-events: none;
-  border-bottom: 2px solid #e0483d;
-  background: rgba(224, 72, 61, 0.14);
+  border-bottom: 2px solid #6e5423;
+  background: rgba(110, 84, 35, 0.14);
 }
 
 #text-editor-app #findbar {
@@ -173,7 +168,7 @@
 }
 #text-editor-app .chk {
   color: var(--ecmuted);
-  font-size: 12px;
+  font-size: 1rem;
 }
 
 #text-editor-app #main {
@@ -199,16 +194,16 @@
 }
 #text-editor-app #empty h2 {
   color: var(--ectext);
-  font-weight: 600;
+  font-weight: 400;
 }
 #text-editor-app #empty .hint {
-  font-size: 12px;
+  font-size: 1rem;
   margin-top: 24px;
 }
 
 #text-editor-app #pageWrap {
   position: relative;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 24px rgba(24, 32, 43, 0.50);
 }
 #text-editor-app #page {
   display: block;
@@ -263,14 +258,14 @@
   background: transparent;
   pointer-events: auto;
   overflow: hidden;
-  color: #000;
+  color: #18202b;
 }
 #text-editor-app .editor > [contenteditable] {
   outline: 1px solid var(--ecaccent);
   outline-offset: -1px;
   width: 100%;
   height: 100%;
-  caret-color: #000;
+  caret-color: #18202b;
 }
 
 #text-editor-app .editor.pristine [contenteditable] * {
@@ -281,7 +276,7 @@
 }
 #text-editor-app .editor.pristine [contenteditable] ::selection,
 #text-editor-app .editor.pristine [contenteditable]::selection {
-  background: rgba(99, 102, 241, 0.28);
+  background: rgba(18, 78, 150, 0.28);
 }
 
 #text-editor-app .edit-move {
@@ -292,7 +287,7 @@
   background: transparent;
 }
 #text-editor-app .edit-move:hover {
-  background: rgba(99, 102, 241, 0.18);
+  background: rgba(18, 78, 150, 0.18);
 }
 
 #text-editor-app .edit-chrome,
@@ -308,14 +303,14 @@
 #text-editor-app .multi-box {
   position: absolute;
   border: 1.5px solid var(--ecaccent);
-  background: rgba(99, 102, 241, 0.06);
+  background: rgba(18, 78, 150, 0.06);
   pointer-events: auto;
   cursor: move;
 }
 #text-editor-app .marquee {
   position: absolute;
   border: 1px dashed var(--ecaccent);
-  background: rgba(99, 102, 241, 0.08);
+  background: rgba(18, 78, 150, 0.08);
   pointer-events: none;
 }
 
@@ -339,7 +334,7 @@
   overflow-y: auto;
 }
 #text-editor-app #inspector h2 {
-  font-size: 13px;
+  font-size: 1rem;
   margin: 0 0 12px;
 }
 #text-editor-app #inspector .row {
@@ -405,7 +400,7 @@
   justify-content: space-between;
   align-items: center;
   color: var(--ecmuted);
-  font-size: 12px;
+  font-size: 1rem;
   margin-bottom: 8px;
 }
 #text-editor-app #inspector[disabled] {
@@ -418,11 +413,11 @@
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  background: #000c;
+  background: rgba(24, 32, 43, 0.80);
   color: #fff;
   padding: 10px 18px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 1rem;
   z-index: 50;
 }
 
@@ -435,11 +430,8 @@
   white-space: nowrap;
   background: transparent;
   border: 1px solid rgba(156, 163, 175, 0.4);
-  border-radius: 999px;
-  font:
-    12px/1.4 -apple-system,
-    system-ui,
-    sans-serif;
+  border-radius: 6px;
+  font-family: 'Be Vietnam Pro', sans-serif; font-size: 1rem;
   color: inherit;
   opacity: 0.85;
   cursor: pointer;
@@ -450,7 +442,7 @@
 
 #text-editor-app .textsel {
   position: absolute;
-  background: rgba(99, 102, 241, 0.28);
+  background: rgba(18, 78, 150, 0.28);
   pointer-events: none;
 }
 
@@ -469,7 +461,7 @@
 }
 
 #text-editor-app .ph {
-  font-size: 15px;
+  font-size: 1rem;
   line-height: 1;
 }
 #text-editor-app .tgroup {
@@ -553,13 +545,12 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: 1rem;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--ecmuted);
 }
 #text-editor-app #inspector h2 .ph {
-  font-size: 14px;
+  font-size: 1rem;
 }
 #text-editor-app .toggles button {
   display: inline-flex;
@@ -584,7 +575,7 @@
 #text-editor-app #toast {
   border: 1px solid var(--ecline);
   background: rgba(17, 24, 39, 0.92);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 24px rgba(24, 32, 43, 0.40);
 }
 
 #text-editor-app #main {
@@ -601,8 +592,8 @@
   padding: 4px 10px;
   background: rgba(31, 41, 55, 0.94);
   border: 1px solid var(--ecline);
-  border-radius: 999px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(24, 32, 43, 0.45);
   z-index: 5;
   backdrop-filter: blur(6px);
 }
@@ -692,7 +683,7 @@
   border: 1px solid var(--ecline);
 }
 #text-editor-app .swatch:hover {
-  box-shadow: 0 0 0 2px var(--ecaccent);
+  outline: 2px solid var(--ds-color-focus-ring, #1b66c9);
 }
 #text-editor-app #fColor,
 #text-editor-app #fStrokeColor,
@@ -702,15 +693,7 @@
   padding: 0;
   border: 1px solid var(--ecline);
   border-radius: 50%;
-  background: conic-gradient(
-    #f43f5e,
-    #f59e0b,
-    #84cc16,
-    #06b6d4,
-    #6366f1,
-    #d946ef,
-    #f43f5e
-  );
+  background: linear-gradient(135deg, #124e96, #85ced1, #6e5423);
   cursor: pointer;
   flex: 0 0 auto;
 }
@@ -741,7 +724,7 @@
 }
 #text-editor-app .rowlabel {
   color: var(--ecmuted);
-  font-size: 12px;
+  font-size: 1rem;
   flex: 1 1 auto;
 }
 #text-editor-app #fMarkerStyle {
@@ -771,7 +754,7 @@
   background: rgba(31, 41, 55, 0.94);
   border: 1px solid var(--ecline);
   border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 24px rgba(24, 32, 43, 0.45);
   z-index: 5;
   backdrop-filter: blur(6px);
 }
@@ -800,10 +783,9 @@
   margin: 0 0 8px;
   padding-top: 12px;
   border-top: 1px solid var(--ecline);
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 400;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--ecmuted);
 }
 #text-editor-app #inspector h2 + .sect {
@@ -889,7 +871,7 @@
 #text-editor-app #pageLabel:focus {
   background: var(--ecpanel2);
   color: var(--ectext);
-  box-shadow: 0 0 0 1px var(--ecaccent);
+  outline: 2px solid var(--ds-color-focus-ring, #1b66c9);
 }
 
 #text-editor-app #findbar {
@@ -913,10 +895,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 400;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--ecmuted);
 }
 #text-editor-app .findfield {
@@ -944,7 +925,7 @@
 }
 #text-editor-app .findstatus {
   color: var(--ecmuted);
-  font-size: 12px;
+  font-size: 1rem;
   white-space: normal;
   line-height: 1.4;
 }
@@ -988,7 +969,7 @@
   width: 26px;
 }
 #text-editor-app #viewbar .label {
-  font-size: 12px;
+  font-size: 1rem;
 }
 #text-editor-app .vbzoom {
   display: flex;
@@ -1012,10 +993,10 @@
   background: rgba(31, 41, 55, 0.94);
   border: 1px solid var(--ecline);
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 1rem;
   font-variant-numeric: tabular-nums;
   color: var(--ectext);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 6px 18px rgba(24, 32, 43, 0.40);
   opacity: 0;
   transition: opacity 150ms ease;
   pointer-events: none;
@@ -1059,14 +1040,13 @@
   background: var(--ecpanel);
   border: 1px solid var(--ecline);
   border-radius: 12px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 12px 32px rgba(24, 32, 43, 0.50);
 }
 #text-editor-app #docPanel h3 {
   margin: 0 0 10px;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 400;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--ecmuted);
 }
 #text-editor-app #docPanel dl {
@@ -1074,7 +1054,7 @@
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 6px 12px;
-  font-size: 12px;
+  font-size: 1rem;
 }
 #text-editor-app #docPanel dt {
   color: var(--ecmuted);
@@ -1086,7 +1066,7 @@
 }
 
 #text-editor-app .editcaret {
-  font-size: 11px;
+  font-size: 1rem;
   margin-left: 2px;
   opacity: 0.7;
 }
@@ -1098,7 +1078,7 @@
   background: #262f3f;
   border: 1px solid var(--ecline);
   border-radius: 12px;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 14px 40px rgba(24, 32, 43, 0.55);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -1112,7 +1092,7 @@
   color: var(--ectext);
   border: none;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 1rem;
   text-align: left;
   cursor: pointer;
 }
@@ -1120,7 +1100,7 @@
   background: var(--ecpanel2);
 }
 #text-editor-app .ecmenu-item .ph-check {
-  font-size: 13px;
+  font-size: 1rem;
   width: 14px;
 }
 #text-editor-app .ecmenu-blank {
@@ -1168,8 +1148,8 @@
   z-index: 6;
   background: rgba(31, 41, 55, 0.94);
   border: 1px solid var(--ecline);
-  border-radius: 999px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(24, 32, 43, 0.40);
 }
 #text-editor-app #docModalOverlay {
   position: absolute;
@@ -1189,15 +1169,15 @@
   background: var(--ecpanel);
   border: 1px solid var(--ecline);
   border-radius: 14px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 24px 64px rgba(24, 32, 43, 0.60);
 }
 #text-editor-app .docmodal-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 14px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 400;
 }
 #text-editor-app #docModal section {
   margin-bottom: 16px;
@@ -1206,10 +1186,9 @@
   margin: 0 0 10px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--ecline);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 400;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--ecmuted);
 }
 #text-editor-app #docModal dl {
@@ -1217,7 +1196,7 @@
   display: grid;
   grid-template-columns: 110px 1fr;
   gap: 7px 14px;
-  font-size: 12.5px;
+  font-size: 1rem;
 }
 #text-editor-app #docModal dt {
   color: var(--ecmuted);
@@ -1281,7 +1260,7 @@
   user-select: none;
 }
 #text-editor-app .stepbtn .ph {
-  font-size: 9px;
+  font-size: 1rem;
   line-height: 1;
 }
 #text-editor-app .stepbtn:hover {
@@ -1319,7 +1298,7 @@
   border: 1px solid var(--ecline);
   border-radius: 6px;
   color: var(--ectext);
-  font-size: 12px;
+  font-size: 1rem;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -1334,7 +1313,7 @@
 }
 #text-editor-app .pagetotal {
   min-width: 0;
-  font-size: 12px;
+  font-size: 1rem;
 }
 #text-editor-app .ecmenu {
   min-width: 180px;
@@ -1351,14 +1330,14 @@
   gap: 8px;
   padding: 6px 10px;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 1rem;
 }
 #text-editor-app .ecmenu-item.active {
   color: var(--ecaccent);
-  font-weight: 600;
+  font-weight: 400;
 }
 #text-editor-app .ecmenu-item .ph {
-  font-size: 14px;
+  font-size: 1rem;
 }
 #text-editor-app .zoomcustom {
   display: flex;
@@ -1376,7 +1355,7 @@
   border: none;
   outline: none;
   color: var(--ectext);
-  font-size: 12px;
+  font-size: 1rem;
 }
 #text-editor-app .zoomcustom input::-webkit-inner-spin-button,
 #text-editor-app .zoomcustom input::-webkit-outer-spin-button {
@@ -1385,7 +1364,7 @@
 }
 #text-editor-app .zoomcustom span {
   color: var(--ecmuted);
-  font-size: 12px;
+  font-size: 1rem;
 }
 
 @media (max-width: 768px) {
@@ -1427,7 +1406,7 @@
     border-bottom: 1px solid var(--ecline);
     z-index: 25;
     background: var(--ecpanel);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 12px 30px rgba(24, 32, 43, 0.35);
   }
   #contextbar {
     left: 50% !important;
@@ -1457,13 +1436,13 @@
   .pagebox {
     width: 52px;
     height: 32px;
-    font-size: 16px;
+    font-size: 1rem;
   }
   #inspector input,
   #inspector select,
   #findbar input,
   #spellbar input {
-    font-size: 16px;
+    font-size: 1rem;
   }
   #inspector .num,
   #inspector #fSize,
@@ -1528,7 +1507,7 @@
     border-radius: 16px 16px 0 0;
     background: #2a2a2a;
     background: var(--ecpanel, #2a2a2a);
-    box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 -12px 30px rgba(24, 32, 43, 0.45);
     z-index: 27;
     padding: 8px 14px calc(14px + env(safe-area-inset-bottom));
   }
@@ -1543,20 +1522,10 @@
     margin: 2px auto 8px;
   }
   #findbar:not([hidden]) {
-    animation: ecSheetUp 0.22s ease-out;
   }
 }
 
-@keyframes ecSheetUp {
-  from {
-    transform: translateY(28px);
-    opacity: 0.5;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
+
 
 #text-editor-app .ecgrab {
   display: none;
@@ -1564,7 +1533,6 @@
 
 @media (max-width: 768px) {
   #findbar:not([hidden]) {
-    animation: none;
   }
   #findbar::before {
     content: none;
@@ -1671,10 +1639,10 @@
   #text-editor-app #viewbar .pagebox {
     width: 56px;
     height: 36px;
-    font-size: 16px;
+    font-size: 1rem;
   }
   #text-editor-app #viewbar .label {
-    font-size: 14px;
+    font-size: 1rem;
   }
 }
 
@@ -1710,9 +1678,9 @@
   max-width: calc(100vw - 40px);
   padding: 10px 16px;
   border-radius: 10px;
-  background: #000c;
+  background: rgba(24, 32, 43, 0.80);
   color: #fff;
-  font-size: 14px;
+  font-size: 1rem;
   text-align: center;
   z-index: 50;
   pointer-events: none;
@@ -1725,10 +1693,10 @@
   }
   #text-editor-app #viewbar .label,
   #text-editor-app #viewbar .vbzoomlabel .label {
-    font-size: 15px;
+    font-size: 1rem;
   }
   #text-editor-app #viewbar .pagetotal {
-    font-size: 15px;
+    font-size: 1rem;
   }
 }
 
@@ -1742,7 +1710,7 @@
   transform: rotate(180deg);
 }
 #text-editor-app .ecmenu-icon {
-  font-size: 15px;
+  font-size: 1rem;
   opacity: 0.85;
 }
 
@@ -1788,8 +1756,8 @@
 #text-editor-app #pageWrap {
   margin: auto;
   box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.4),
-    0 18px 44px -12px rgba(0, 0, 0, 0.6);
+    0 1px 2px rgba(24, 32, 43, 0.40),
+    0 18px 44px -12px rgba(24, 32, 43, 0.60);
   outline: 1px solid rgba(255, 255, 255, 0.07);
 }
 
@@ -1846,11 +1814,11 @@
     flex: 0 0 auto;
     height: 34px;
     padding: 0 14px;
-    border-radius: 999px;
+    border-radius: 6px;
     border: 1px solid var(--ecline);
     background: transparent;
     color: var(--ectext);
-    font-size: 13px;
+    font-size: 1rem;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     cursor: pointer;
@@ -1875,14 +1843,14 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 1rem;
   }
   #text-editor-app .dnavbtn.dgo {
     width: auto;
     padding: 0 16px;
     background: var(--ecaccent);
     border-color: var(--ecaccent);
-    font-weight: 600;
+    font-weight: 400;
   }
   #text-editor-app .dpageinp {
     flex: 1 1 auto;
@@ -1894,7 +1862,7 @@
     border: 1px solid var(--ecline);
     border-radius: 8px;
     color: var(--ectext);
-    font-size: 16px;
+    font-size: 1rem;
     font-variant-numeric: tabular-nums;
   }
   #text-editor-app .dpageinp:focus {
@@ -1925,7 +1893,7 @@
     border: none;
     border-top: 1px solid var(--ecline);
     border-radius: 16px 16px 0 0;
-    box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 -12px 30px rgba(24, 32, 43, 0.35);
     overflow: visible;
     z-index: 26;
   }
@@ -1977,14 +1945,13 @@
     display: flex;
     align-items: center;
     gap: 7px;
-    font-size: 11px;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 400;
     letter-spacing: 0.1em;
-    text-transform: uppercase;
     color: var(--ecmuted);
   }
   #text-editor-app .dtitle .ph {
-    font-size: 15px;
+    font-size: 1rem;
     color: var(--ecaccent);
   }
   #text-editor-app .dclose {
@@ -1994,7 +1961,7 @@
     border-radius: 8px;
     background: transparent;
     color: var(--ecmuted);
-    font-size: 15px;
+    font-size: 1rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -2069,7 +2036,7 @@
     border: 1px solid var(--ecline);
     background: var(--ecpanel2);
     color: var(--ectext);
-    font-size: 18px;
+    font-size: 1.25rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -2085,8 +2052,8 @@
   #text-editor-app .dsizer .stepper .num {
     width: 84px;
     height: 44px;
-    font-size: 19px;
-    font-weight: 600;
+    font-size: 1.25rem;
+    font-weight: 400;
     text-align: center;
   }
   #text-editor-app .dsizer .stepcol {
@@ -2100,7 +2067,7 @@
     padding: 5px 0;
   }
   #text-editor-app .dlab {
-    font-size: 12px;
+    font-size: 1rem;
     color: var(--ecmuted);
   }
   #text-editor-app .dfield input[type='range'] {
@@ -2124,7 +2091,7 @@
     background: #fff;
     border: none;
     margin-top: -9px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 2px 6px rgba(24, 32, 43, 0.50);
   }
   #text-editor-app .dfield input[type='range']::-moz-range-track {
     height: 4px;
@@ -2150,8 +2117,8 @@
     border: 1px solid var(--ecline);
     background: var(--ecpanel2);
     color: var(--ectext);
-    font-size: 12.5px;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 400;
   }
   #text-editor-app .dscopebtn.on {
     background: var(--ecaccent);
@@ -2171,8 +2138,8 @@
     overflow-x: auto;
     scrollbar-width: none;
     touch-action: pan-x;
-    -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent);
-    mask-image: linear-gradient(90deg, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, #18202b 92%, transparent);
+    mask-image: linear-gradient(90deg, #18202b 92%, transparent);
   }
   #text-editor-app .dockchips::-webkit-scrollbar {
     display: none;
@@ -2194,7 +2161,7 @@
       border-color 150ms ease;
   }
   #text-editor-app .dchip .ph {
-    font-size: 18px;
+    font-size: 1.25rem;
   }
   #text-editor-app .dchip.on {
     background: var(--ecaccent);
@@ -2208,7 +2175,7 @@
     border-left: 1px solid var(--ecline);
   }
   #text-editor-app .ddel {
-    color: #f87171;
+    color: #6e5423;
   }
   #text-editor-app .ddim {
     position: fixed;
@@ -2237,7 +2204,7 @@
     max-height: 70%;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 -16px 40px rgba(24, 32, 43, 0.50);
   }
   #text-editor-app .dsheet.open {
     transform: translateY(calc(-1 * var(--eckb, 0px)));
@@ -2264,13 +2231,13 @@
     align-items: center;
     gap: 8px;
     padding: 2px 18px 12px;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 400;
     flex: 0 0 auto;
   }
   #text-editor-app .dsheethead .ph {
     color: var(--ecaccent);
-    font-size: 17px;
+    font-size: 1.25rem;
   }
   #text-editor-app .dfontlist {
     overflow-y: auto;
@@ -2286,7 +2253,7 @@
     border: none;
     background: transparent;
     color: var(--ectext);
-    font-size: 18px;
+    font-size: 1.25rem;
     border-radius: 10px;
     text-align: left;
   }
@@ -2295,7 +2262,7 @@
   }
   #text-editor-app .dfrow .dfchk {
     color: var(--ecaccent);
-    font-size: 16px;
+    font-size: 1rem;
     visibility: hidden;
   }
   #text-editor-app .dfrow.on .dfchk {
@@ -2307,7 +2274,7 @@
     margin: 6px 12px;
   }
   #text-editor-app .dfrow.dfsys {
-    font-size: 14px;
+    font-size: 1rem;
     color: var(--ecmuted);
     font-family: inherit;
   }
@@ -2354,10 +2321,18 @@
     max-width: none;
     width: auto;
     padding: 12px 16px;
-    font-size: 14px;
+    font-size: 1rem;
     line-height: 1.45;
     text-align: left;
     text-wrap: pretty;
     z-index: 55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }

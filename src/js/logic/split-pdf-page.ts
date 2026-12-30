@@ -84,7 +84,7 @@ onPageReady(() => {
         infoContainer.className = 'flex flex-col overflow-hidden';
 
         const nameSpan = document.createElement('div');
-        nameSpan.className = 'truncate font-semibold text-[var(--ds-color-heading)] text-sm mb-0.5';
+        nameSpan.className = 'truncate text-[var(--ds-color-heading)] text-sm mb-0.5';
         nameSpan.textContent = file.name;
 
         const metaSpan = document.createElement('div');
@@ -100,7 +100,7 @@ onPageReady(() => {
         const removeBtn = document.createElement('button');
         removeBtn.type = 'button';
         removeBtn.className =
-          'ml-4 text-[var(--ds-color-danger)] hover:bg-[var(--ds-color-danger-surface)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0 transition-colors';
+          'ml-4 text-[var(--ds-color-bronze-ink)] hover:bg-[var(--ds-color-bronze-soft)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0';
         const removeLabel = trText('Remove {{name}}', { name: file.name });
         removeBtn.title = removeLabel;
         removeBtn.setAttribute('aria-label', removeLabel);
@@ -199,7 +199,7 @@ onPageReady(() => {
       const createWrapper = (canvas: HTMLCanvasElement, pageNumber: number) => {
         const wrapper = document.createElement('div');
         wrapper.className =
-          'page-thumbnail-wrapper p-2 border-2 border-[var(--ds-color-border)] rounded-[var(--ds-rounded-md)] cursor-pointer hover:border-[var(--ds-color-primary)] bg-[var(--ds-color-surface)] transition-colors relative group flex flex-col items-center gap-1';
+          'page-thumbnail-wrapper p-2 border-2 border-[var(--ds-color-border)] rounded-[var(--ds-rounded-md)] cursor-pointer hover:border-[var(--ds-color-primary)] bg-[var(--ds-color-surface)] relative group flex flex-col items-center gap-1';
         wrapper.dataset.pageIndex = (pageNumber - 1).toString();
         wrapper.dataset.pageNumber = pageNumber.toString();
 
@@ -212,7 +212,7 @@ onPageReady(() => {
 
         const pageNumDiv = document.createElement('div');
         pageNumDiv.className =
-          'page-number-badge absolute top-1 left-1 bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] text-xs px-2 py-1 rounded-[var(--ds-rounded-sm)] font-semibold tabular-nums shadow-sm z-10 pointer-events-none';
+          'page-number-badge absolute top-1 left-1 bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] text-xs px-2 py-1 rounded-[var(--ds-rounded-sm)] tabular-nums shadow-sm z-10 pointer-events-none';
         pageNumDiv.textContent = pageNumber.toString();
 
         imgContainer.append(img, pageNumDiv);

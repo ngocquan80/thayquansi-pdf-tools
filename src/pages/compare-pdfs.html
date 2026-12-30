@@ -164,9 +164,8 @@
         top: 0;
         z-index: 5;
         padding: 0.5rem 1rem;
-        font-size: 0.75rem;
-        font-weight: 600;
-        text-transform: uppercase;
+        font-size: 1rem;
+        font-weight: 400;
         letter-spacing: 0.05em;
         color: #64748b;
         background: rgba(255, 255, 255, 0.95);
@@ -204,12 +203,12 @@
       }
 
       .compare-highlight.added {
-        background: rgba(34, 197, 94, 0.28);
+        background: rgba(13, 95, 102, 0.28);
       }
 
       .compare-highlight.removed,
       .compare-highlight.page-removed {
-        background: rgba(239, 68, 68, 0.28);
+        background: rgba(110, 84, 35, 0.28);
       }
 
       .compare-highlight.modified {
@@ -217,7 +216,7 @@
       }
 
       .compare-highlight.moved {
-        background: rgba(168, 85, 247, 0.28);
+        background: rgba(18, 78, 150, 0.28);
       }
 
       .compare-highlight.style-changed {
@@ -225,7 +224,7 @@
       }
 
       .compare-highlight.active {
-        outline: 2px solid rgba(99, 102, 241, 0.7);
+        outline: 2px solid rgba(18, 78, 150, 0.70);
         outline-offset: 1px;
       }
 
@@ -286,94 +285,93 @@
 
       .compare-filter-label {
         width: 100%;
-        font-size: 0.5625rem;
-        font-weight: 600;
-        text-transform: uppercase;
+        font-size: 1rem;
+        font-weight: 400;
         letter-spacing: 0.08em;
         color: #64748b;
       }
 
-      .compare-pill {
+      .compare-tag {
         display: inline-flex;
         align-items: center;
         gap: 0.1875rem;
-        border-radius: 9999px;
+        border-radius: 6px;
         padding: 0.125rem 0.5rem;
-        font-size: 0.625rem;
-        font-weight: 600;
+        font-size: 1rem;
+        font-weight: 400;
         border: 1px solid transparent;
         cursor: pointer;
-        transition: all 0.15s;
+        transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
         white-space: nowrap;
       }
 
-      .compare-pill.removed {
-        color: #fca5a5;
-        background: rgba(239, 68, 68, 0.1);
-        border-color: rgba(239, 68, 68, 0.15);
+      .compare-tag.removed {
+        color: #cfc1a3;
+        background: rgba(110, 84, 35, 0.10);
+        border-color: rgba(110, 84, 35, 0.15);
       }
 
-      .compare-pill.removed.active {
-        background: rgba(239, 68, 68, 0.25);
-        border-color: rgba(239, 68, 68, 0.5);
+      .compare-tag.removed.active {
+        background: rgba(110, 84, 35, 0.25);
+        border-color: rgba(110, 84, 35, 0.50);
       }
 
-      .compare-pill.modified {
+      .compare-tag.modified {
         color: #fcd34d;
         background: rgba(245, 158, 11, 0.1);
         border-color: rgba(245, 158, 11, 0.15);
       }
 
-      .compare-pill.modified.active {
+      .compare-tag.modified.active {
         background: rgba(245, 158, 11, 0.25);
         border-color: rgba(245, 158, 11, 0.5);
       }
 
-      .compare-pill.added {
-        color: #86efac;
-        background: rgba(34, 197, 94, 0.1);
-        border-color: rgba(34, 197, 94, 0.15);
+      .compare-tag.added {
+        color: #85ced1;
+        background: rgba(13, 95, 102, 0.10);
+        border-color: rgba(13, 95, 102, 0.15);
       }
 
-      .compare-pill.added.active {
-        background: rgba(34, 197, 94, 0.25);
-        border-color: rgba(34, 197, 94, 0.5);
+      .compare-tag.added.active {
+        background: rgba(13, 95, 102, 0.25);
+        border-color: rgba(13, 95, 102, 0.50);
       }
 
-      .compare-pill.moved {
-        color: #c4b5fd;
-        background: rgba(168, 85, 247, 0.1);
-        border-color: rgba(168, 85, 247, 0.15);
+      .compare-tag.moved {
+        color: #b9cfe9;
+        background: rgba(18, 78, 150, 0.10);
+        border-color: rgba(18, 78, 150, 0.15);
       }
 
-      .compare-pill.moved.active {
-        background: rgba(168, 85, 247, 0.25);
-        border-color: rgba(168, 85, 247, 0.5);
+      .compare-tag.moved.active {
+        background: rgba(18, 78, 150, 0.25);
+        border-color: rgba(18, 78, 150, 0.50);
       }
 
-      .compare-pill.style-changed {
+      .compare-tag.style-changed {
         color: #93c5fd;
         background: rgba(59, 130, 246, 0.1);
         border-color: rgba(59, 130, 246, 0.15);
       }
 
-      .compare-pill.style-changed.active {
+      .compare-tag.style-changed.active {
         background: rgba(59, 130, 246, 0.25);
         border-color: rgba(59, 130, 246, 0.5);
       }
 
-      .compare-pill.category {
-        color: #a5b4fc;
-        background: rgba(99, 102, 241, 0.1);
-        border-color: rgba(99, 102, 241, 0.15);
+      .compare-tag.category {
+        color: #b9cfe9;
+        background: rgba(18, 78, 150, 0.10);
+        border-color: rgba(18, 78, 150, 0.15);
       }
 
-      .compare-pill.category.active {
-        background: rgba(99, 102, 241, 0.25);
-        border-color: rgba(99, 102, 241, 0.5);
+      .compare-tag.category.active {
+        background: rgba(18, 78, 150, 0.25);
+        border-color: rgba(18, 78, 150, 0.50);
       }
 
-      .compare-pill.category.disabled {
+      .compare-tag.category.disabled {
         opacity: 0.35;
         text-decoration: line-through;
       }
@@ -397,19 +395,19 @@
         transition: background 0.15s;
         border: 1px solid rgba(51, 65, 85, 0.3);
         border-radius: 0.5rem;
-        font-size: 0.8125rem;
+        font-size: 1rem;
         color: #cbd5e1;
         line-height: 1.5;
       }
 
       .compare-change-item:hover {
-        background: rgba(99, 102, 241, 0.06);
-        border-color: rgba(99, 102, 241, 0.2);
+        background: rgba(18, 78, 150, 0.06);
+        border-color: rgba(18, 78, 150, 0.20);
       }
 
       .compare-change-item.active {
-        background: rgba(99, 102, 241, 0.1);
-        border-color: rgba(99, 102, 241, 0.3);
+        background: rgba(18, 78, 150, 0.10);
+        border-color: rgba(18, 78, 150, 0.30);
       }
 
       .compare-section-header {
@@ -421,33 +419,32 @@
       }
 
       .compare-section-label {
-        font-size: 0.6875rem;
-        font-weight: 600;
-        text-transform: uppercase;
+        font-size: 1rem;
+        font-weight: 400;
         letter-spacing: 0.05em;
       }
 
       .compare-section-label.added,
       .compare-section-label.page-added {
-        color: #86efac;
+        color: #85ced1;
       }
       .compare-section-label.removed,
       .compare-section-label.page-removed {
-        color: #fca5a5;
+        color: #cfc1a3;
       }
       .compare-section-label.modified {
         color: #fcd34d;
       }
       .compare-section-label.moved {
-        color: #c4b5fd;
+        color: #b9cfe9;
       }
       .compare-section-label.style-changed {
         color: #93c5fd;
       }
 
       .compare-section-count {
-        font-size: 0.625rem;
-        font-weight: 600;
+        font-size: 1rem;
+        font-weight: 400;
         color: #64748b;
       }
 
@@ -465,29 +462,29 @@
       }
 
       .compare-change-dot.added {
-        background: #22c55e;
+        background: #0d5f66;
       }
       .compare-change-dot.removed {
-        background: #ef4444;
+        background: #6e5423;
       }
       .compare-change-dot.modified {
         background: #f59e0b;
       }
       .compare-change-dot.page-added {
-        background: #22c55e;
+        background: #0d5f66;
       }
       .compare-change-dot.page-removed {
-        background: #ef4444;
+        background: #6e5423;
       }
       .compare-change-dot.moved {
-        background: #a855f7;
+        background: #1b66c9;
       }
       .compare-change-dot.style-changed {
         background: #3b82f6;
       }
 
       .compare-change-desc {
-        font-size: 0.8125rem;
+        font-size: 1rem;
         color: #e2e8f0;
         overflow-wrap: anywhere;
         white-space: pre-line;
@@ -495,7 +492,7 @@
 
       .compare-change-empty {
         padding: 2rem 1rem;
-        font-size: 0.8125rem;
+        font-size: 1rem;
         color: #64748b;
         text-align: center;
       }
@@ -527,7 +524,15 @@
           --compare-stage-pad-bottom: 1rem;
         }
       }
-    </style>
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+</style>
 
     <!-- Web App Manifest -->
     <link rel="manifest" href="/site.webmanifest" />
@@ -567,7 +572,7 @@
       >
         <button
           id="back-to-tools"
-          class="flex items-center gap-2 text-indigo-300 hover:text-indigo-400 mb-6 font-semibold"
+          class="flex items-center gap-2 text-indigo-300 hover:text-indigo-400 mb-6"
         >
           <i data-lucide="arrow-left" class="cursor-pointer"></i>
           <span class="cursor-pointer" data-i18n="tools.backToTools">
@@ -589,7 +594,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
           <div
             id="drop-zone-1"
-            class="relative flex flex-col items-center justify-center w-full h-48 md:h-64 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700 transition-colors duration-300"
+            class="relative flex flex-col items-center justify-center w-full h-48 md:h-64 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700"
           >
             <div
               id="file-display-1"
@@ -613,12 +618,11 @@
               id="file-input-1"
               type="file"
               class="absolute top-0 left-0 w-full h-full opacity-0 cursor-pointer"
-              accept="application/pdf"
-            />
+              accept="application/pdf" aria-label="File input 1" />
           </div>
           <div
             id="drop-zone-2"
-            class="relative flex flex-col items-center justify-center w-full h-48 md:h-64 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700 transition-colors duration-300"
+            class="relative flex flex-col items-center justify-center w-full h-48 md:h-64 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700"
           >
             <div
               id="file-display-2"
@@ -642,8 +646,7 @@
               id="file-input-2"
               type="file"
               class="absolute top-0 left-0 w-full h-full opacity-0 cursor-pointer"
-              accept="application/pdf"
-            />
+              accept="application/pdf" aria-label="File input 2" />
           </div>
         </div>
 
@@ -661,7 +664,7 @@
             >
               <i data-lucide="chevron-left" class="w-4 h-4"></i>
             </button>
-            <span class="text-sm text-white font-medium">
+            <span class="text-sm text-white">
               Page <span id="current-page-display-compare">1</span> /
               <span id="total-pages-display-compare">1</span>
             </span>
@@ -679,13 +682,13 @@
             <div class="bg-gray-700 p-0.5 rounded flex gap-0.5">
               <button
                 id="view-mode-overlay"
-                class="btn bg-indigo-600 px-2.5 py-1 rounded text-xs font-semibold"
+                class="btn bg-indigo-600 px-2.5 py-1 rounded text-xs"
               >
                 Overlay
               </button>
               <button
                 id="view-mode-side"
-                class="btn px-2.5 py-1 rounded text-xs font-semibold"
+                class="btn px-2.5 py-1 rounded text-xs"
               >
                 Side-by-Side
               </button>
@@ -695,7 +698,7 @@
 
             <button
               id="prev-change-btn"
-              class="btn bg-gray-700 hover:bg-gray-600 px-2.5 py-1 rounded text-xs font-semibold disabled:opacity-50"
+              class="btn bg-gray-700 hover:bg-gray-600 px-2.5 py-1 rounded text-xs disabled:opacity-50"
               disabled
               title="Previous change"
             >
@@ -703,7 +706,7 @@
             </button>
             <button
               id="next-change-btn"
-              class="btn bg-gray-700 hover:bg-gray-600 px-2.5 py-1 rounded text-xs font-semibold disabled:opacity-50"
+              class="btn bg-gray-700 hover:bg-gray-600 px-2.5 py-1 rounded text-xs disabled:opacity-50"
               disabled
               title="Next change"
             >
@@ -721,7 +724,7 @@
             </button>
             <span
               id="zoom-level-display"
-              class="text-xs text-gray-300 font-medium min-w-[3rem] text-center select-none"
+              class="text-xs text-gray-300 min-w-[3rem] text-center select-none"
               >100%</span
             >
             <button
@@ -733,7 +736,7 @@
             </button>
             <button
               id="zoom-reset-btn"
-              class="btn px-2.5 py-1 rounded bg-gray-700 hover:bg-gray-600 text-xs font-semibold"
+              class="btn px-2.5 py-1 rounded bg-gray-700 hover:bg-gray-600 text-xs"
               title="Reset zoom to fit"
             >
               Fit
@@ -745,20 +748,20 @@
               <div class="bg-gray-700 p-0.5 rounded flex gap-0.5">
                 <button
                   id="overlay-scope-all"
-                  class="btn bg-indigo-600 px-2.5 py-1 rounded text-xs font-semibold"
+                  class="btn bg-indigo-600 px-2.5 py-1 rounded text-xs"
                 >
                   All changes
                 </button>
                 <button
                   id="overlay-scope-content-only"
-                  class="btn px-2.5 py-1 rounded text-xs font-semibold bg-gray-700"
+                  class="btn px-2.5 py-1 rounded text-xs bg-gray-700"
                 >
                   Content only
                 </button>
               </div>
               <button
                 id="flicker-btn"
-                class="btn bg-gray-700 hover:bg-gray-600 px-2.5 py-1 rounded text-xs font-semibold"
+                class="btn bg-gray-700 hover:bg-gray-600 px-2.5 py-1 rounded text-xs"
               >
                 Flicker
               </button>
@@ -780,8 +783,7 @@
                 max="1"
                 step="0.05"
                 value="0.5"
-                class="w-20 accent-indigo-500"
-              />
+                class="w-20 accent-indigo-500" aria-label="Opacity slider" />
             </div>
 
             <div id="side-by-side-controls" class="flex items-center gap-2">
@@ -812,7 +814,7 @@
             <div class="relative" id="export-dropdown-wrapper">
               <button
                 id="export-dropdown-btn"
-                class="btn bg-indigo-600 hover:bg-indigo-500 px-3 py-1.5 rounded text-xs font-semibold flex items-center gap-1.5 disabled:opacity-50"
+                class="btn bg-indigo-600 hover:bg-indigo-500 px-3 py-1.5 rounded text-xs flex items-center gap-1.5 disabled:opacity-50"
                 disabled
               >
                 <i data-lucide="upload" class="w-3.5 h-3.5"></i>
@@ -824,7 +826,7 @@
                 class="hidden absolute right-0 top-full mt-1 w-48 bg-gray-800 border border-gray-600 rounded-lg shadow-xl z-50 py-1"
               >
                 <div
-                  class="px-3 py-1.5 text-xs font-semibold text-gray-400 uppercase tracking-wider"
+                  class="px-3 py-1.5 text-xs text-gray-400 tracking-wider"
                 >
                   Export as PDF
                 </div>
@@ -916,33 +918,32 @@
                     type="text"
                     id="compare-search-input"
                     placeholder="Search changes..."
-                    class="w-full pl-9 pr-3 py-2 bg-gray-700 text-white text-sm border border-gray-600 rounded-lg focus:ring-indigo-500 focus:border-indigo-500"
-                  />
+                    class="w-full pl-9 pr-3 py-2 bg-gray-700 text-white text-sm border border-gray-600 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" aria-label="Search changes..." />
                 </div>
               </div>
 
               <div class="compare-sidebar-filters">
                 <div class="compare-filter-group">
                   <div class="compare-filter-label">Change Type</div>
-                  <button id="filter-removed" class="compare-pill removed">
+                  <button id="filter-removed" class="compare-tag removed">
                     <span class="compare-change-dot removed"></span>
                     <span id="summary-removed-count">0</span> Deleted
                   </button>
-                  <button id="filter-added" class="compare-pill added">
+                  <button id="filter-added" class="compare-tag added">
                     <span class="compare-change-dot added"></span>
                     <span id="summary-added-count">0</span> Added
                   </button>
-                  <button id="filter-modified" class="compare-pill modified">
+                  <button id="filter-modified" class="compare-tag modified">
                     <span class="compare-change-dot modified"></span>
                     <span id="summary-modified-count">0</span> Modified
                   </button>
-                  <button id="filter-moved" class="compare-pill moved">
+                  <button id="filter-moved" class="compare-tag moved">
                     <span class="compare-change-dot moved"></span>
                     <span id="summary-moved-count">0</span> Moved
                   </button>
                   <button
                     id="filter-style-changed"
-                    class="compare-pill style-changed"
+                    class="compare-tag style-changed"
                   >
                     <span class="compare-change-dot style-changed"></span>
                     <span id="summary-style-changed-count">0</span> Style
@@ -952,37 +953,37 @@
                   <div class="compare-filter-label">Content</div>
                   <button
                     id="category-text"
-                    class="compare-pill category active"
+                    class="compare-tag category active"
                   >
                     <span id="category-count-text">0</span> Text
                   </button>
                   <button
                     id="category-image"
-                    class="compare-pill category active"
+                    class="compare-tag category active"
                   >
                     <span id="category-count-image">0</span> Images
                   </button>
                   <button
                     id="category-header-footer"
-                    class="compare-pill category active"
+                    class="compare-tag category active"
                   >
                     <span id="category-count-header-footer">0</span> Headers
                   </button>
                   <button
                     id="category-annotation"
-                    class="compare-pill category active"
+                    class="compare-tag category active"
                   >
                     <span id="category-count-annotation">0</span> Annotations
                   </button>
                   <button
                     id="category-formatting"
-                    class="compare-pill category active"
+                    class="compare-tag category active"
                   >
                     <span id="category-count-formatting">0</span> Formatting
                   </button>
                   <button
                     id="category-background"
-                    class="compare-pill category active"
+                    class="compare-tag category active"
                   >
                     <span id="category-count-background">0</span> Backgrounds
                   </button>
@@ -1012,7 +1013,7 @@
         <div class="solid-spinner"></div>
         <p
           id="loader-text"
-          class="text-white text-lg font-medium"
+          class="text-white text-lg"
           data-i18n="loader.processing"
           data-i18n="loader.processing"
         >
@@ -1040,7 +1041,7 @@
         <p id="alert-message" class="text-gray-300 mb-6"></p>
         <button
           id="alert-ok"
-          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg"
         >
           OK
         </button>
@@ -1058,12 +1059,12 @@
       <div class="space-y-6">
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white font-bold"
           >
             1
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">Upload File</h3>
+            <h3 class="text-lg text-white mb-1">Upload File</h3>
             <p class="text-gray-400" data-i18n="howItWorks.step1">
               Click or drag and drop your file to begin
             </p>
@@ -1071,12 +1072,12 @@
         </div>
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white font-bold"
           >
             2
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">Process</h3>
+            <h3 class="text-lg text-white mb-1">Process</h3>
             <p class="text-gray-400" data-i18n="howItWorks.step2">
               Click the process button to start
             </p>
@@ -1084,12 +1085,12 @@
         </div>
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white font-bold"
           >
             3
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">Download</h3>
+            <h3 class="text-lg text-white mb-1">Download</h3>
             <p class="text-gray-400" data-i18n="howItWorks.step3">
               Save your processed file instantly
             </p>
@@ -1109,37 +1110,37 @@
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <a
           href="merge-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Merge PDF</h3>
+          <h3 class="text-white mb-1">Merge PDF</h3>
           <p class="text-gray-400 text-sm">Free online merge PDF tool</p>
         </a>
         <a
           href="compress-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Compress PDF</h3>
+          <h3 class="text-white mb-1">Compress PDF</h3>
           <p class="text-gray-400 text-sm">Free online compress PDF tool</p>
         </a>
         <a
           href="split-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Split PDF</h3>
+          <h3 class="text-white mb-1">Split PDF</h3>
           <p class="text-gray-400 text-sm">Free online split PDF tool</p>
         </a>
         <a
           href="edit-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Edit PDF</h3>
+          <h3 class="text-white mb-1">Edit PDF</h3>
           <p class="text-gray-400 text-sm">Free online edit PDF tool</p>
         </a>
         <a
           href="rotate-pdf.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Rotate PDF</h3>
+          <h3 class="text-white mb-1">Rotate PDF</h3>
           <p class="text-gray-400 text-sm">Free online rotate PDF tool</p>
         </a>
       </div>

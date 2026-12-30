@@ -44,13 +44,13 @@ const getLockMessages = () =>
     },
     wrong: {
       text: trText('Wrong password'),
-      color: 'text-[var(--ds-color-danger)]',
-      field: 'border-[var(--ds-color-danger)] focus:ring-[var(--ds-color-danger)]',
+      color: 'text-[var(--ds-color-bronze-ink)]',
+      field: 'border-[var(--ds-color-bronze-ink)] focus:ring-[var(--ds-color-bronze-ink)]',
     },
     unlocked: {
       text: trText('Unlocked'),
-      color: 'text-[var(--ds-color-success)]',
-      field: 'border-[var(--ds-color-success)] focus:ring-[var(--ds-color-success)]',
+      color: 'text-[var(--ds-color-aqua-ink)]',
+      field: 'border-[var(--ds-color-aqua-ink)] focus:ring-[var(--ds-color-aqua-ink)]',
     },
   }) as const;
 
@@ -310,7 +310,7 @@ function buildOptionField(
     input.addEventListener('change', () => onChange(field.key, input.checked));
     const text = document.createElement('span');
     const title = document.createElement('span');
-    title.className = 'block text-sm font-medium text-[var(--ds-color-heading)]';
+    title.className = 'block text-sm text-[var(--ds-color-heading)]';
     title.textContent = field.label;
     text.append(title);
     if (help) text.append(help);
@@ -326,7 +326,7 @@ function buildOptionField(
 
   const label = document.createElement('label');
   label.htmlFor = id;
-  label.className = 'block mb-1 text-xs font-semibold text-[var(--ds-color-heading)]';
+  label.className = 'block mb-1 text-xs text-[var(--ds-color-heading)]';
   label.textContent = field.label;
   wrapper.append(label);
   const controlClass =
@@ -394,7 +394,7 @@ function renderHyperOptions(
     details.open = Boolean(section.open);
     const summary = document.createElement('summary');
     summary.className =
-      'flex items-center justify-between cursor-pointer select-none list-none px-3 py-2.5 text-sm font-semibold text-[var(--ds-color-heading)] [&::-webkit-details-marker]:hidden';
+      'flex items-center justify-between cursor-pointer select-none list-none px-3 py-2.5 text-sm text-[var(--ds-color-heading)] [&::-webkit-details-marker]:hidden';
     summary.textContent = section.title;
     const chevron = document.createElement('i');
     chevron.setAttribute('data-lucide', 'chevron-down');
@@ -532,7 +532,7 @@ function createPasswordField(
   );
   const unlockIcon = createIcon(
     'lock-open',
-    'pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ds-color-success)] hidden'
+    'pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ds-color-aqua-ink)] hidden'
   );
 
   const input = document.createElement('input');
@@ -715,14 +715,14 @@ onPageReady(() => {
       sharedView.status.textContent = trText(
         'That password did not open any of the remaining files.'
       );
-      sharedView.status.className = 'text-xs mt-1 font-medium text-[var(--ds-color-danger)]';
+      sharedView.status.className = 'text-xs mt-1 text-[var(--ds-color-bronze-ink)]';
       return;
     }
     sharedView.status.textContent = trText(
       'Unlocked {{unlocked}} of {{length}} files.',
       { unlocked, length: files.length }
     );
-    sharedView.status.className = `text-xs mt-1 font-medium ${unlocked === files.length ? 'text-[var(--ds-color-success)]' : 'text-[var(--ds-color-secondary)]'}`;
+    sharedView.status.className = `text-xs mt-1 font-medium ${unlocked === files.length ? 'text-[var(--ds-color-aqua-ink)]' : 'text-[var(--ds-color-secondary)]'}`;
   };
 
   const paintLock = (file: File) => {
@@ -799,7 +799,7 @@ onPageReady(() => {
           const sharedDiv = document.createElement('div');
           sharedDiv.className = 'bg-[var(--ds-color-ground)] border border-[var(--ds-color-border)] p-3 rounded-[var(--ds-rounded-sm)] text-sm';
           const sharedLabel = document.createElement('div');
-          sharedLabel.className = 'font-semibold text-[var(--ds-color-heading)] text-sm';
+          sharedLabel.className = 'text-[var(--ds-color-heading)] text-sm';
           sharedLabel.textContent = trText('Password for all locked files');
           sharedView = createPasswordField(
             trText('Password for all locked files'),
@@ -825,7 +825,7 @@ onPageReady(() => {
 
           const nameSpan = document.createElement('div');
           nameSpan.className =
-            'truncate font-semibold text-[var(--ds-color-heading)] text-sm mb-0.5';
+            'truncate text-[var(--ds-color-heading)] text-sm mb-0.5';
           nameSpan.textContent = file.name;
 
           const metaSpan = document.createElement('div');
@@ -860,7 +860,7 @@ onPageReady(() => {
           const removeBtn = document.createElement('button');
           removeBtn.type = 'button';
           removeBtn.className =
-            'ml-4 text-[var(--ds-color-danger)] hover:bg-[var(--ds-color-danger-surface)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0 transition-colors';
+            'ml-4 text-[var(--ds-color-bronze-ink)] hover:bg-[var(--ds-color-bronze-soft)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0';
           const removeLabel = trText('Remove {{name}}', { name: file.name });
           removeBtn.title = removeLabel;
           removeBtn.setAttribute('aria-label', removeLabel);

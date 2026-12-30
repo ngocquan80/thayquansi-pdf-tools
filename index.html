@@ -112,7 +112,7 @@
           href="https://ko-fi.com/alio01"
           target="_blank"
           rel="noopener noreferrer"
-          class="lp-pill-btn lp-pill-btn--accent"
+          class="lp-action-btn lp-action-btn--accent"
         >
           <i data-lucide="heart"></i>
           <span data-i18n="donation.button">Donate</span>
@@ -121,7 +121,7 @@
           href="https://github.com/sponsors/alam00000"
           target="_blank"
           rel="noopener noreferrer"
-          class="lp-pill-btn lp-pill-btn--ghost"
+          class="lp-action-btn lp-action-btn--ghost"
         >
           <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path
@@ -148,7 +148,7 @@
                 <span class="lp-h1-lead" data-i18n="hero.title">The</span>
                 <span class="lp-h1-unit"
                   ><span data-i18n="hero.pdfToolkit">PDF Toolkit</span
-                  ><span class="lp-chip" aria-hidden="true"
+                  ><span class="lp-mark" aria-hidden="true"
                     ><i data-lucide="briefcase"></i></span
                 ></span>
               </span>
@@ -192,17 +192,17 @@
       <section class="py-10 hide-section">
         <div class="container mx-auto px-4">
           <p
-            class="text-center text-gray-400 text-sm font-medium mb-8"
+            class="text-center text-gray-400 text-sm mb-8"
             data-i18n="usedBy.title"
           >
             Used by companies and people working at
           </p>
           <div
-            class="flex flex-wrap justify-center items-center gap-8 md:gap-12 opacity-70 grayscale hover:grayscale-0 transition-all duration-500"
+            class="flex flex-wrap justify-center items-center gap-8 md:gap-12 opacity-70 grayscale hover:grayscale-0"
           >
             <!-- Google -->
             <svg
-              class="h-6 md:h-8 w-auto text-gray-400 hover:text-white transition-colors"
+              class="h-6 md:h-8 w-auto text-gray-400 hover:text-white"
               viewBox="0 0 24 24"
               fill="currentColor"
               xmlns="http://www.w3.org/2000/svg"
@@ -214,7 +214,7 @@
 
             <!-- Microsoft -->
             <svg
-              class="h-6 md:h-8 w-auto text-gray-400 hover:text-white transition-colors"
+              class="h-6 md:h-8 w-auto text-gray-400 hover:text-white"
               viewBox="0 0 24 24"
               fill="currentColor"
               xmlns="http://www.w3.org/2000/svg"
@@ -226,7 +226,7 @@
 
             <!-- Reddit -->
             <svg
-              class="h-6 md:h-8 w-auto text-gray-400 hover:text-white transition-colors"
+              class="h-6 md:h-8 w-auto text-gray-400 hover:text-white"
               viewBox="0 0 24 24"
               fill="currentColor"
               xmlns="http://www.w3.org/2000/svg"
@@ -238,7 +238,7 @@
 
             <!-- Amazon -->
             <svg
-              class="h-6 md:h-8 w-auto text-gray-400 hover:text-white transition-colors"
+              class="h-6 md:h-8 w-auto text-gray-400 hover:text-white"
               viewBox="0 0 48 48"
               fill="currentColor"
               xmlns="http://www.w3.org/2000/svg"
@@ -253,7 +253,7 @@
 
             <!-- Oracle -->
             <svg
-              class="h-6 md:h-8 w-auto text-gray-400 hover:text-white transition-colors"
+              class="h-6 md:h-8 w-auto text-gray-400 hover:text-white"
               viewBox="0 0 16 16"
               fill="currentColor"
               xmlns="http://www.w3.org/2000/svg"
@@ -267,7 +267,7 @@
 
             <!-- Apple -->
             <svg
-              class="h-6 md:h-8 w-auto text-gray-400 hover:text-white transition-colors -ml-3"
+              class="h-6 md:h-8 w-auto text-gray-400 hover:text-white -ml-3"
               viewBox="0 0 24 24"
               fill="currentColor"
               xmlns="http://www.w3.org/2000/svg"
@@ -328,18 +328,17 @@
               id="search-bar"
               class="w-full pl-10 pr-4 py-3 bg-gray-700 text-white border border-gray-600 rounded-lg focus:ring-indigo-500 focus:border-indigo-500"
               placeholder="Search for a tool (e.g., 'split', 'organize'...)"
-              data-i18n-placeholder="tools.searchPlaceholder"
-            />
+              data-i18n-placeholder="tools.searchPlaceholder" aria-label="Search for a tool (e.g.," />
             <span
               class="absolute inset-y-0 right-0 flex items-center rounded-lg pr-2 gap-2"
             >
               <kbd
                 id="shortcut"
-                class="bg-gray-800 px-2.5 py-1.5 rounded-md text-xs font-semibold text-gray-300 border border-gray-700 shadow-sm"
+                class="bg-gray-800 px-2.5 py-1.5 rounded-md text-xs text-gray-300 border border-gray-700 shadow-sm"
               ></kbd>
               <button
                 id="open-shortcuts-btn"
-                class="p-1 hover:bg-gray-600 rounded-md text-gray-400 hover:text-white transition-colors"
+                class="p-1 hover:bg-gray-600 rounded-md text-gray-400 hover:text-white"
                 title="Keyboard Shortcuts"
               >
                 <i data-lucide="settings" class="w-4 h-4"></i>
@@ -384,7 +383,7 @@
               rel="sponsored noopener"
               target="_blank"
             >
-              <span class="lp-ad-logo" style="--ad-tint: #000"
+              <span class="lp-ad-logo" style="--ad-tint: #18202b"
                 ><svg viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="currentColor" d="m12 1.608l12 20.784H0Z" /></svg
               ></span>
@@ -468,7 +467,7 @@
       >
         <button
           id="back-to-grid"
-          class="flex items-center gap-2 text-indigo-300 hover:text-indigo-400 mb-6 font-semibold"
+          class="flex items-center gap-2 text-indigo-300 hover:text-indigo-400 mb-6"
         >
           <i data-lucide="arrow-left" class="cursor-pointer"></i>
           <span class="cursor-pointer" data-i18n="tools.backToTools">
@@ -488,7 +487,7 @@
           <div class="solid-spinner"></div>
           <p
             id="loader-text"
-            class="text-white text-lg font-medium"
+            class="text-white text-lg"
             data-i18n="loader.processing"
           >
             Processing...
@@ -511,7 +510,7 @@
           </p>
           <button
             id="alert-ok"
-            class="btn bg-indigo-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-indigo-700"
+            class="btn bg-indigo-600 text-white py-2 px-6 rounded-lg hover:bg-indigo-700"
           >
             OK
           </button>
@@ -530,13 +529,13 @@
             <div class="flex gap-4">
               <button
                 id="preview-download-btn"
-                class="btn bg-indigo-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-indigo-700"
+                class="btn bg-indigo-600 text-white py-2 px-6 rounded-lg hover:bg-indigo-700"
               >
                 Download as PDF
               </button>
               <button
                 id="preview-close-btn"
-                class="btn bg-gray-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-gray-700"
+                class="btn bg-gray-600 text-white py-2 px-6 rounded-lg hover:bg-gray-700"
               >
                 Close
               </button>
@@ -562,7 +561,7 @@
           <div class="p-6">
             <div class="flex items-start gap-4 mb-4">
               <div
-                class="w-12 h-12 flex items-center justify-center rounded-full bg-indigo-500/10 flex-shrink-0"
+                class="w-12 h-12 flex items-center justify-center rounded-[var(--ds-rounded-sm)] bg-indigo-500/10 flex-shrink-0"
               >
                 <i data-lucide="lock" class="w-6 h-6 text-indigo-400"></i>
               </div>
@@ -586,8 +585,7 @@
                   id="password-modal-input"
                   class="w-full bg-gray-700 border border-gray-600 text-gray-200 rounded-lg px-4 py-2.5 pr-10 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   placeholder="Enter password"
-                  autocomplete="off"
-                />
+                  autocomplete="off" aria-label="Enter password" />
                 <button
                   id="password-modal-toggle"
                   type="button"
@@ -605,13 +603,13 @@
           <div class="flex gap-3 p-4 border-t border-gray-700">
             <button
               id="password-modal-cancel"
-              class="flex-1 px-4 py-2.5 bg-gray-700 hover:bg-gray-600 text-white rounded-lg font-medium transition-colors"
+              class="flex-1 px-4 py-2.5 bg-gray-700 hover:bg-gray-600 text-white rounded-lg"
             >
               Skip
             </button>
             <button
               id="password-modal-submit"
-              class="flex-1 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-medium transition-colors"
+              class="flex-1 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg"
             >
               Unlock
             </button>
@@ -637,7 +635,7 @@
             </span>
             <br class="hidden sm:block" />
             <span
-              class="inline-block border-2 border-indigo-400 bg-indigo-900 text-indigo-300 px-4 py-2 rounded-full mx-2 text-2xl md:text-3xl lg:text-4xl font-bold"
+              class="inline-block border-2 border-indigo-400 bg-indigo-900 text-indigo-300 px-4 py-2 rounded-[var(--ds-rounded-sm)] mx-2 text-2xl md:text-3xl lg:text-4xl font-bold"
               data-i18n="compliance.yourInfoSafe"
             >
               your information safe
@@ -649,7 +647,7 @@
         </div>
         <div class="mb-16 text-center">
           <span
-            class="inline-flex items-center gap-2 text-indigo-400 text-lg font-medium transition-colors"
+            class="inline-flex items-center gap-2 text-indigo-400 text-lg"
             data-i18n="compliance.processingLocal"
           >
             All the processing happens locally on your device.
@@ -662,7 +660,7 @@
           <!-- GDPR Compliance -->
           <div class="flex flex-col items-center text-center">
             <div
-              class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-blue-600 flex items-center justify-center mb-4"
+              class="w-20 h-20 md:w-24 md:h-24 rounded-[var(--ds-rounded-sm)] bg-blue-600 flex items-center justify-center mb-4"
             >
               <img
                 src="/images/gdpr.svg"
@@ -687,7 +685,7 @@
 
           <div class="flex flex-col items-center text-center">
             <div
-              class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-blue-600 flex items-center justify-center mb-4"
+              class="w-20 h-20 md:w-24 md:h-24 rounded-[var(--ds-rounded-sm)] bg-blue-600 flex items-center justify-center mb-4"
             >
               <img
                 src="/images/ccpa.svg"
@@ -712,7 +710,7 @@
 
           <div class="flex flex-col items-center text-center">
             <div
-              class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-blue-600 flex items-center justify-center mb-4"
+              class="w-20 h-20 md:w-24 md:h-24 rounded-[var(--ds-rounded-sm)] bg-blue-600 flex items-center justify-center mb-4"
             >
               <img
                 src="/images/hipaa.svg"
@@ -963,7 +961,7 @@
                 <i data-lucide="plus" class="faq-icon"></i>
               </button>
               <div
-                class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+                class="faq-answer max-h-0 overflow-hidden ease-in-out"
               >
                 <p data-i18n="faq.isFree.answer">
                   Yes, absolutely. All tools on BentoPDF are 100% free to use,
@@ -984,7 +982,7 @@
                 <i data-lucide="plus" class="faq-icon"></i>
               </button>
               <div
-                class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+                class="faq-answer max-h-0 overflow-hidden ease-in-out"
               >
                 <p data-i18n="faq.areFilesSecure.answer">
                   Your files are as secure as possible because they **never
@@ -1006,7 +1004,7 @@
                 <i data-lucide="plus" class="faq-icon"></i>
               </button>
               <div
-                class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+                class="faq-answer max-h-0 overflow-hidden ease-in-out"
               >
                 <p data-i18n="faq.platforms.answer">
                   Yes! Since BentoPDF runs entirely in your browser, it works on
@@ -1027,7 +1025,7 @@
                 <i data-lucide="plus" class="faq-icon"></i>
               </button>
               <div
-                class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+                class="faq-answer max-h-0 overflow-hidden ease-in-out"
               >
                 <p data-i18n="faq.gdprCompliant.answer">
                   Yes. BentoPDF is fully GDPR compliant. Since all file
@@ -1050,7 +1048,7 @@
                 <i data-lucide="plus" class="faq-icon"></i>
               </button>
               <div
-                class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+                class="faq-answer max-h-0 overflow-hidden ease-in-out"
               >
                 <p data-i18n="faq.dataStorage.answer">
                   No. We never store, track, or log your files. Everything you
@@ -1072,7 +1070,7 @@
                 <i data-lucide="plus" class="faq-icon"></i>
               </button>
               <div
-                class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+                class="faq-answer max-h-0 overflow-hidden ease-in-out"
               >
                 <p data-i18n="faq.different.answer">
                   Most PDF tools upload your files to a server for processing.
@@ -1095,7 +1093,7 @@
                 <i data-lucide="plus" class="faq-icon"></i>
               </button>
               <div
-                class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+                class="faq-answer max-h-0 overflow-hidden ease-in-out"
               >
                 <p data-i18n="faq.browserBased.answer">
                   By running entirely inside your browser, BentoPDF ensures that
@@ -1117,7 +1115,7 @@
                 <i data-lucide="plus" class="faq-icon"></i>
               </button>
               <div
-                class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+                class="faq-answer max-h-0 overflow-hidden ease-in-out"
               >
                 <p data-i18n="faq.analytics.answer">
                   No. BentoPDF does not track you at all. We do not use cookies,
@@ -1136,7 +1134,7 @@
       <!-- Scroll to Top Button -->
       <button
         id="scroll-to-top-btn"
-        class="fixed bottom-12 right-8 bg-indigo-600 hover:bg-indigo-700 text-white p-3 rounded-full shadow-lg transition-all duration-300 opacity-0 translate-y-10 invisible z-40"
+        class="fixed bottom-12 right-8 bg-indigo-600 hover:bg-indigo-700 text-white p-3 rounded-[var(--ds-rounded-sm)] shadow-lg opacity-0 translate-y-10 invisible z-40"
         aria-label="Scroll to top"
       >
         <i data-lucide="arrow-up" class="w-6 h-6"></i>

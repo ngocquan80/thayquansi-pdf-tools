@@ -49,10 +49,10 @@ export const showLoader = (text = t('common.loading'), progress?: number) => {
         progressContainer = document.createElement('div');
         progressContainer.className = 'loader-progress-container w-64 mt-4';
         progressContainer.innerHTML = `
-                    <div class="bg-[var(--ds-color-border)] rounded-full h-2 overflow-hidden">
-                        <div class="loader-progress-bar bg-[var(--ds-color-primary)] h-full transition-all duration-300" style="width: 0%"></div>
+                    <div class="bg-[var(--ds-color-border)] rounded-[var(--ds-rounded-sm)] h-2 overflow-hidden">
+                        <div class="loader-progress-bar bg-[var(--ds-color-primary)] h-full" style="width: 0%"></div>
                     </div>
-                    <p class="loader-progress-text text-xs text-[var(--ds-color-secondary)] tabular-nums mt-1.5 text-center">0%</p>
+                    <p class="loader-progress-text text-[var(--ds-color-secondary)] tabular-nums mt-1.5 text-center">0%</p>
                 `;
         loaderModal
           .querySelector('[data-loader-card], .bg-gray-800')
@@ -121,36 +121,39 @@ export const showAlert = (
         'border-[var(--ds-color-danger)]',
         'border-[var(--ds-color-success)]',
         'border-[var(--ds-color-warning)]',
+        'border-[var(--ds-color-aqua-ink)]',
+        'border-[var(--ds-color-bronze)]',
+        'border-[var(--ds-color-bronze-ink)]',
         'border-[var(--ds-color-primary)]',
         'border-[var(--ds-color-border)]'
       );
-      let badge = card.querySelector<HTMLElement>('.alert-status-badge');
+      let badge = card.querySelector<HTMLElement>('.alert-status-tag');
       if (!badge) {
         badge = document.createElement('div');
         badge.className =
-          'alert-status-badge inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-3';
+          'alert-status-tag inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[var(--ds-rounded-sm)] mb-3';
         card.insertBefore(badge, card.firstChild);
       }
 
       if (type === 'success') {
-        card.classList.add('border-[var(--ds-color-success)]');
+        card.classList.add('border-[var(--ds-color-aqua-ink)]');
         badge.className =
-          'alert-status-badge inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-3 bg-[var(--ds-color-success-surface)] text-[var(--ds-color-success)] border border-[var(--ds-color-success)]/30';
+          'alert-status-tag inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[var(--ds-rounded-sm)] mb-3 bg-[var(--ds-color-aqua-tint)] text-[var(--ds-color-aqua-ink)] border border-[var(--ds-color-aqua)]';
         badge.textContent = `✓ ${trText('Success')}`;
       } else if (type === 'warning') {
-        card.classList.add('border-[var(--ds-color-warning)]');
+        card.classList.add('border-[var(--ds-color-bronze)]');
         badge.className =
-          'alert-status-badge inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-3 bg-[var(--ds-color-warning-surface)] text-[var(--ds-color-warning)] border border-[var(--ds-color-warning)]/30';
+          'alert-status-tag inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[var(--ds-rounded-sm)] mb-3 bg-[var(--ds-color-bronze-soft)] text-[var(--ds-color-bronze-ink)] border border-[var(--ds-color-bronze-border)]';
         badge.textContent = `! ${trText('Warning')}`;
       } else if (type === 'info') {
         card.classList.add('border-[var(--ds-color-primary)]');
         badge.className =
-          'alert-status-badge inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-3 bg-[var(--ds-color-surface-tint)] text-[var(--ds-color-primary)] border border-[var(--ds-color-primary)]/25';
+          'alert-status-tag inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[var(--ds-rounded-sm)] mb-3 bg-[var(--ds-color-surface-tint)] text-[var(--ds-color-primary)] border border-[var(--ds-color-border-blue)]';
         badge.textContent = `i ${trText('Notice')}`;
       } else {
-        card.classList.add('border-[var(--ds-color-danger)]');
+        card.classList.add('border-[var(--ds-color-bronze-ink)]');
         badge.className =
-          'alert-status-badge inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full mb-3 bg-[var(--ds-color-danger-surface)] text-[var(--ds-color-danger)] border border-[var(--ds-color-danger)]/30';
+          'alert-status-tag inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[var(--ds-rounded-sm)] mb-3 bg-[var(--ds-color-bronze-soft)] text-[var(--ds-color-bronze-ink)] border border-[var(--ds-color-bronze-border)]';
         badge.textContent = `✕ ${trText('Error')}`;
       }
     }

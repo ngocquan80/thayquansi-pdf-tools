@@ -1,31 +1,13 @@
 @import './tokens.css';
-@import '@fontsource/lora/vietnamese-500.css';
-@import '@fontsource/lora/latin-500.css';
-@import '@fontsource/lora/vietnamese-600.css';
-@import '@fontsource/lora/latin-600.css';
 @import '@fontsource/lora/vietnamese-700.css';
 @import '@fontsource/lora/latin-700.css';
-@import '@fontsource/lora/vietnamese-500-italic.css';
-@import '@fontsource/lora/latin-500-italic.css';
 @import '@fontsource/be-vietnam-pro/vietnamese-400.css';
 @import '@fontsource/be-vietnam-pro/latin-400.css';
-@import '@fontsource/be-vietnam-pro/vietnamese-500.css';
-@import '@fontsource/be-vietnam-pro/latin-500.css';
-@import '@fontsource/be-vietnam-pro/vietnamese-600.css';
-@import '@fontsource/be-vietnam-pro/latin-600.css';
-@import '@fontsource/be-vietnam-pro/vietnamese-700.css';
-@import '@fontsource/be-vietnam-pro/latin-700.css';
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
-  --font-dancing: 'Dancing Script', cursive;
-  --font-vibes: 'Great Vibes', cursive;
-  --font-kalam: 'Kalam', cursive;
-  --font-lato: 'Lato', sans-serif;
-  --font-merriweather: 'Merriweather', serif;
-  --font-cedarville: 'Cedarville Cursive', cursive;
+  --font-sans: 'Be Vietnam Pro', sans-serif;
+  --font-serif: 'Lora', serif;
   --color-indigo-300: #124e96;
   --color-indigo-400: #124e96;
   --color-indigo-500: #1b66c9;
@@ -37,17 +19,45 @@
   body {
     @apply antialiased;
     font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 400;
     background-color: var(--ds-color-ground);
     color: var(--ds-color-on-surface);
     line-height: 1.65;
   }
 
   h1,
-  h2,
-  h3 {
+  h2 {
     font-family: var(--font-serif);
+    font-weight: 700;
     color: var(--ds-color-heading);
     text-wrap: balance;
+  }
+
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--ds-color-heading);
+  }
+
+  strong,
+  b {
+    font-weight: 400;
+  }
+
+  em {
+    font-style: normal;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: inherit;
   }
 
   p {
@@ -55,13 +65,18 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--ds-color-focus-ring);
+    outline: 3px solid var(--ds-color-focus-ring);
     outline-offset: 2px;
   }
 }
 
+@media (max-width: 760px), (max-height: 500px) {
+  header.sticky {
+    position: static;
+  }
+}
+
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 7.5rem;
 }
 
@@ -104,12 +119,12 @@ body {
   background-position: 50% 0;
   -webkit-mask-image: radial-gradient(
     ellipse 78% 82% at 50% 35%,
-    #000 22%,
+    #18202b 22%,
     transparent 88%
   );
   mask-image: radial-gradient(
     ellipse 78% 82% at 50% 35%,
-    #000 22%,
+    #18202b 22%,
     transparent 88%
   );
 }
@@ -119,7 +134,7 @@ body {
   width: 112px;
   height: 3px;
   margin: 0 auto;
-  border-radius: var(--ds-rounded-full);
+  border-radius: var(--ds-rounded-sm);
   overflow: hidden;
 }
 
@@ -132,7 +147,7 @@ body {
 .dp-rule-accent::after {
   content: '';
   flex: 1;
-  background-color: var(--ds-color-craft);
+  background-color: var(--ds-color-aqua);
 }
 
 .dp-tool-card {
@@ -187,7 +202,7 @@ body {
 
 .dp-input:focus {
   border-color: var(--ds-color-primary);
-  box-shadow: 0 0 0 3px rgba(27, 102, 201, 0.18);
+  outline: 2px solid var(--ds-color-focus-ring, #1b66c9);
   outline: none;
 }
 
@@ -211,7 +226,7 @@ body {
   background-color: var(--ds-color-primary);
   color: var(--ds-color-on-primary);
   border-radius: var(--ds-rounded-sm);
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .dp-btn-primary:hover {
@@ -223,7 +238,7 @@ body {
   color: var(--ds-color-heading);
   border: 1px solid var(--ds-color-border-strong);
   border-radius: var(--ds-rounded-sm);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .dp-btn-secondary:hover {
@@ -384,7 +399,7 @@ body {
 }
 
 .tool-fav-btn.is-favorite {
-  color: var(--ds-color-craft);
+  color: var(--ds-color-bronze);
 }
 
 .tool-fav-btn:focus-visible {
@@ -418,7 +433,6 @@ body {
     left: 0.75rem;
     z-index: 2;
     display: block;
-    animation: tool-fav-menu-in 0.15s ease-out;
   }
 
   .tool-fav-menu-btn {
@@ -432,8 +446,8 @@ body {
     background: var(--ds-color-surface);
     box-shadow: 0 8px 24px rgba(22, 34, 56, 0.14);
     color: var(--ds-color-heading);
-    font-size: 0.9375rem;
-    font-weight: 500;
+    font-size: 1rem;
+    font-weight: 400;
     text-align: left;
   }
 
@@ -441,7 +455,7 @@ body {
     flex-shrink: 0;
     width: 1.125rem;
     height: 1.125rem;
-    fill: var(--ds-color-craft);
+    fill: var(--ds-color-bronze);
   }
 
   .tool-fav-menu-btn .tool-fav-on,
@@ -464,7 +478,7 @@ body {
     border-radius: var(--ds-rounded-md);
     background: var(--ds-color-surface-tint);
     color: var(--ds-color-on-surface);
-    font-size: 0.875rem;
+    font-size: 1rem;
     line-height: 1.45;
   }
 
@@ -474,7 +488,7 @@ body {
 
   .tool-fav-hint-label {
     color: var(--ds-color-primary);
-    font-weight: 600;
+    font-weight: 400;
   }
 
   .tool-fav-hint-close {
@@ -502,12 +516,7 @@ body {
   }
 }
 
-@keyframes tool-fav-menu-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-}
+
 
 .compact-mode .tool-tile > .tool-card {
   padding-right: 2.75rem;
@@ -552,8 +561,8 @@ body {
 }
 
 .compact-mode .tool-card h3 {
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 400;
 }
 
 .compact-mode .tool-card p {
@@ -593,7 +602,7 @@ body {
 input[type='file']::file-selector-button {
   background-color: var(--ds-color-primary);
   color: var(--ds-color-on-primary);
-  font-weight: 600;
+  font-weight: 400;
   padding: 0.5rem 1rem;
   border: 0;
   border-radius: var(--ds-rounded-sm);
@@ -681,22 +690,10 @@ footer a {
   transform: skew(-20deg);
 }
 
-.pill {
-  background-color: #383838;
-  /* bg-gray-700 */
-  color: #d1d5db;
-  /* text-gray-300 */
-  padding: 8px 16px;
-  border-radius: 9999px;
-  /* rounded-full */
-  font-size: 14px;
-  font-weight: 500;
-}
-
 .cta-button {
   background-color: var(--ds-color-primary);
   color: var(--ds-color-on-primary);
-  font-weight: 600;
+  font-weight: 400;
   padding: 12px 24px;
   min-height: 44px;
   border-radius: var(--ds-rounded-sm);
@@ -708,7 +705,7 @@ footer a {
 }
 
 .marker-text {
-  background-color: rgba(255, 255, 0, 0.5);
+  background-color: rgba(110, 84, 35, 0.50);
   /* Yellow marker color */
   padding: 0 5px;
 }
@@ -736,17 +733,6 @@ footer a {
   color: #8d8d89;
 }
 
-.section-divider {
-  height: 1px;
-  background: linear-gradient(to right, transparent, #6366f1, transparent);
-  /* Fades from transparent to indigo and back */
-  margin: 2rem auto;
-  /* my-16 */
-  max-width: 42rem;
-  /* max-w-xl */
-  opacity: 0.5;
-}
-
 .btn-gradient {
   display: inline-flex;
   align-items: center;
@@ -756,7 +742,7 @@ footer a {
   border-radius: var(--ds-rounded-sm);
   background-color: var(--ds-color-primary);
   color: var(--ds-color-on-primary);
-  font-weight: 600;
+  font-weight: 400;
   transition:
     background-color 0.2s ease,
     box-shadow 0.2s ease,
@@ -781,25 +767,16 @@ footer a {
 }
 
 .solid-spinner {
-  width: 56px;
-  height: 56px;
-  border: 5px solid var(--ds-color-border);
-  border-bottom-color: var(--ds-color-primary);
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--ds-color-border);
+  border-top-color: var(--ds-color-primary);
   border-radius: 50%;
   display: inline-block;
   box-sizing: border-box;
-  animation: spin 1s linear infinite;
 }
 
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
 
-  100% {
-    transform: rotate(360deg);
-  }
-}
 
 #signature-ghost {
   position: absolute;
@@ -813,9 +790,9 @@ footer a {
 
 /* Highlight for selected signature in the saved list */
 .saved-signature.selected {
-  border-color: #6366f1;
+  border-color: #1b66c9;
   /* indigo-600 */
-  box-shadow: 0 0 10px rgba(79, 70, 229, 0.5);
+  box-shadow: 0 0 10px rgba(18, 78, 150, 0.50);
 }
 
 /* Cursor change when hovering over a placed signature */
@@ -840,7 +817,7 @@ footer a {
 }
 
 .faq-item.open .faq-question {
-  color: #818cf8;
+  color: #1b66c9;
   /* indigo-400 */
 }
 
@@ -861,39 +838,7 @@ footer a {
   flex-direction: column;
 }
 
-.pill {
-  background-color: #383838;
-  /* bg-gray-700 */
-  color: #d1d5db;
-  /* text-gray-300 */
-  padding: 8px 16px;
-  border-radius: 9999px;
-  /* rounded-full */
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.pill {
-  background-color: #383838;
-  /* bg-gray-700 */
-  color: #d1d5db;
-  /* text-gray-300 */
-  /* Smaller padding and font size by default for mobile */
-  padding: 6px 12px;
-  font-size: 12px;
-  border-radius: 9999px;
-  /* rounded-full */
-  font-weight: 500;
-}
-
 /* On small screens (640px) and up, revert to the larger size */
-@media (min-width: 640px) {
-  .pill {
-    padding: 8px 16px;
-    font-size: 14px;
-  }
-}
-
 /* Ensure form-field-group contents don't overflow on small screens */
 .form-field-group .capitalize {
   word-break: break-all;
@@ -932,8 +877,8 @@ footer a {
 .legal-content h3 {
   font-size: 1.25rem;
   line-height: 1.75rem;
-  font-weight: 600;
-  color: rgb(129 140 248);
+  font-weight: 400;
+  color: #1b66c9;
   margin-top: 1.5rem;
   margin-bottom: 0.75rem;
 }
@@ -953,12 +898,12 @@ footer a {
 }
 
 .legal-content a {
-  color: rgb(129 140 248);
+  color: #1b66c9;
   text-decoration: underline;
 }
 
 .legal-content a:hover {
-  color: rgb(165 180 252);
+  color: #b9cfe9;
 }
 
 details > summary {
@@ -996,10 +941,8 @@ button:disabled,
   min-width: 1.5rem;
   height: 1.5rem;
   padding: 0 0.25rem;
-  font-size: 0.75rem;
-  font-family:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
-    'Courier New', monospace;
+  font-size: 1rem;
+  font-family: inherit;
   line-height: 1;
   color: #e5e7eb;
   background-color: #383838;
@@ -1009,16 +952,14 @@ button:disabled,
 }
 
 .shortcut-input {
-  font-family:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
-    'Courier New', monospace;
+  font-family: inherit;
   letter-spacing: 0.05em;
 }
 
 .shortcut-input:focus {
   outline: none;
-  border-color: #6366f1;
-  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+  border-color: #1b66c9;
+  outline: 2px solid var(--ds-color-focus-ring, #1b66c9);
 }
 
 /* Custom Scrollbar for Modal Content */
@@ -1054,10 +995,10 @@ button:disabled,
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  mask-image: radial-gradient(ellipse at center, #18202b 40%, transparent 80%);
   -webkit-mask-image: radial-gradient(
     ellipse at center,
-    black 40%,
+    #18202b 40%,
     transparent 80%
   );
   pointer-events: none;
@@ -1069,7 +1010,7 @@ input[type='color'] {
   height: 2.5rem;
   padding: 0;
   border: 2px solid var(--ds-color-border-strong);
-  border-radius: 9999px;
+  border-radius: 6px;
   background: var(--ds-color-surface);
   cursor: pointer;
   appearance: none;
@@ -1082,12 +1023,12 @@ input[type='color']::-webkit-color-swatch-wrapper {
 
 input[type='color']::-webkit-color-swatch {
   border: none;
-  border-radius: 9999px;
+  border-radius: 6px;
 }
 
 input[type='color']::-moz-color-swatch {
   border: none;
-  border-radius: 9999px;
+  border-radius: 6px;
 }
 
 /* Hide spin buttons for number inputs */
@@ -1111,9 +1052,9 @@ input[type='number']::-webkit-outer-spin-button {
 
 .lp .legal-content h2 {
   font-family: var(--lp-display);
-  font-size: 22px;
+  font-size: 1.5rem;
   line-height: 1.3;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.02em;
   color: var(--lp-text);
   margin-top: 2.75rem;
@@ -1126,8 +1067,8 @@ input[type='number']::-webkit-outer-spin-button {
 
 .lp .legal-content h3 {
   font-family: var(--lp-display);
-  font-size: 17px;
-  font-weight: 600;
+  font-size: 1.25rem;
+  font-weight: 400;
   letter-spacing: -0.01em;
   color: var(--lp-accent-3);
   margin-top: 1.75rem;
@@ -1136,7 +1077,7 @@ input[type='number']::-webkit-outer-spin-button {
 
 .lp .legal-content p,
 .lp .legal-content ul {
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--lp-text-2);
 }
@@ -1152,7 +1093,7 @@ input[type='number']::-webkit-outer-spin-button {
 
 .lp .legal-content strong {
   color: var(--lp-text);
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .lp .legal-content a {
@@ -1173,7 +1114,7 @@ input[type='number']::-webkit-outer-spin-button {
   margin: 0;
   padding: 0 24px 24px 44px;
   list-style: disc;
-  font-size: 15px;
+  font-size: 1rem;
   line-height: 1.65;
   color: var(--lp-text-2);
 }
@@ -1215,14 +1156,14 @@ input[type='number']::-webkit-outer-spin-button {
 
 .lp .lp-table th {
   font-family: var(--lp-display);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 400;
   color: var(--lp-text);
   border-bottom: 1px solid var(--lp-line);
 }
 
 .lp .lp-table td {
-  font-size: 14px;
+  font-size: 1rem;
   border-bottom: 1px solid var(--lp-line);
   color: var(--lp-text-2);
 }
@@ -1233,7 +1174,7 @@ input[type='number']::-webkit-outer-spin-button {
 
 .lp .lp-panel-title {
   font-family: var(--lp-display);
-  font-size: clamp(24px, 2.4vw, 30px);
+  font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.1;
@@ -1269,8 +1210,8 @@ input[type='number']::-webkit-outer-spin-button {
   align-items: center;
   gap: 8px;
   margin-bottom: 28px;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 400;
   color: var(--lp-text-2);
   transition: color 0.2s;
 }
@@ -1286,7 +1227,7 @@ input[type='number']::-webkit-outer-spin-button {
 
 .lp .ws-title {
   font-family: var(--lp-display);
-  font-size: clamp(26px, 3vw, 34px);
+  font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.1;
@@ -1295,7 +1236,7 @@ input[type='number']::-webkit-outer-spin-button {
 }
 
 .lp .ws-sub {
-  font-size: 15px;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--lp-text-2);
   margin: 0 0 28px;
@@ -1309,8 +1250,8 @@ input[type='number']::-webkit-outer-spin-button {
 
 .lp .ws-module h3 {
   font-family: var(--lp-display);
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 400;
   color: var(--lp-text);
 }
 
@@ -1320,7 +1261,7 @@ input[type='number']::-webkit-outer-spin-button {
   background: var(--lp-bg-2);
   color: var(--lp-text);
   padding: 10px 12px;
-  font-size: 14px;
+  font-size: 1rem;
   transition: border-color 0.2s;
 }
 
@@ -1334,8 +1275,8 @@ input[type='number']::-webkit-outer-spin-button {
 }
 
 .lp .ws-code {
-  font-family: var(--lp-mono);
-  font-size: 12px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
   color: var(--lp-accent-3);
   background: var(--lp-bg);
   border: 1px solid var(--lp-line);
@@ -1385,51 +1326,13 @@ input[type='number']::-webkit-outer-spin-button {
   --dur-5: 480ms;
 }
 
-@keyframes mac-fade-in {
-  from {
-    opacity: 0;
-  }
 
-  to {
-    opacity: 1;
-  }
-}
 
-@keyframes mac-sheet-in {
-  from {
-    opacity: 0;
-    transform: scale(0.94) translateY(10px);
-  }
 
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 
-@keyframes mac-drop-in {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.985);
-  }
 
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 
-@keyframes mac-rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
 
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 
 /* ---- Dialogs: backdrop fade + sheet scale-in ---- */
 
@@ -1439,7 +1342,6 @@ input[type='number']::-webkit-outer-spin-button {
 #password-modal,
 #shortcuts-modal,
 #warning-modal {
-  animation: mac-fade-in var(--dur-3) var(--ease-mac) backwards;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
@@ -1451,28 +1353,23 @@ input[type='number']::-webkit-outer-spin-button {
 #shortcuts-modal > div,
 #warning-modal > div,
 .animate-scale-in {
-  animation: mac-sheet-in var(--dur-4) var(--ease-mac) backwards;
   will-change: transform, opacity;
 }
 
 /* ---- In-app view switching (tool grid <-> tool interface) ---- */
 
 #tool-interface:not(.hidden) {
-  animation: mac-sheet-in var(--dur-4) var(--ease-mac) backwards;
 }
 
 #grid-view:not(.hidden) {
-  animation: mac-fade-in var(--dur-3) var(--ease-standard) backwards;
 }
 
 #tool-content > * {
-  animation: mac-rise-in var(--dur-4) var(--ease-out-expo) backwards;
 }
 
 /* ---- Mobile menu ---- */
 
 #mobile-menu:not(.hidden) {
-  animation: mac-drop-in var(--dur-3) var(--ease-mac) backwards;
   transform-origin: top center;
 }
 
@@ -1507,7 +1404,7 @@ summary:active,
 }
 
 .lp .lp-btn:not(:disabled):active,
-.lp .lp-pill-btn:active {
+.lp .lp-action-btn:active {
   transform: scale(0.97);
   transition-duration: var(--dur-1);
 }
@@ -1578,97 +1475,15 @@ details > summary .icon {
 
 /* ---- Cross-document page transitions ---- */
 
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
-
-::view-transition-old(root) {
-  animation: mac-fade-in var(--dur-2) var(--ease-standard) reverse both;
-}
-
-::view-transition-new(root) {
-  animation: mac-fade-in var(--dur-3) var(--ease-standard) backwards;
-}
-
 .lp .lp-nav {
-  view-transition-name: site-nav;
 }
 
 .lp .lp-footer {
-  view-transition-name: site-footer;
 }
 
 /* ---- macOS-style activity indicator ---- */
 
-@supports (mask: radial-gradient(#000, #000)) or
-  (-webkit-mask: radial-gradient(#000, #000)) {
-  .solid-spinner {
-    border: none;
-    background: conic-gradient(
-      from 0turn,
-      rgba(18, 78, 150, 0) 0deg,
-      rgba(18, 78, 150, 0.18) 90deg,
-      rgba(18, 78, 150, 0.65) 240deg,
-      rgb(18, 78, 150) 350deg
-    );
-    mask: radial-gradient(
-      farthest-side,
-      transparent calc(100% - 6px),
-      #000 calc(100% - 5px)
-    );
-    -webkit-mask: radial-gradient(
-      farthest-side,
-      transparent calc(100% - 6px),
-      #000 calc(100% - 5px)
-    );
-    animation: spin 0.9s var(--ease-standard) infinite;
-  }
-}
-
 /* ---- Respect reduced motion ---- */
-
-@media (prefers-reduced-motion: reduce) {
-  #loader-modal,
-  #alert-modal,
-  #preview-modal,
-  #password-modal,
-  #shortcuts-modal,
-  #warning-modal,
-  #loader-modal > div,
-  #alert-modal > div,
-  #preview-modal > div,
-  #password-modal > div,
-  #shortcuts-modal > div,
-  #warning-modal > div,
-  .animate-scale-in,
-  #tool-interface:not(.hidden),
-  #grid-view:not(.hidden),
-  #tool-content > *,
-  #mobile-menu:not(.hidden) {
-    animation: none;
-  }
-
-  button:not(:disabled):active,
-  .btn:not(:disabled):active,
-  .tool-card:active,
-  .lp .lp-btn:not(:disabled):active,
-  .lp .lp-pill-btn:active,
-  .lp a.lp-cell:active,
-  .copy-btn:active {
-    transform: none;
-  }
-
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
-  }
-
-  .solid-spinner {
-    animation-duration: 2s;
-  }
-}
 
 /* Nav links group: close it on both sides, matching the hatch on either side */
 .lp .lp-nav-links {
@@ -1721,12 +1536,12 @@ details > summary .icon {
 
 .lp .lp-tier h3 {
   margin: 0;
-  font-size: 18px;
+  font-size: 1.25rem;
 }
 
 .lp .lp-tier-for {
   margin: 6px 0 0;
-  font-size: 13px;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--lp-dim);
   min-height: 3em;
@@ -1743,7 +1558,7 @@ details > summary .icon {
 
 .lp .lp-tier-price b {
   font-family: var(--lp-display);
-  font-size: 34px;
+  font-size: 2.25rem;
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1;
@@ -1751,7 +1566,7 @@ details > summary .icon {
 }
 
 .lp .lp-tier-price span {
-  font-size: 14px;
+  font-size: 1rem;
   white-space: nowrap;
   color: var(--lp-text-2);
 }
@@ -1773,7 +1588,7 @@ details > summary .icon {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 14px;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--lp-text-2);
 }
@@ -1809,7 +1624,7 @@ details > summary .icon {
 
 .lp .lp-note p {
   margin: 0;
-  font-size: 15px;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--lp-text-2);
 }
@@ -1862,15 +1677,15 @@ details > summary .icon {
 }
 
 .lp .lp-compare thead th {
-  font-size: 13px;
+  font-size: 1rem;
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
 .lp .lp-compare tbody th {
   font-family: var(--lp-display);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 400;
   color: var(--lp-text);
   white-space: nowrap;
 }
@@ -1898,7 +1713,7 @@ details > summary .icon {
 .lp .lp-table-note {
   max-width: 70ch;
   margin: 20px auto 0;
-  font-size: 14px;
+  font-size: 1rem;
   line-height: 1.6;
   text-align: center;
   color: var(--lp-text-2);
@@ -1938,7 +1753,7 @@ details > summary .icon {
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
   background: #2a2a2a;
-  box-shadow: 0 18px 44px -12px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 18px 44px -12px rgba(24, 32, 43, 0.70);
   transform: translateX(-50%);
 }
 
@@ -1963,13 +1778,13 @@ details > summary .icon {
 }
 
 .nav-product-text b {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 400;
   color: #fff;
 }
 
 .nav-product-text small {
-  font-size: 12px;
+  font-size: 1rem;
   line-height: 1.45;
   color: #a3a3a0;
 }
@@ -1996,8 +1811,8 @@ details > summary .icon {
   gap: 20px;
   padding: 22px 24px;
   cursor: pointer;
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 1.25rem;
+  font-weight: 400;
   letter-spacing: -0.01em;
   line-height: 1.5;
   color: #f3f3f1;
@@ -2030,7 +1845,7 @@ details > summary .icon {
 }
 
 .faq-d[open] .faq-d-q {
-  color: #a5b4fc;
+  color: #b9cfe9;
 }
 
 .faq-d-icon {
@@ -2045,13 +1860,13 @@ details > summary .icon {
 
 .faq-d[open] .faq-d-icon {
   transform: rotate(45deg);
-  color: #818cf8;
+  color: #1b66c9;
 }
 
 .faq-d-a {
   margin: 0;
   padding: 0 24px 24px;
-  font-size: 15px;
+  font-size: 1rem;
   line-height: 1.65;
   color: #b4b4b0;
 }
@@ -2091,4 +1906,31 @@ details > summary .icon {
   flex-direction: column;
   gap: 0.25rem;
   padding: 0.25rem 0;
+}
+
+/* Drafting Paper v3: restrained local hover transitions (160ms ease) with reduced-motion guard */
+a,
+button,
+.btn,
+.tool-card,
+.dp-dropzone,
+.dp-input,
+.dp-btn-primary,
+.dp-btn-secondary,
+.btn-gradient,
+summary {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }

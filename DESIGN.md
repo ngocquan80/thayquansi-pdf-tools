@@ -1,59 +1,45 @@
 ---
 version: "alpha"
-name: "Drafting Paper & Blueprint Ink — PDF 0đ"
-description: "Hệ thống thiết kế giáo dục biên tập tối ưu tiếng Việt cho pdf.thayquansi.id.vn — đồng bộ 100% chuẩn Drafting Paper & Blueprint Ink từ thayquansi.id.vn (WCAG 2.2 AA >= 4.5:1, tự lưu trữ Lora + Be Vietnam Pro, 0 CDN ngoài)."
+name: "Drafting Paper & Blueprint Ink v3: PDF 0đ"
+description: "Hệ thống thiết kế biên tập chống AI slop v3 cho pdf.thayquansi.id.vn (bộ 12 tiện ích xử lý PDF cục bộ 0đ): giữ xanh lam cũ (#124E96) trên nền giấy ấm (#FAF8F4), giữ aqua nhẹ (#EAF4F4/#85CED1/#0D5F66), thay hoàn toàn màu đỏ UI bằng đồng ấm tone sur tone (#6E5423/#523E18/#F5EFE3), bỏ bo viên thuốc, khóa đúng 2 họ phông (Lora 700 chỉ cho h1/h2 và Be Vietnam Pro 1rem/400 đồng nhất cho phần còn lại), giữ viền giấy mảnh 1px-2px và hiệu ứng hover nhẹ có prefers-reduced-motion."
 colors:
   ground: "#FAF8F4"
+  surface: "#FFFFFF"
+  soft: "#F3EFE7"
+  surface-tint: "#EDF3FA"
+  heading: "#18202B"
+  ink: "#343D4B"
+  muted: "#555F6E"
   primary: "#124E96"
-  on-primary: "#FFFFFF"
   primary-hover: "#0B3970"
-  secondary: "#555F6E"
-  on-secondary: "#FFFFFF"
   accent: "#162238"
   on-accent: "#F7F8FA"
-  craft: "#9E4726"
-  on-craft: "#FFFFFF"
-  craft-hover: "#7C361C"
-  surface: "#FFFFFF"
-  on-surface: "#343D4B"
-  surface-tint: "#EDF3FA"
-  surface-muted: "#F3EFE7"
-  heading: "#18202B"
-  border: "#DFDCD4"
-  border-strong: "#C7C2B7"
   focus-ring: "#1B66C9"
-  success: "#0F5132"
-  success-surface: "#E7F5ED"
-  warning: "#7C2D12"
-  warning-surface: "#FEF3C7"
-  danger: "#991B1B"
-  danger-surface: "#FDECEC"
+  aqua-tint: "#EAF4F4"
+  aqua: "#85CED1"
+  aqua-ink: "#0D5F66"
+  bronze-soft: "#F5EFE3"
+  bronze: "#6E5423"
+  bronze-ink: "#523E18"
 typography:
   display:
     fontFamily: "Lora"
-    fontSize: "2.75rem"
-    fontWeight: "600"
+    fontSize: "2.25rem"
+    fontWeight: "700"
     lineHeight: "1.18"
   heading:
     fontFamily: "Lora"
     fontSize: "1.5rem"
-    fontWeight: "600"
-    lineHeight: "1.28"
+    fontWeight: "700"
+    lineHeight: "1.3"
   body:
     fontFamily: "Be Vietnam Pro"
     fontSize: "1rem"
     fontWeight: "400"
     lineHeight: "1.65"
-  caption:
-    fontFamily: "Be Vietnam Pro"
-    fontSize: "0.875rem"
-    fontWeight: "500"
-    lineHeight: "1.5"
 rounded:
   sm: "6px"
   md: "10px"
-  lg: "14px"
-  full: "9999px"
 spacing:
   xs: "4px"
   sm: "8px"
@@ -63,6 +49,11 @@ spacing:
   2xl: "48px"
   3xl: "64px"
 components:
+  page-shell:
+    backgroundColor: "{colors.ground}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    padding: "24px"
   navbar:
     backgroundColor: "{colors.ground}"
     textColor: "{colors.heading}"
@@ -72,120 +63,163 @@ components:
   privacy-banner:
     backgroundColor: "{colors.surface-tint}"
     textColor: "{colors.primary-hover}"
-    typography: "{typography.caption}"
+    typography: "{typography.body}"
     padding: "8px 16px"
   hero-band:
     backgroundColor: "{colors.ground}"
-    textColor: "{colors.on-surface}"
+    textColor: "{colors.ink}"
     typography: "{typography.display}"
-    padding: "32px"
+    padding: "28px"
   guide-band:
-    backgroundColor: "{colors.surface-muted}"
-    textColor: "{colors.on-surface}"
+    backgroundColor: "{colors.soft}"
+    textColor: "{colors.ink}"
     typography: "{typography.body}"
-    rounded: "{rounded.lg}"
-    padding: "32px"
+    rounded: "{rounded.md}"
+    padding: "28px"
   tool-card:
     backgroundColor: "{colors.surface}"
-    textColor: "{colors.on-surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.md}"
+    padding: "20px"
+  dropzone:
+    backgroundColor: "{colors.ground}"
+    textColor: "{colors.ink}"
     typography: "{typography.body}"
     rounded: "{rounded.md}"
     padding: "24px"
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
+    textColor: "{colors.surface}"
     typography: "{typography.body}"
     rounded: "{rounded.sm}"
     padding: "10px 20px"
     height: "44px"
   button-primary-hover:
     backgroundColor: "{colors.primary-hover}"
-    textColor: "{colors.on-primary}"
+    textColor: "{colors.surface}"
+    typography: "{typography.body}"
+    rounded: "{rounded.sm}"
+    padding: "10px 20px"
     height: "44px"
   button-secondary:
-    backgroundColor: "{colors.secondary}"
-    textColor: "{colors.on-secondary}"
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.heading}"
     typography: "{typography.body}"
     rounded: "{rounded.sm}"
     padding: "10px 20px"
     height: "44px"
-  button-craft:
-    backgroundColor: "{colors.craft}"
-    textColor: "{colors.on-craft}"
+  button-bronze:
+    backgroundColor: "{colors.bronze}"
+    textColor: "{colors.surface}"
     typography: "{typography.body}"
     rounded: "{rounded.sm}"
     padding: "10px 20px"
     height: "44px"
-  button-craft-hover:
-    backgroundColor: "{colors.craft-hover}"
-    textColor: "{colors.on-craft}"
+  button-bronze-hover:
+    backgroundColor: "{colors.bronze-ink}"
+    textColor: "{colors.surface}"
+    typography: "{typography.body}"
+    rounded: "{rounded.sm}"
+    padding: "10px 20px"
     height: "44px"
-  badge-step-index:
-    backgroundColor: "{colors.craft}"
-    textColor: "{colors.on-craft}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.full}"
+  step-index:
+    backgroundColor: "{colors.bronze}"
+    textColor: "{colors.surface}"
+    typography: "{typography.body}"
+    rounded: "{rounded.sm}"
     padding: "4px 12px"
-  badge-success:
-    backgroundColor: "{colors.success-surface}"
-    textColor: "{colors.success}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.full}"
-    padding: "4px 12px"
-  badge-warning:
-    backgroundColor: "{colors.warning-surface}"
-    textColor: "{colors.warning}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.full}"
-    padding: "4px 12px"
-  badge-danger:
-    backgroundColor: "{colors.danger-surface}"
-    textColor: "{colors.danger}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.full}"
-    padding: "4px 12px"
+  status-success:
+    backgroundColor: "{colors.aqua-tint}"
+    textColor: "{colors.aqua-ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.sm}"
+    padding: "6px 12px"
+  status-warning:
+    backgroundColor: "{colors.bronze-soft}"
+    textColor: "{colors.bronze-ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.sm}"
+    padding: "6px 12px"
+  status-error:
+    backgroundColor: "{colors.bronze-soft}"
+    textColor: "{colors.bronze-ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.sm}"
+    padding: "6px 12px"
   footer-bar:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.on-accent}"
-    typography: "{typography.caption}"
-    padding: "48px"
-  divider:
-    backgroundColor: "{colors.border}"
-    height: "1px"
-  divider-strong:
-    backgroundColor: "{colors.border-strong}"
-    height: "1px"
+    typography: "{typography.body}"
+    padding: "40px"
   focus-indicator:
     backgroundColor: "{colors.focus-ring}"
-    height: "2px"
+    height: "3px"
 ---
 
 ## Overview
 
-**Drafting Paper & Blueprint Ink — PDF 0đ** là bản đồng bộ hoàn toàn hệ thống thiết kế của blog giáo dục cá nhân **Học và làm từ nhu cầu** (`thayquansi.id.vn`) sang bộ 12 tiện ích xử lý PDF chạy 100% cục bộ trên trình duyệt tại `https://pdf.thayquansi.id.vn/`. Ngôn ngữ thị giác kết hợp nền giấy bản vẽ ngà ấm (`#FAF8F4`), mực xanh bản vẽ (`#124E96`), điểm nhấn gốm đất nung (`#9E4726`) và chân trang mực xanh đen (`#162238`) giúp giáo viên thao tác dễ chịu trên máy tính, máy chiếu và điện thoại.
+**Drafting Paper & Blueprint Ink (Sửa nhẹ v3)** cho `pdf.thayquansi.id.vn` đồng bộ hoàn toàn hệ thống thiết kế của blog giáo dục cá nhân **Học và làm từ nhu cầu** (`thayquansi.id.vn`) sang bộ 12 tiện ích xử lý PDF chạy 100% cục bộ trên trình duyệt (AGPL-3.0-only, 0 CDN ngoài). Hệ thống giữ xanh lam bản vẽ (`#124E96`) trên nền giấy ngà ấm (`#FAF8F4`), giữ aqua nhẹ bổ trợ (`#EAF4F4`/`#85CED1`/`#0D5F66`), thay hoàn toàn mọi màu đỏ UI bằng đồng ấm tone sur tone với nền giấy (`#6E5423`/`#523E18`/`#F5EFE3`), bỏ khung viên thuốc, khóa 2 họ phông chữ tự lưu trữ với toàn bộ phần ngoài tiêu đề đồng nhất một cỡ `1rem` một nét `400`, giữ viền giấy mảnh tiết chế và hiệu ứng hover nhẹ có `prefers-reduced-motion`.
 
 ## Colors
 
-Mọi cặp chữ/nền đều đạt hoặc vượt chuẩn **WCAG 2.2 AA** (`>= 4.5:1` cho văn bản thường, `>= 3:1` cho viền tương tác và vòng `:focus-visible`):
+Toàn bộ giao diện giữ đúng **3 cụm sắc độ hài hòa (Xanh lam bản vẽ, Aqua nhẹ, Giấy ấm / Đồng ấm)** cùng mực chữ trung tính, đạt **0% màu đỏ ở vỏ UI** và **0% đen tuyền `#000000`**, mọi cặp chữ/nền đều đạt chuẩn WCAG 2.2 AA/AAA (`>= 4.5:1`):
 
-- **Ground (`#FAF8F4`) & Surface (`#FFFFFF`):** Nền giấy ngà ấm cho trang, thẻ công cụ và khung làm việc PDF sáng rõ.
-- **Surface Tint (`#EDF3FA`) & Surface Muted (`#F3EFE7`):** Dải cam kết quyền riêng tư, vùng kéo-thả tệp khi rê chuột, khối hướng dẫn 3 bước và khung nền xem trước trang PDF.
-- **Primary (`#124E96`) & Primary Hover (`#0B3970`) với On-Primary (`#FFFFFF`) — `8.22:1` & `11.45:1`:** Nút xử lý PDF chính, biểu tượng công cụ và liên kết điều hướng.
-- **Craft (`#9E4726`), Craft Hover (`#7C361C`) & On-Craft (`#FFFFFF`) — `6.21:1` & `8.32:1`:** Số chỉ mục bước `01..03`, ngôi sao ghim công cụ yêu thích, xác nhận hành động cảnh báo và điểm nhấn `404`.
-- **Accent (`#162238`) & On-Accent (`#F7F8FA`) — `14.97:1`:** Chân trang neo mực đồng bộ `thayquansi.id.vn`.
-- **Heading (`#18202B`, `15.46:1`), On-Surface (`#343D4B`, `10.34:1`) & Secondary (`#555F6E`, `6.09:1`):** Phân tầng rõ tiêu đề, nội dung hướng dẫn và nhãn phụ.
-- **Semantic Status on Light Paper:** Thành công (`#0F5132` trên `#E7F5ED`, `8.7:1`), Cảnh báo (`#7C2D12` trên `#FEF3C7`, `8.8:1`), Lỗi (`#991B1B` trên `#FDECEC`, `7.5:1`) — luôn đi kèm ký hiệu `✓`, `!`, `✕`.
+- **Nhóm 1: Xanh lam chủ đạo & Mực chữ (Blueprint Ink):**
+  - `primary` (`#124E96`) và `primary-hover` (`#0B3970`): Nút xử lý PDF chính, biểu tượng công cụ, tab đang chọn và liên kết (`8.22:1` và `11.45:1` với `#FFFFFF`; `7.75:1` trên `#FAF8F4`).
+  - `surface-tint` (`#EDF3FA`) và `focus-ring` (`#1B66C9`): Dải cam kết quyền riêng tư, vùng kéo-thả tệp khi rê chuột và vòng lấy nét `:focus-visible` (kèm viền xanh nhạt `#B9CFE9` trong CSS).
+  - `accent` (`#162238`) và `on-accent` (`#F7F8FA`): Chân trang mực xanh đen đồng bộ `thayquansi.id.vn` (`14.97:1`).
+  - `heading` (`#18202B`, `15.46:1`), `ink` (`#343D4B`, `10.34:1`) và `muted` (`#555F6E`, `6.09:1`): Phân tầng tiêu đề, nội dung hướng dẫn và nhãn phụ trên `#FAF8F4`.
+- **Nhóm 2: Giấy ấm (Warm Drafting Paper):**
+  - `ground` (`#FAF8F4`): Nền giấy ngà ấm toàn trang (Hue `40.0°`).
+  - `surface` (`#FFFFFF`): Thẻ công cụ, khung làm việc PDF và nút phụ.
+  - `soft` (`#F3EFE7`): Dải hướng dẫn 3 bước, thanh tab phụ và khung nền xem trước trang PDF.
+  - Viền giấy mảnh tiết chế trong CSS dùng `#DFDCD4` và `#C7C2B7`.
+- **Nhóm 3: Aqua nhẹ (Bổ trợ trạng thái hoàn thành & an toàn cục bộ):**
+  - `aqua-tint` (`#EAF4F4`), `aqua` (`#85CED1`), `aqua-ink` (`#0D5F66`): Trạng thái hoàn thành, dải cam kết cục bộ và đường nhấn phụ (`6.59:1` trên `#EAF4F4`, `7.38:1` trên `#FFFFFF`).
+- **Nhóm 4: Đồng ấm thay hoàn toàn màu đỏ UI (Tone sur tone nền giấy, Hue `39.2°`):**
+  - `bronze` (`#6E5423`), `bronze-ink` (`#523E18`), `bronze-soft` (`#F5EFE3`, kèm viền mảnh `#CFC1A3` trong CSS): Chỉ mục bước `01..03`, ngôi sao ghim yêu thích, nút xóa tệp/xác nhận cảnh báo, hộp lưu ý PDF ảnh scan, cảnh báo lỗi và tiêu đề `404` (`7.11:1` với `#FFFFFF`, `8.90:1` AAA trên `#F5EFE3`). Luôn đi kèm ký hiệu `✓`, `!`, `✕`.
 
 ## Typography
 
-Tự lưu trữ 100% (`@fontsource`, bảo toàn CSP `font-src 'self'`, chỉ nạp subset `vietnamese` + `latin`):
+Tự lưu trữ 100% (`@fontsource`, bảo toàn CSP `font-src 'self'`, chỉ nạp subset `vietnamese` + `latin`), khóa chặt **đúng 2 họ phông chữ (`R15`)**, **chỉ 2 trọng số Bold `700` cho tiêu đề chính và Regular `400` cho toàn bộ phần còn lại (`R11`)**, và **tối đa 4 cỡ chữ (`R12`)**:
 
-- **Display & Heading (`Lora`, `500/600/700`, `500-italic`):** Tiêu đề thương hiệu, tiêu đề trang `<h1>`, phân mục `<h2>` và tên 12 công cụ.
-- **Body & UI (`Be Vietnam Pro`, `400/500/600/700`):** Hướng dẫn, nhãn biểu mẫu, nút bấm và số liệu (`font-variant-numeric: tabular-nums` cho số trang, dung lượng KB/MB, tỷ lệ nén).
+- **Tiêu đề chính (`Lora`, generic `serif`):** Chỉ dùng cho `h1` (`display`: `2.25rem`, `700`, `1.18`) và `h2` (`heading`: `1.5rem`, `700`, `1.3`).
+- **Toàn bộ phần ngoài tiêu đề (`Be Vietnam Pro`, generic `sans-serif`):** Mọi `h3`, đoạn văn, nhãn biểu mẫu, nút bấm, tab, khung chọn tệp, hướng dẫn, câu hỏi thường gặp, hộp thoại và chân trang dùng chung **một cỡ `1rem` (`16px`)** và **một trọng số `400`** (`line-height: 1.65`; giữ `font-variant-numeric: tabular-nums` cho số trang, dung lượng KB/MB và tỷ lệ nén). Cấm bôi đậm nhấn mạnh rải rác, cấm `italic`/`oblique` và cấm `text-transform: uppercase`.
+- **Cấm phông AI-slop & bỏ phông kỹ thuật monospace trên vỏ UI (`R01` đến `R04`, `R15`):** Cấm tuyệt đối `Inter`, `Instrument Serif`, `Geist`, `Georgia` và mọi họ `monospace` (`ui-monospace`, `Consolas`, `JetBrains Mono`, `Fira Code`, `font-mono`). Mọi thẻ `<code>`, `<pre>`, `<kbd>`, `<samp>` và khung xem Markdown giữ `font-family: inherit`.
 
-## Layout & Shapes
+## Layout
 
-- Khung trang chính tối đa `1160px`, khối hướng dẫn đọc dài `760px` (`max-w-3xl`).
-- Họa tiết lưới giấy bản vẽ mảnh (`28px`) **chỉ** dùng ở vùng Hero trang chủ; 12 trang công cụ giữ nền giấy sạch `#FAF8F4` để không làm nhiễu thị giác khi kiểm tra trang PDF.
-- Bo góc nhất quán: nút/ô nhập `6px` (`sm`), thẻ công cụ `10px` (`md`), khung làm việc/dải hướng dẫn `14px` (`lg`), nhãn đếm/chỉ mục `9999px` (`full`).
-- Mọi vùng chạm tối thiểu `44×44px`, tôn trọng `@media (prefers-reduced-motion: reduce)`.
+- **Khung trang gọn thoáng:** Tối đa `1160px` cho Trang chủ 12 công cụ lưới `3x4`, `920px` cho khung làm việc công cụ chuẩn (`1160px` cho khung chia đôi Markdown/HTML sang PDF), và `68ch` cho khối hướng dẫn giáo viên.
+- **Lưới giấy bản vẽ tiết chế:** Họa tiết lưới mảnh (`28px`) chỉ đặt ở vùng Hero trang chủ; 12 trang công cụ giữ nền giấy sạch `#FAF8F4` để kiểm tra trang PDF rõ nét.
+- **Không đường kẻ `<hr>` (`R14`) & an toàn di động:** Cấm `<hr>`, `.section-divider`, `.divider*`, `divide-y` và `---` phân đoạn trong thân Markdown. Header `sticky` tự chuyển về `position: static` khi `max-width: 760px` hoặc `max-height: 500px`; mọi vùng chạm tương tác tối thiểu `44x44px`.
+
+## Elevation & Depth
+
+- **Viền giấy mảnh & hover có kiểm soát (`R07`, `R08`):** Thẻ công cụ và khung làm việc dùng nền giấy `#FFFFFF` kết hợp viền giấy mảnh `1px-2px` (`#DFDCD4`, `#C7C2B7`, `#B9CFE9`, `#CFC1A3`) và bóng dịu (cấm viền thô `>= 4px` và cấm `box-shadow: 0 0 0 ...` giả viền). Hiệu ứng hover ngắn `150-180ms ease` chỉ đặt trong CSS trên thuộc tính cụ thể (`background-color`, `border-color`, `color`, `box-shadow`, `transform`) và bắt buộc kèm `@media (prefers-reduced-motion: reduce)`.
+- **Cấm hoạt họa trang trí:** Cấm tuyệt đối `@keyframes`, `@view-transition`, `scroll-behavior: smooth`, `transition-all`, `animate-spin`/`animate-pulse`/`animate-bounce` và hoạt họa SVG SMIL.
+
+## Shapes
+
+- **Hai bán kính bo góc vuông mềm (`R06`):** `{rounded.sm}` (`6px`) cho nút bấm, ô nhập, nhãn trạng thái, chỉ mục bước `01..03` và nút cuộn đầu trang; `{rounded.md}` (`10px`) cho thẻ công cụ, vùng kéo-thả tệp, khung làm việc và hộp thoại.
+- **Cấm khung viên thuốc (`R06`):** Cấm `border-radius: 999px`, `border-radius: 9999px`, `rounded-full`, `--ds-rounded-full`, `.pill`, `.lp-pill-btn*`, `.lp-badge`, `.lp-chip`.
+
+## Components
+
+Mọi thành phần giao diện đảm bảo tương phản `>= 4.5:1`, vùng chạm `>= 44x44px`, vòng lấy nét `:focus-visible { outline: 3px solid #1B66C9; outline-offset: 2px; }`, tiếng Việt tự nhiên rõ ràng:
+
+- **Vùng chọn tệp cục bộ (`.dp-dropzone`):** Viền đứt nét `2px dashed #C7C2B7` trên nền `#FAF8F4`, chuyển sang `#EDF3FA` và viền `#124E96` khi rê chuột, kéo thả tệp hoặc lấy nét bàn phím.
+- **Hộp thoại trạng thái & cảnh báo:** Dùng thẻ vuông mềm `10px`, biểu tượng và nhãn trạng thái bo `6px` (`#EAF4F4`/`#0D5F66` cho thành công, `#EDF3FA`/`#124E96` cho thông tin, `#F5EFE3`/`#523E18` cho cảnh báo và lỗi), đóng được bằng phím `Esc` và trả lại tiêu điểm.
+- **Khối hướng dẫn giáo viên (`#huong-dan-cong-cu`):** Giữ nguyên cấu trúc 3 tình huống, 3 bước thực hiện, lưu ý kỹ thuật cục bộ (viền trái `2px solid #124E96`), `<details>` hỏi đáp và liên kết chéo công cụ PDF liên quan.
+
+## Do's and Don'ts
+
+### Do's:
+- DO giữ xanh lam cũ (`#124E96`) làm màu chủ đạo trên nền giấy ấm (`#FAF8F4`/`#FFFFFF`/`#F3EFE7`), aqua nhẹ (`#EAF4F4`/`#85CED1`/`#0D5F66`) cho trạng thái hoàn thành và đồng ấm (`#6E5423`/`#523E18`/`#F5EFE3`) thay toàn bộ màu đỏ UI.
+- DO giữ đúng 2 họ phông tự lưu trữ (`Lora` `700` chỉ dùng cho `h1`/`h2`, và `Be Vietnam Pro` `1rem`/`400` đồng nhất cho phần còn lại), viền giấy mảnh `1px-2px`, bo góc `6px`/`10px` và hiệu ứng hover cục bộ có `prefers-reduced-motion`.
+- DO bảo toàn 100% logic xử lý PDF/WASM cục bộ, cổng kiểm định fail-closed AGPL-3.0 (`scripts/build-thayquansi.mjs`), `0` dấu em dash (`U+2014`) và `0` đường kẻ phân đoạn.
+
+### Don'ts:
+- DON'T dùng màu đỏ/gốm cũ (`#9E4726`, `#7C361C`, `#991B1B`, `#DC2626`, `#EF4444`, `#FDECEC`) hay đen tuyền (`#000000`) trên vỏ UI Drafting Paper v3.
+- DON'T dùng `Inter`, `Instrument Serif`, `Geist`, `Georgia`, `monospace`, `font-semibold`/`font-medium`/`italic`, `uppercase`, dấu em dash (`U+2014`), khung viên thuốc (`999px`/`9999px`/`rounded-full`/`.pill*`), viền thô `>= 4px`, `box-shadow` giả viền, `<hr>`/`divide-y`/`.section-divider`, hay `@keyframes`/`transition-all`/`animate-*`/`scroll-behavior: smooth`.
+- DON'T thay đổi `vendor/**`, `public/**`, logic lõi xử lý PDF/WASM, hoặc làm lệch bộ thẻ SEO/meta description đã chốt.

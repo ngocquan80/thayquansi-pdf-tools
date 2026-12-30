@@ -107,12 +107,12 @@ export const renderPageThumbnails = async (
 
     const pageNumSpan = document.createElement('div');
     pageNumSpan.className =
-      'page-number-badge absolute top-1 left-1 bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] text-xs px-2 py-1 rounded-[var(--ds-rounded-sm)] font-semibold tabular-nums shadow-sm z-10 pointer-events-none';
+      'page-number-badge absolute top-1 left-1 bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] px-2 py-1 rounded-[var(--ds-rounded-sm)] tabular-nums shadow-sm z-10 pointer-events-none';
     pageNumSpan.textContent = pageNumber.toString();
 
     if (toolId === 'organize') {
       wrapper.className =
-        'page-thumbnail relative cursor-move flex flex-col items-center gap-1 p-2 border border-[var(--ds-color-border)] hover:border-[var(--ds-color-primary)] rounded-[var(--ds-rounded-md)] bg-[var(--ds-color-ground)] transition-colors group';
+        'page-thumbnail relative cursor-move flex flex-col items-center gap-1 p-2 border border-[var(--ds-color-border)] hover:border-[var(--ds-color-primary)] rounded-[var(--ds-rounded-md)] bg-[var(--ds-color-ground)] group';
 
       imgContainer.appendChild(pageNumSpan);
       wrapper.appendChild(imgContainer);
@@ -120,7 +120,7 @@ export const renderPageThumbnails = async (
       const deleteBtn = document.createElement('button');
       deleteBtn.type = 'button';
       deleteBtn.className =
-        'delete-page-btn absolute top-1 right-1 bg-[var(--ds-color-danger)] hover:bg-red-800 text-white rounded-full w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center z-10';
+        'delete-page-btn absolute top-1 right-1 bg-[var(--ds-color-bronze)] hover:bg-[var(--ds-color-bronze-ink)] text-[var(--ds-color-on-bronze)] rounded-[var(--ds-rounded-sm)] w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center z-10';
       deleteBtn.setAttribute('aria-label', trText('Delete page'));
       deleteBtn.innerHTML = '&times;';
       deleteBtn.addEventListener('click', (e) => {
@@ -176,7 +176,7 @@ export const renderPageThumbnails = async (
       const angleInput = document.createElement('input');
       angleInput.type = 'number';
       angleInput.className =
-        'no-spinner w-full h-full bg-transparent text-[var(--ds-color-heading)] text-xs font-medium tabular-nums text-center focus:outline-none appearance-none m-0 p-0 border-none';
+        'no-spinner w-full h-full bg-transparent text-[var(--ds-color-heading)] tabular-nums text-center focus-visible:outline-2 focus-visible:outline-[var(--ds-color-focus-ring)] appearance-none m-0 p-0 border-none';
       angleInput.value = initialRotation.toString();
       angleInput.placeholder = '0';
 
@@ -331,10 +331,10 @@ export const renderFileDisplay = (container: HTMLElement, files: File[]) => {
     files.forEach((file: File) => {
       const fileDiv = document.createElement('div');
       fileDiv.className =
-        'flex items-center justify-between bg-[var(--ds-color-surface-tint)] border border-[var(--ds-color-border)] p-3 rounded-[var(--ds-rounded-sm)] text-sm';
+        'flex items-center justify-between bg-[var(--ds-color-surface-tint)] border border-[var(--ds-color-border)] p-3 rounded-[var(--ds-rounded-sm)]';
 
       const nameSpan = document.createElement('span');
-      nameSpan.className = 'truncate font-medium text-[var(--ds-color-heading)]';
+      nameSpan.className = 'truncate text-[var(--ds-color-heading)]';
       nameSpan.textContent = file.name;
 
       const sizeSpan = document.createElement('span');

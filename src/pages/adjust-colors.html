@@ -99,7 +99,7 @@
       >
         <button
           id="back-to-tools"
-          class="flex items-center gap-2 text-indigo-300 hover:text-indigo-400 mb-6 font-semibold"
+          class="flex items-center gap-2 text-indigo-300 hover:text-indigo-400 mb-6"
         >
           <i data-lucide="arrow-left" class="cursor-pointer"></i>
           <span class="cursor-pointer" data-i18n="tools.backToTools">
@@ -119,12 +119,12 @@
 
         <div
           id="drop-zone"
-          class="relative flex flex-col items-center justify-center w-full h-48 md:h-64 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700 transition-colors duration-300"
+          class="relative flex flex-col items-center justify-center w-full h-48 md:h-64 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700"
         >
           <div class="flex flex-col items-center justify-center pt-5 pb-6">
             <i class="ph ph-upload-simple text-4xl mb-3 text-gray-400"></i>
             <p class="mb-2 text-sm text-gray-400">
-              <span class="font-semibold" data-i18n="upload.clickToSelect"
+              <span class="" data-i18n="upload.clickToSelect"
                 >Click to select a file</span
               >
               <span data-i18n="upload.orDragAndDrop">or drag and drop</span>
@@ -140,8 +140,7 @@
             id="file-input"
             type="file"
             class="absolute top-0 left-0 w-full h-full opacity-0 cursor-pointer"
-            accept="application/pdf"
-          />
+            accept="application/pdf" aria-label="File input" />
         </div>
 
         <div id="file-display-area" class="mt-4 space-y-2"></div>
@@ -159,7 +158,7 @@
             <div class="lg:w-80 flex-shrink-0 space-y-4">
               <div class="flex items-center justify-between">
                 <h3
-                  class="text-lg font-semibold text-white flex items-center gap-2"
+                  class="text-lg text-white flex items-center gap-2"
                 >
                   <i data-lucide="palette" class="w-5 h-5"></i>
                   <span data-i18n="tools:adjustColors.colorSettings"
@@ -168,7 +167,7 @@
                 </h3>
                 <button
                   id="reset-settings-btn"
-                  class="text-xs text-gray-300 hover:text-white border border-gray-600 hover:border-gray-500 px-3 py-1 rounded-lg transition-colors"
+                  class="text-xs text-gray-300 hover:text-white border border-gray-600 hover:border-gray-500 px-3 py-1 rounded-lg"
                 >
                   Reset
                 </button>
@@ -189,8 +188,7 @@
                   min="-100"
                   max="100"
                   value="0"
-                  class="w-full accent-indigo-500"
-                />
+                  class="w-full accent-indigo-500" aria-label="Setting brightness" />
               </div>
 
               <div>
@@ -208,8 +206,7 @@
                   min="-100"
                   max="100"
                   value="0"
-                  class="w-full accent-indigo-500"
-                />
+                  class="w-full accent-indigo-500" aria-label="Setting contrast" />
               </div>
 
               <div>
@@ -227,8 +224,7 @@
                   min="-100"
                   max="100"
                   value="0"
-                  class="w-full accent-indigo-500"
-                />
+                  class="w-full accent-indigo-500" aria-label="Setting saturation" />
               </div>
 
               <div>
@@ -246,8 +242,7 @@
                   min="0"
                   max="360"
                   value="0"
-                  class="w-full accent-indigo-500"
-                />
+                  class="w-full accent-indigo-500" aria-label="Setting hue shift" />
               </div>
 
               <div>
@@ -265,8 +260,7 @@
                   min="-50"
                   max="50"
                   value="0"
-                  class="w-full accent-indigo-500"
-                />
+                  class="w-full accent-indigo-500" aria-label="Setting temperature" />
               </div>
 
               <div>
@@ -284,8 +278,7 @@
                   min="-50"
                   max="50"
                   value="0"
-                  class="w-full accent-indigo-500"
-                />
+                  class="w-full accent-indigo-500" aria-label="Setting tint" />
               </div>
 
               <div>
@@ -304,8 +297,7 @@
                   max="5.0"
                   value="1.0"
                   step="0.1"
-                  class="w-full accent-indigo-500"
-                />
+                  class="w-full accent-indigo-500" aria-label="Setting gamma" />
               </div>
 
               <div>
@@ -323,8 +315,7 @@
                   min="0"
                   max="100"
                   value="0"
-                  class="w-full accent-indigo-500"
-                />
+                  class="w-full accent-indigo-500" aria-label="Setting sepia" />
               </div>
             </div>
           </div>
@@ -348,7 +339,7 @@
         class="bg-gray-800 p-8 rounded-lg flex flex-col items-center gap-4 border border-gray-700 shadow-xl"
       >
         <div class="solid-spinner"></div>
-        <p id="loader-text" class="text-white text-lg font-medium">
+        <p id="loader-text" class="text-white text-lg">
           Processing...
         </p>
       </div>
@@ -371,7 +362,7 @@
         <p id="alert-message" class="text-gray-300 mb-6"></p>
         <button
           id="alert-ok"
-          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200"
+          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg"
         >
           OK
         </button>
@@ -388,12 +379,12 @@
       <div class="space-y-6">
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white font-bold"
           >
             1
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">Upload File</h3>
+            <h3 class="text-lg text-white mb-1">Upload File</h3>
             <p class="text-gray-400">
               Click or drag and drop your PDF file to begin
             </p>
@@ -401,12 +392,12 @@
         </div>
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white font-bold"
           >
             2
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">Adjust Colors</h3>
+            <h3 class="text-lg text-white mb-1">Adjust Colors</h3>
             <p class="text-gray-400">
               Fine-tune color settings with real-time preview
             </p>
@@ -414,12 +405,12 @@
         </div>
         <div class="flex items-start gap-4">
           <div
-            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold"
+            class="flex-shrink-0 w-10 h-10 bg-indigo-600 rounded-[var(--ds-rounded-sm)] flex items-center justify-center text-white font-bold"
           >
             3
           </div>
           <div class="flex-1">
-            <h3 class="text-lg font-semibold text-white mb-1">Download</h3>
+            <h3 class="text-lg text-white mb-1">Download</h3>
             <p class="text-gray-400">Save your color-adjusted PDF instantly</p>
           </div>
         </div>
@@ -436,37 +427,37 @@
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <a
           href="pdf-to-greyscale.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">PDF to Greyscale</h3>
+          <h3 class="text-white mb-1">PDF to Greyscale</h3>
           <p class="text-gray-400 text-sm">Free online greyscale tool</p>
         </a>
         <a
           href="invert-colors.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Invert Colors</h3>
+          <h3 class="text-white mb-1">Invert Colors</h3>
           <p class="text-gray-400 text-sm">Free online invert colors tool</p>
         </a>
         <a
           href="scanner-effect.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Scanner Effect</h3>
+          <h3 class="text-white mb-1">Scanner Effect</h3>
           <p class="text-gray-400 text-sm">Make PDFs look scanned</p>
         </a>
         <a
           href="background-color.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Background Color</h3>
+          <h3 class="text-white mb-1">Background Color</h3>
           <p class="text-gray-400 text-sm">Change PDF background</p>
         </a>
         <a
           href="text-color.html"
-          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 transition-colors border border-gray-700"
+          class="block bg-gray-800 p-4 rounded-lg hover:bg-gray-700 border border-gray-700"
         >
-          <h3 class="text-white font-semibold mb-1">Text Color</h3>
+          <h3 class="text-white mb-1">Text Color</h3>
           <p class="text-gray-400 text-sm">Change PDF text color</p>
         </a>
       </div>

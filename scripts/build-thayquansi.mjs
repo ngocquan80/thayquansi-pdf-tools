@@ -561,10 +561,10 @@ function buildPrerenderedToolGridHtml() {
     .map(
       (tool) => `
           <div class="tool-tile">
-            <a href="/${tool.slug}" class="tool-card block bg-[var(--ds-color-surface)] rounded-[var(--ds-rounded-md)] p-5 cursor-pointer flex flex-col items-start justify-start text-left no-underline transition duration-200">
+            <a href="/${tool.slug}" class="tool-card block bg-[var(--ds-color-surface)] rounded-[var(--ds-rounded-md)] p-5 cursor-pointer flex flex-col items-start justify-start text-left no-underline">
               <i class="ph ${tool.icon} text-2xl mb-3 text-[var(--ds-color-primary)]" aria-hidden="true"></i>
-              <h3 class="font-serif font-semibold text-[var(--ds-color-heading)]">${escapeHtmlText(tool.cardName)}</h3>
-              <p class="text-xs text-[var(--ds-color-secondary)] mt-1.5 leading-relaxed">${escapeHtmlText(tool.cardSubtitle)}</p>
+              <h3 class="text-[var(--ds-color-heading)]">${escapeHtmlText(tool.cardName)}</h3>
+              <p class="text-[var(--ds-color-secondary)] mt-1.5 leading-relaxed">${escapeHtmlText(tool.cardSubtitle)}</p>
             </a>
           </div>`
     )
@@ -575,10 +575,10 @@ function buildPrerenderedToolGridHtml() {
         <h2 class="category-heading m-0">
           <button class="category-header" type="button">
             <span>${escapeHtmlText(guidesData.home.categoryHeading)}</span>
-            <i data-lucide="chevron-down" class="category-chevron w-5 h-5 text-[var(--ds-color-secondary)] transition-transform duration-300" aria-hidden="true"></i>
+            <i data-lucide="chevron-down" class="category-chevron w-5 h-5 text-[var(--ds-color-secondary)]" aria-hidden="true"></i>
           </button>
         </h2>
-        <div class="category-tools grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
+        <div class="category-tools grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
           ${cards}
         </div>
       </div>`;
@@ -595,10 +595,10 @@ function buildTeacherGuideSectionHtml(tool) {
     .map(
       (faq) => `
         <details class="rounded-[var(--ds-rounded-sm)] border border-[var(--ds-color-border)] bg-[var(--ds-color-ground)] p-4">
-          <summary class="cursor-pointer font-semibold text-[var(--ds-color-heading)] text-sm leading-relaxed">
+          <summary class="cursor-pointer text-[var(--ds-color-heading)] leading-relaxed">
             ${escapeHtmlText(faq.q)}
           </summary>
-          <p class="mt-2.5 text-sm text-[var(--ds-color-on-surface)] leading-relaxed">
+          <p class="mt-2.5 text-[var(--ds-color-on-surface)] leading-relaxed">
             ${escapeHtmlText(faq.a)}
           </p>
         </details>`
@@ -611,10 +611,10 @@ function buildTeacherGuideSectionHtml(tool) {
       (rel) => `
         <a
           href="/${rel.slug}"
-          class="block rounded-[var(--ds-rounded-md)] border border-[var(--ds-color-border)] bg-[var(--ds-color-ground)] p-4 hover:border-[var(--ds-color-primary)] hover:bg-[var(--ds-color-surface-tint)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)]"
+          class="block rounded-[var(--ds-rounded-md)] border border-[var(--ds-color-border)] bg-[var(--ds-color-ground)] p-4 hover:border-[var(--ds-color-primary)] hover:bg-[var(--ds-color-surface-tint)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-color-focus-ring)]"
         >
-          <span class="block font-serif font-semibold text-[var(--ds-color-heading)] text-sm mb-1">${escapeHtmlText(rel.cardName)}</span>
-          <span class="block text-xs text-[var(--ds-color-secondary)] leading-relaxed">${escapeHtmlText(rel.cardSubtitle)}</span>
+          <span class="block text-[var(--ds-color-heading)] mb-1">${escapeHtmlText(rel.cardName)}</span>
+          <span class="block text-[var(--ds-color-secondary)] leading-relaxed">${escapeHtmlText(rel.cardSubtitle)}</span>
         </a>`
     )
     .join('');
@@ -627,31 +627,31 @@ function buildTeacherGuideSectionHtml(tool) {
         class="dp-guide-card mx-auto mt-8 p-6 md:p-8 space-y-6"
       >
         <div class="max-w-[68ch]">
-          <p class="text-xs font-semibold uppercase tracking-wider text-[var(--ds-color-craft)] mb-1">
+          <p class="text-[var(--ds-color-bronze)] mb-1">
             Hướng dẫn giáo viên
           </p>
-          <h2 id="tool-guide-heading" class="font-serif text-lg sm:text-xl font-semibold text-[var(--ds-color-heading)] mb-3">
+          <h2 id="tool-guide-heading" class="font-serif text-[1.5rem] font-bold text-[var(--ds-color-heading)] mb-3">
             Khi nào thầy/cô hay dùng ${escapeHtmlText(tool.cardName)}?
           </h2>
-          <ul class="list-disc pl-5 space-y-1.5 text-sm text-[var(--ds-color-on-surface)] leading-relaxed">
+          <ul class="list-disc pl-5 space-y-1.5 text-[var(--ds-color-on-surface)] leading-relaxed">
             ${scenariosHtml}
           </ul>
         </div>
 
         <div class="max-w-[68ch]">
-          <h2 class="font-serif text-lg sm:text-xl font-semibold text-[var(--ds-color-heading)] mb-3">
+          <h2 class="font-serif text-[1.5rem] font-bold text-[var(--ds-color-heading)] mb-3">
             3 bước thực hiện &amp; lưu ý kỹ thuật
           </h2>
-          <ol class="list-decimal pl-5 space-y-1.5 text-sm text-[var(--ds-color-on-surface)] leading-relaxed">
+          <ol class="list-decimal pl-5 space-y-1.5 text-[var(--ds-color-on-surface)] leading-relaxed">
             ${stepsHtml}
           </ol>
-          <p class="mt-4 rounded-[var(--ds-rounded-sm)] border border-[var(--ds-color-border)] border-l-4 border-l-[var(--ds-color-primary)] bg-[var(--ds-color-surface-tint)] px-4 py-3 text-xs sm:text-sm text-[var(--ds-color-primary-hover)] leading-relaxed">
-            <strong class="font-semibold">Kỹ thuật cục bộ:</strong> ${escapeHtmlText(tool.techNote)}
+          <p class="mt-4 rounded-[var(--ds-rounded-sm)] border border-[var(--ds-color-border)] border-l-2 border-l-[var(--ds-color-primary)] bg-[var(--ds-color-surface-tint)] px-4 py-3 text-[var(--ds-color-primary-hover)] leading-relaxed">
+            <span>Kỹ thuật cục bộ:</span> ${escapeHtmlText(tool.techNote)}
           </p>
         </div>
 
         <div class="max-w-[68ch]">
-          <h2 class="font-serif text-lg sm:text-xl font-semibold text-[var(--ds-color-heading)] mb-3">
+          <h2 class="font-serif text-[1.5rem] font-bold text-[var(--ds-color-heading)] mb-3">
             Câu hỏi thường gặp
           </h2>
           <div class="space-y-2.5">
@@ -660,7 +660,7 @@ function buildTeacherGuideSectionHtml(tool) {
         </div>
 
         <nav aria-label="Công cụ PDF liên quan" class="pt-5 border-t border-[var(--ds-color-border)]">
-          <h2 class="font-serif text-base sm:text-lg font-semibold text-[var(--ds-color-heading)] mb-3">
+          <h2 class="font-serif text-[1.5rem] font-bold text-[var(--ds-color-heading)] mb-3">
             Công cụ PDF liên quan
           </h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -1002,7 +1002,7 @@ if (ALLOW_INDEXING) {
   if (/X-Robots-Tag:\s*noindex/i.test(rootHeaderBlock)) {
     seoViolations.push('ALLOW_INDEXING=true: root /* still sets X-Robots-Tag noindex');
   }
-  if (!/\/CHANGES_THAYQUANSI\.md\n  X-Robots-Tag: noindex, nofollow/.test(builtHeaders)) {
+  if (!/\/CHANGES_THAYQUANSI\.md\n {2}X-Robots-Tag: noindex, nofollow/.test(builtHeaders)) {
     seoViolations.push(
       'ALLOW_INDEXING=true: _headers missing X-Robots-Tag noindex, nofollow for /CHANGES_THAYQUANSI.md'
     );

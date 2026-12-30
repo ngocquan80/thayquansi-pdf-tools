@@ -13,7 +13,7 @@
       name="description"
       content="Chuyển giáo án, đề cương PDF sang Markdown (.md) giữ tiêu đề, danh sách và bảng biểu ngay trên trình duyệt bằng PyMuPDF4LLM cục bộ, không gửi tệp."
     />
-    <meta name="author" content="Thầy Nguyễn Ngọc Quân — Giáo viên Vật lí (thayquansi.id.vn)" />
+    <meta name="author" content="Thầy Nguyễn Ngọc Quân - Giáo viên Vật lí (thayquansi.id.vn)" />
     <meta name="robots" content="noindex, nofollow" />
 
     <!-- Mobile Web App -->
@@ -61,7 +61,7 @@
         <button
           id="back-to-tools"
           type="button"
-          class="flex items-center gap-2 text-[var(--ds-color-primary)] hover:text-[var(--ds-color-primary-hover)] mb-5 font-semibold min-h-[44px] py-2"
+          class="flex items-center gap-2 text-[var(--ds-color-primary)] hover:text-[var(--ds-color-primary-hover)] mb-5 min-h-[44px] py-2"
         >
           <i data-lucide="arrow-left" class="cursor-pointer" aria-hidden="true"></i>
           <span class="cursor-pointer" data-i18n="tools.backToTools">
@@ -70,13 +70,13 @@
         </button>
 
         <h1
-          class="font-serif text-2xl sm:text-3xl font-semibold text-[var(--ds-color-heading)] mb-2"
+          class="font-serif text-2xl sm:text-3xl font-bold text-[var(--ds-color-heading)] mb-2"
           data-i18n="tools:pdfToMarkdown.name"
         >
           PDF sang Markdown
         </h1>
         <p
-          class="text-[var(--ds-color-secondary)] text-sm sm:text-base mb-5"
+          class="text-[var(--ds-color-secondary)] mb-5"
           data-i18n="tools:pdfToMarkdown.subtitle"
         >
           Chuyển văn bản, tiêu đề và bảng biểu PDF sang Markdown (.md) để dán vào AI, Obsidian hoặc soạn học liệu web.
@@ -84,7 +84,7 @@
 
         <p
           id="engine-cache-note"
-          class="mb-5 rounded-[var(--ds-rounded-sm)] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface-tint)] px-3.5 py-2.5 text-xs sm:text-sm text-[var(--ds-color-primary-hover)] leading-relaxed"
+          class="mb-5 rounded-[var(--ds-rounded-sm)] border border-[var(--ds-color-border)] bg-[var(--ds-color-surface-tint)] px-3.5 py-2.5 text-[var(--ds-color-primary-hover)] leading-relaxed"
           data-i18n="tools:pdfToMarkdown.firstLoadNote"
         >
           Lần đầu bấm chuyển đổi, trình duyệt sẽ tải bộ máy PyMuPDF4LLM cục bộ (~28 MB) và lưu đệm sẵn cho các lần sau. Tệp PDF của thầy/cô không bao giờ rời khỏi máy.
@@ -99,22 +99,22 @@
               class="ph ph-upload-simple text-4xl mb-3 text-[var(--ds-color-primary)]"
               aria-hidden="true"
             ></i>
-            <p class="mb-2 text-sm text-[var(--ds-color-on-surface)]">
+            <p class="mb-2 text-[var(--ds-color-on-surface)]">
               <span
-                class="font-semibold text-[var(--ds-color-primary)]"
+                class="text-[var(--ds-color-primary)]"
                 data-i18n="upload.clickToSelect"
                 >Bấm để chọn tệp từ máy</span
               >
               <span data-i18n="upload.orDragAndDrop">hoặc kéo thả vào đây</span>
             </p>
             <p
-              class="text-xs text-[var(--ds-color-secondary)]"
+              class="text-[var(--ds-color-secondary)]"
               data-i18n="upload.hints.oneOrMorePdfs"
             >
               Một hoặc nhiều tệp PDF
             </p>
             <p
-              class="text-xs text-[var(--ds-color-secondary)] mt-0.5"
+              class="text-[var(--ds-color-secondary)] mt-0.5"
               data-i18n="upload.filesNeverLeave"
             >
               Tệp xử lý 100% trên máy thầy/cô, không gửi lên mạng.
@@ -134,7 +134,7 @@
           <button
             id="add-more-btn"
             type="button"
-            class="dp-btn-secondary min-h-[44px] px-4 py-2 text-sm inline-flex items-center gap-2 transition-colors"
+            class="dp-btn-secondary min-h-[44px] px-4 py-2 inline-flex items-center gap-2"
           >
             <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
             <span data-i18n="upload.addMore">Thêm tệp</span>
@@ -142,7 +142,7 @@
           <button
             id="clear-files-btn"
             type="button"
-            class="dp-btn-secondary min-h-[44px] px-4 py-2 text-sm inline-flex items-center gap-2 transition-colors"
+            class="dp-btn-secondary min-h-[44px] px-4 py-2 inline-flex items-center gap-2"
           >
             <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
             <span data-i18n="upload.clearAll">Xóa tất cả</span>
@@ -165,14 +165,14 @@
               />
               <span class="flex flex-col">
                 <span
-                  class="text-sm font-semibold text-[var(--ds-color-heading)]"
+                  class="text-[var(--ds-color-heading)]"
                   data-i18n="tools:pdfToMarkdown.pageBreaksLabel"
                   >Chèn dấu ngắt trang (---) giữa các trang</span
                 >
                 <span
-                  class="text-xs text-[var(--ds-color-secondary)] mt-0.5 leading-relaxed"
+                  class="text-[var(--ds-color-secondary)] mt-0.5 leading-relaxed"
                   data-i18n="tools:pdfToMarkdown.pageBreaksHint"
-                  >Mặc định bật — giúp dễ đối chiếu từng trang giáo án, đề cương hoặc tách đoạn khi nạp vào AI.</span
+                  >Mặc định bật - giúp dễ đối chiếu từng trang giáo án, đề cương hoặc tách đoạn khi nạp vào AI.</span
                 >
               </span>
             </label>
@@ -188,12 +188,12 @@
               />
               <span class="flex flex-col">
                 <span
-                  class="text-sm font-semibold text-[var(--ds-color-heading)]"
+                  class="text-[var(--ds-color-heading)]"
                   data-i18n="tools:pdfToMarkdown.includeImagesLabel"
                   >Nhúng hình ảnh dạng Base64 vào tệp .md</span
                 >
                 <span
-                  class="text-xs text-[var(--ds-color-secondary)] mt-0.5 leading-relaxed"
+                  class="text-[var(--ds-color-secondary)] mt-0.5 leading-relaxed"
                   data-i18n="tools:pdfToMarkdown.includeImagesHint"
                   >Mặc định tắt để tệp nhẹ và dễ dán vào ChatGPT/Gemini/Obsidian. Bật nếu cần giữ ảnh minh họa ngay trong cùng 1 tệp .md.</span
                 >
@@ -219,14 +219,14 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2
-                class="font-serif text-lg sm:text-xl font-semibold text-[var(--ds-color-heading)]"
+                class="font-serif text-lg sm:text-xl font-bold text-[var(--ds-color-heading)]"
                 data-i18n="tools:pdfToMarkdown.resultHeading"
               >
                 Kết quả Markdown
               </h2>
               <p
                 id="result-stats"
-                class="text-xs sm:text-sm text-[var(--ds-color-secondary)] tabular-nums mt-0.5"
+                class="text-[var(--ds-color-secondary)] tabular-nums mt-0.5"
               ></p>
             </div>
 
@@ -234,7 +234,7 @@
               <button
                 id="copy-md-btn"
                 type="button"
-                class="dp-btn-primary min-h-[44px] px-4 py-2 text-sm inline-flex items-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                class="dp-btn-primary min-h-[44px] px-4 py-2 inline-flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <i data-lucide="clipboard-copy" class="w-4 h-4" aria-hidden="true"></i>
                 <span id="copy-md-label" data-i18n="tools:pdfToMarkdown.copyButton"
@@ -244,7 +244,7 @@
               <button
                 id="download-md-btn"
                 type="button"
-                class="dp-btn-secondary min-h-[44px] px-4 py-2 text-sm inline-flex items-center gap-2 transition-colors"
+                class="dp-btn-secondary min-h-[44px] px-4 py-2 inline-flex items-center gap-2"
               >
                 <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
                 <span data-i18n="tools:pdfToMarkdown.downloadMdButton"
@@ -254,7 +254,7 @@
               <button
                 id="download-zip-btn"
                 type="button"
-                class="hidden dp-btn-secondary min-h-[44px] px-4 py-2 text-sm items-center gap-2 transition-colors"
+                class="hidden dp-btn-secondary min-h-[44px] px-4 py-2 items-center gap-2"
               >
                 <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
                 <span data-i18n="tools:pdfToMarkdown.downloadZipButton"
@@ -267,11 +267,11 @@
           <div
             id="scan-warning-banner"
             role="status"
-            class="hidden rounded-[var(--ds-rounded-sm)] border border-[var(--ds-color-warning)]/35 bg-[var(--ds-color-warning-surface)] px-4 py-3 text-xs sm:text-sm text-[var(--ds-color-warning)] leading-relaxed"
+            class="hidden rounded-[var(--ds-rounded-sm)] border border-[var(--ds-color-bronze)]/35 bg-[var(--ds-color-bronze-soft)] px-4 py-3 text-[var(--ds-color-bronze)] leading-relaxed"
           >
             <div class="flex items-start gap-2.5">
               <span
-                class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[var(--ds-color-warning)] text-white text-xs font-bold flex-shrink-0 mt-0.5"
+                class="inline-flex items-center justify-center w-5 h-5 rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-bronze)] text-white flex-shrink-0 mt-0.5"
                 aria-hidden="true"
                 >!</span
               >
@@ -282,13 +282,13 @@
           <div id="result-file-selector-wrap" class="hidden space-y-1.5">
             <label
               for="result-file-select"
-              class="block text-xs font-semibold text-[var(--ds-color-heading)]"
+              class="block text-[var(--ds-color-heading)]"
               data-i18n="tools:pdfToMarkdown.selectResultFile"
               >Chọn tệp để xem trước &amp; sao chép:</label
             >
             <select
               id="result-file-select"
-              class="dp-input w-full min-h-[44px] rounded-[var(--ds-rounded-sm)] px-3 py-2 text-sm"
+              class="dp-input w-full min-h-[44px] rounded-[var(--ds-rounded-sm)] px-3 py-2"
             ></select>
           </div>
 
@@ -302,7 +302,7 @@
               spellcheck="false"
               rows="14"
               placeholder="Nội dung Markdown sẽ hiển thị tại đây..."
-              class="dp-input w-full min-h-[260px] max-h-[520px] resize-y rounded-[var(--ds-rounded-md)] p-4 font-mono text-xs sm:text-sm leading-relaxed bg-[var(--ds-color-ground)] text-[var(--ds-color-heading)]"
+              class="dp-input w-full min-h-[260px] max-h-[520px] resize-y rounded-[var(--ds-rounded-md)] p-4 leading-relaxed bg-[var(--ds-color-ground)] text-[var(--ds-color-heading)]"
             ></textarea>
           </div>
 
@@ -325,7 +325,7 @@
         <div class="solid-spinner"></div>
         <p
           id="loader-text"
-          class="text-[var(--ds-color-heading)] text-base font-semibold leading-relaxed"
+          class="text-[var(--ds-color-heading)] text-base leading-relaxed"
           data-i18n="loader.processing"
         >
           Đang xử lý...
@@ -345,20 +345,20 @@
       >
         <h2
           id="alert-title"
-          class="font-serif text-xl font-semibold text-[var(--ds-color-heading)] mb-2"
+          class="font-serif text-xl font-bold text-[var(--ds-color-heading)] mb-2"
           data-i18n="alert.title"
         >
           Thông báo
         </h2>
         <p
           id="alert-message"
-          class="text-[var(--ds-color-on-surface)] text-sm mb-6 whitespace-pre-line leading-relaxed"
+          class="text-[var(--ds-color-on-surface)] mb-6 whitespace-pre-line leading-relaxed"
         ></p>
         <button
           id="alert-ok"
           type="button"
           data-i18n="alert.ok"
-          class="w-full min-h-[44px] bg-[var(--ds-color-primary)] hover:bg-[var(--ds-color-primary-hover)] text-[var(--ds-color-on-primary)] font-semibold py-2.5 px-4 rounded-[var(--ds-rounded-sm)] transition-colors duration-200"
+          class="w-full min-h-[44px] bg-[var(--ds-color-primary)] hover:bg-[var(--ds-color-primary-hover)] text-[var(--ds-color-on-primary)] py-2.5 px-4 rounded-[var(--ds-rounded-sm)]"
         >
           Đồng ý
         </button>

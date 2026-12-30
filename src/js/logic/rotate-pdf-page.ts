@@ -93,7 +93,7 @@ function createPageWrapper(
 
   const pageLabel = document.createElement('div');
   pageLabel.className =
-    'page-number-badge absolute top-1 left-1 bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] text-xs font-semibold tabular-nums px-2 py-1 rounded-[var(--ds-rounded-sm)]';
+    'page-number-badge absolute top-1 left-1 bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] text-xs tabular-nums px-2 py-1 rounded-[var(--ds-rounded-sm)]';
   pageLabel.textContent = trText('{{pageNumber}}', { pageNumber });
 
   container.appendChild(canvasWrapper);
@@ -199,7 +199,7 @@ async function updateUI() {
     infoContainer.className = 'flex flex-col overflow-hidden';
 
     const nameSpan = document.createElement('div');
-    nameSpan.className = 'truncate font-semibold text-[var(--ds-color-heading)] text-sm mb-0.5';
+    nameSpan.className = 'truncate text-[var(--ds-color-heading)] text-sm mb-0.5';
     nameSpan.textContent = pageState.file.name;
 
     const metaSpan = document.createElement('div');
@@ -213,7 +213,7 @@ async function updateUI() {
     const removeBtn = document.createElement('button');
     removeBtn.type = 'button';
     removeBtn.className =
-      'ml-4 text-[var(--ds-color-danger)] hover:bg-[var(--ds-color-danger-surface)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0 transition-colors';
+      'ml-4 text-[var(--ds-color-bronze-ink)] hover:bg-[var(--ds-color-bronze-soft)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0';
     const removeLabel = trText('Remove {{name}}', {
       name: pageState.file.name,
     });

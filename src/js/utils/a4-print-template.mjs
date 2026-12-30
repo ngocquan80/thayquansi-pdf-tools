@@ -238,7 +238,7 @@ html, body {
   }
   .a4-page-break {
     margin: 20px 0;
-    border-top: 2px dashed #9e4726;
+    border-top: 2px dashed #6e5423;
     position: relative;
     height: 1px;
   }
@@ -249,11 +249,11 @@ html, body {
     left: 50%;
     transform: translateX(-50%);
     background: #ffffff;
-    color: #9e4726;
+    color: #6e5423;
     padding: 0 8px;
     font-size: 9pt;
-    font-weight: 600;
-    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    font-weight: 400;
+    font-family: 'Be Vietnam Pro', sans-serif;
   }
 }
 

@@ -185,7 +185,7 @@ function updateFileDisplay() {
   const infoContainer = document.createElement('div');
   infoContainer.className = 'flex flex-col flex-1 min-w-0';
   const nameSpan = document.createElement('div');
-  nameSpan.className = 'truncate font-semibold text-[var(--ds-color-heading)] text-sm mb-0.5';
+  nameSpan.className = 'truncate text-[var(--ds-color-heading)] text-sm mb-0.5';
   nameSpan.textContent = pageState.file.name;
   const metaSpan = document.createElement('div');
   metaSpan.className = 'text-xs text-[var(--ds-color-secondary)] tabular-nums';
@@ -197,7 +197,7 @@ function updateFileDisplay() {
   const removeBtn = document.createElement('button');
   removeBtn.type = 'button';
   removeBtn.className =
-    'ml-4 text-[var(--ds-color-danger)] hover:bg-[var(--ds-color-danger-surface)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0 transition-colors';
+    'ml-4 text-[var(--ds-color-bronze-ink)] hover:bg-[var(--ds-color-bronze-soft)] rounded-[var(--ds-rounded-sm)] min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0';
   const removeLabel = trText('Remove {{name}}', { name: pageState.file.name });
   removeBtn.title = removeLabel;
   removeBtn.setAttribute('aria-label', removeLabel);
@@ -437,16 +437,16 @@ function loadPageConfig(pageNum: number) {
 
   if (config.type === 'text') {
     typeTextBtn!.className =
-      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-semibold rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)]';
     typeImageBtn!.className =
-      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-[var(--ds-rounded-sm)] dp-btn-secondary transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm rounded-[var(--ds-rounded-sm)] dp-btn-secondary';
     textOptions?.classList.remove('hidden');
     imageOptions?.classList.add('hidden');
   } else {
     typeImageBtn!.className =
-      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-semibold rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)]';
     typeTextBtn!.className =
-      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-[var(--ds-rounded-sm)] dp-btn-secondary transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm rounded-[var(--ds-rounded-sm)] dp-btn-secondary';
     textOptions?.classList.add('hidden');
     imageOptions?.classList.remove('hidden');
   }
@@ -572,9 +572,9 @@ function setupEditorControls() {
   typeTextBtn?.addEventListener('click', () => {
     watermarkType = 'text';
     typeTextBtn.className =
-      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-semibold rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)]';
     typeImageBtn!.className =
-      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-[var(--ds-rounded-sm)] dp-btn-secondary transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm rounded-[var(--ds-rounded-sm)] dp-btn-secondary';
     textOptions?.classList.remove('hidden');
     imageOptions?.classList.add('hidden');
     updateWatermarkOverlay();
@@ -583,9 +583,9 @@ function setupEditorControls() {
   typeImageBtn?.addEventListener('click', () => {
     watermarkType = 'image';
     typeImageBtn.className =
-      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-semibold rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)]';
     typeTextBtn!.className =
-      'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-[var(--ds-rounded-sm)] dp-btn-secondary transition-colors';
+      'flex-1 py-2.5 px-3 min-h-[44px] text-sm rounded-[var(--ds-rounded-sm)] dp-btn-secondary';
     textOptions?.classList.add('hidden');
     imageOptions?.classList.remove('hidden');
     updateWatermarkOverlay();
@@ -707,10 +707,10 @@ function updatePresetHighlight(x: number, y: number) {
     const [bx, by] = pos.split(',').map(Number);
     if (Math.abs(bx - x) < 0.01 && Math.abs(by - y) < 0.01) {
       btn.className =
-        'pos-preset-btn dp-btn-primary py-2 px-2 min-h-[44px] text-xs transition-colors';
+        'pos-preset-btn dp-btn-primary py-2 px-2 min-h-[44px] text-xs';
     } else {
       btn.className =
-        'pos-preset-btn dp-btn-secondary py-2 px-2 min-h-[44px] text-xs transition-colors';
+        'pos-preset-btn dp-btn-secondary py-2 px-2 min-h-[44px] text-xs';
     }
   });
 }
@@ -737,9 +737,9 @@ function applyLayoutUI() {
   const dragHint = document.getElementById('drag-hint');
 
   const activeClass =
-    'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-semibold rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)] transition-colors';
+    'flex-1 py-2.5 px-3 min-h-[44px] text-sm rounded-[var(--ds-rounded-sm)] bg-[var(--ds-color-primary)] text-[var(--ds-color-on-primary)]';
   const inactiveClass =
-    'flex-1 py-2.5 px-3 min-h-[44px] text-sm font-medium rounded-[var(--ds-rounded-sm)] dp-btn-secondary transition-colors';
+    'flex-1 py-2.5 px-3 min-h-[44px] text-sm rounded-[var(--ds-rounded-sm)] dp-btn-secondary';
 
   const isTile = watermarkLayout === 'tile';
   if (singleBtn) singleBtn.className = isTile ? inactiveClass : activeClass;
